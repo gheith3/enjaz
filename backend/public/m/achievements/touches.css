@@ -1,0 +1,42 @@
+/* ===================== تعديلات الموبايل فقط — الإنجازات (وتعمل أيضًا في المنجزين: نفس الأزرار ونفس الشريط) =====================
+   ١) أزرار الأقسام (الكل، الرياضة، الثقافة…): كانت لا تتغير حتى يرد الخادم (ثانية إلى أربع ثوانٍ، الخادم في مومباي)،
+      فيظن الزائر أن اللمسة لم تُحسب ويلمس ثانية، واللمسة الثانية على «الرياضة» كانت تُلغي الاختيار وتعيد «الكل».
+      الآن: الزر يتلوّن فور اللمس وحوله حلقة ذهبية تدور حتى يصل الرد، والنتائج تتلاشى بهدوء ثم تظهر،
+      واللمسة الثانية أثناء الانتظار لا تُرسل (touches.js).
+   ٢) شريط أرقام الصفحات مختصر: ١ … ٤ ٥ ٦ … ١٢ بدل ١٢ رقمًا في سطر (كان سبب الشريط الأبيض يسار الصفحة). */
+@media (max-width: 760px) {
+  /* شريط الصفحات */
+  .pager { flex-wrap: nowrap; max-width: 100%; gap: 4px; }
+  .pager a, .pager span { min-width: 38px; height: 40px; }
+  .pager a.x-far { display: none !important; }
+  .pager .x-dots { min-width: 22px !important; color: #A2A2A2; letter-spacing: 1px; pointer-events: none; }
+}
+
+/* أزرار الأقسام على اللمس */
+@media (hover: none) {
+  .ach-filters .chip, .ach-filters .fed, .apw-fields button, .is-fields button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .ach-filters .chip { transition: transform .18s ease, background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+  .ach-filters .chip:active { transform: scale(.95); }
+  /* الزر المختار يتلوّن فورًا، وحلقة خفيفة تدور حوله حتى يصل الرد */
+  .ach-filters .chip.x-now { position: relative; }
+  .ach-filters .chip.x-now::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; pointer-events: none;
+    border: 2px solid transparent; border-top-color: #C6A15A; border-left-color: rgba(198, 161, 90, .45); animation: x-chip-spin .8s linear infinite; }
+
+  /* النتائج أثناء الانتظار: تتلاشى وتنزل قليلًا بدل أن تبقى جامدة ثم تقفز */
+  [data-results] { transition: opacity .28s ease, transform .28s ease, filter .28s ease; }
+  [data-results].x-wait { opacity: .35; transform: translateY(6px); filter: saturate(.6); pointer-events: none; }
+  [data-results].x-in { animation: x-results-in .45s cubic-bezier(.16, 1, .3, 1) both; }
+}
+@keyframes x-chip-spin { to { transform: rotate(360deg); } }
+@keyframes x-results-in { from { opacity: .35; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-results].x-wait { transform: none; }
+  [data-results].x-in { animation: none; }
+  .ach-filters .chip.x-now::after { animation: none; }
+}
+
+/* عند فتح «الرياضة» كان الموقع يكبّر أزرار الأقسام (خط ١٢ وحواف ١٦ بكسل) فتنزل إلى ٣ أسطر.
+   الأزرار تبقى بحجمها نفسه، فلا يتحرك شيء (الإنجازات والمنجزين). */
+@media (max-width: 760px) {
+  .ach-filters.fed-open .chip, .ach-filters.x-fed-on .chip { padding: 0 5px !important; font-size: 10px !important; flex: 1 1 auto !important; }
+}

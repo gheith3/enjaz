@@ -78,6 +78,7 @@
 <link rel="preload" href="{{ Vite::asset('resources/site/assets/fonts/Cairo-Variable.woff2') }}" as="font" type="font/woff2" crossorigin>
 @vite($stylesheets)
 {{ $head ?? '' }}
+<x-site.mobile-touches />
 </head>
 <body class="{{ $bodyClass }}">
 @if ($shell === 'about')

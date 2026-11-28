@@ -1,0 +1,48 @@
+/* ===================== تعديلات الموبايل فقط — المنجزون =====================
+   عند لمس صورة منجز: بدل الخط الذهبي الذي يمتد أعلى البطاقة (لمسة الكمبيوتر، تبقى عالقة على الهاتف)،
+   ضوء ذهبي يدور مرة واحدة حول إطار الصورة، ولمعة تعبر الصورة، والصورة تقترب قليلًا.
+   الشروط: شاشة لمس بلا مؤشر (hover: none)، فلا يتغير شيء على الكمبيوتر. */
+@property --x-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+@media (hover: none) {
+  /* خط الكمبيوتر وحركات المرور: لا تعمل على اللمس */
+  .cards-ov .person-card .t-accent { display: none !important; }
+  .cards-ov .person-card:hover { transform: none; }
+  .cards-ov .person-card:hover .ach-img { transform: none; }
+  .cards-ov .person-card:hover .t-foil { opacity: 0; }
+
+  .cards-ov .person-card .x-ring { position: absolute; inset: 0; z-index: 6; border-radius: inherit; pointer-events: none; opacity: 0; padding: 2px;
+    background: conic-gradient(from var(--x-a), transparent 0 55%, rgba(245, 207, 122, .2) 64%, #F5CF7A 76%, #FFF6DC 80%, #F5CF7A 84%, transparent 92%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .cards-ov .person-card .x-glint { position: absolute; inset: 0; z-index: 5; border-radius: inherit; overflow: hidden; pointer-events: none; }
+  .cards-ov .person-card .x-glint::before { content: ""; position: absolute; top: -10%; bottom: -10%; right: 130%; width: 45%; transform: skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 243, 214, .45), transparent); }
+
+  /* اللمس */
+  .cards-ov .person-card .ach-img { transition: transform .9s cubic-bezier(.16, 1, .3, 1); }
+  .cards-ov .person-card.x-tap { transform: scale(.975); transition: transform .18s ease; box-shadow: 0 14px 26px -16px rgba(6, 49, 53, .65), inset 0 0 0 1.5px #E2C489; }
+  .cards-ov .person-card.x-tap .ach-img { transform: scale(1.06); }
+  .cards-ov .person-card.x-tap .x-ring { opacity: 1; animation: x-ring-run .95s cubic-bezier(.45, .05, .25, 1) both; }
+  .cards-ov .person-card.x-tap .x-glint::before { right: -60%; transition: right .9s cubic-bezier(.16, 1, .3, 1); }
+  .cards-ov .person-card.x-tap h3 { color: #F5CF7A !important; -webkit-text-fill-color: #F5CF7A; transition: color .3s; }
+  /* بعد اكتمال الدورة: يبقى الإطار ذهبيًا هادئًا حتى تُفتح صفحة المنجز */
+  .cards-ov .person-card.x-tap.x-held .x-ring { animation: none; opacity: 1;
+    background: linear-gradient(135deg, #F5CF7A, #FFF6DC 30%, #C9A35C 55%, #F5CF7A 80%); }
+}
+@keyframes x-ring-run { from { --x-a: 0deg; } to { --x-a: 360deg; } }
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .cards-ov .person-card.x-tap .x-ring { animation: none; background: #F5CF7A; }
+  .cards-ov .person-card.x-tap .x-glint::before { transition: none; right: 130%; }
+}
+
+/* بطاقة المنجز: المجال فوق الاسم مباشرة بالذهبي الواضح، والاسم في سطر واحد أسفل البطاقة على خط واحد مع بقية البطاقات */
+@media (max-width: 760px) {
+  .cards-ov .person-card .ach-body { inset: auto 0 0 0 !important; padding: 0 5px 8px !important; gap: 0 !important; min-height: 0 !important; height: auto !important; justify-content: flex-end !important; }
+  /* المجال فوق الاسم مباشرة، بالذهبي الواضح */
+  .cards-ov .person-card .ach-body .ach-cat { display: inline-block !important; align-self: center !important; margin: 0 0 4px !important; padding: 1px 9px !important;
+    border-radius: 999px; background: linear-gradient(180deg, #F8E3AA, #E6C177 60%, #C9A35C) !important; color: #3A2A0B !important; border: 0 !important;
+    font-size: 9.5px !important; font-weight: 800; line-height: 1.6; white-space: nowrap; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .55); }
+  .cards-ov .person-card h3 { display: block !important; -webkit-line-clamp: unset !important; white-space: nowrap !important; overflow: hidden; text-overflow: clip;
+    margin: 0 !important; padding: 0 !important; line-height: 1.5 !important; text-align: center; }
+}

@@ -1,0 +1,38 @@
+/* ===================== تعديلات الموبايل فقط — ملهمون من عُمان =====================
+   «وجوهٌ تُلهمنا»: عند لمس صورة كانت حركة الكمبيوتر (إطار ذهبي خارجي وتكبير الصورة وبروز الاسم ثلاثيًّا) تعمل على الهاتف،
+   وفي Safari تخرج الصورة المكبّرة من زوايا الإطار المستديرة فتظهر مربّعة.
+   الآن: الصورة مقصوصة على شكل الإطار نفسه دائمًا (clip-path على الصورة، لا يتأثر بخلل Safari)، وعند اللمس
+   ضوء ذهبي يدور مرة حول الإطار من الداخل، ثم يبقى الإطار ذهبيًا هادئًا حتى تُفتح صفحة الملهم. الكمبيوتر لا يتغير. */
+@property --x-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* القصّ على شكل الإطار: الصورة مكبّرة ١٫٠٦ في الموقع، فالقص بنسبة تعادل حواف البطاقة بعد التكبير */
+@media (hover: none) {
+  .wall .tile img { clip-path: inset(2.9% round 13px); }
+  .wall .tile, .wall .tile:hover { transform: none !important; transform-style: flat; z-index: auto;
+    box-shadow: 0 4px 12px rgba(6, 49, 53, .14), inset 0 0 0 1px #C9A35C; }
+  .wall .tile:hover .tile-b { transform: none; }
+  .wall .tile:hover .t-glare { opacity: 0; }
+  .wall:hover .tile:not(:hover) { filter: none; }
+  .wall .tile:hover img { transform: scale(1.06); }
+
+  .wall .tile .x-ring { position: absolute; inset: 0; z-index: 6; border-radius: inherit; pointer-events: none; opacity: 0; padding: 2px;
+    background: conic-gradient(from var(--x-a), transparent 0 55%, rgba(245, 207, 122, .2) 64%, #F5CF7A 76%, #FFF6DC 80%, #F5CF7A 84%, transparent 92%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .wall .tile .x-glint { position: absolute; inset: 0; z-index: 4; border-radius: inherit; overflow: hidden; pointer-events: none; }
+  .wall .tile .x-glint::before { content: ""; position: absolute; top: -10%; bottom: -10%; right: 130%; width: 45%; transform: skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 243, 214, .45), transparent); }
+
+  .wall .tile { transition: transform .18s ease, box-shadow .3s ease; }
+  .wall .tile.x-tap { transform: scale(.975) !important; box-shadow: 0 14px 26px -16px rgba(6, 49, 53, .6), inset 0 0 0 1.5px #E2C489; }
+  .wall .tile.x-tap img { transform: scale(1.12); transition: transform .9s cubic-bezier(.16, 1, .3, 1); clip-path: inset(5.4% round 12.5px); }
+  .wall .tile.x-tap .x-ring { opacity: 1; animation: x-ring-run .95s cubic-bezier(.45, .05, .25, 1) both; }
+  .wall .tile.x-tap .x-glint::before { right: -60%; transition: right .9s cubic-bezier(.16, 1, .3, 1); }
+  .wall .tile.x-tap .tile-b b { color: #F5CF7A; transition: color .3s; }
+  .wall .tile.x-tap.x-held .x-ring { animation: none; background: linear-gradient(135deg, #F5CF7A, #FFF6DC 30%, #C9A35C 55%, #F5CF7A 80%); }
+}
+@keyframes x-ring-run { from { --x-a: 0deg; } to { --x-a: 360deg; } }
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .wall .tile.x-tap .x-ring { animation: none; background: #F5CF7A; }
+  .wall .tile.x-tap .x-glint::before { transition: none; right: 130%; }
+}
