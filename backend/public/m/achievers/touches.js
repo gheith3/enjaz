@@ -1,3 +1,4 @@
+/* phone only */ if (window.matchMedia && matchMedia('(max-width: 1099.98px)').matches) {
 /* تعديلات الموبايل فقط — المنجزون: لمس صورة المنجز (انظر touches.css). البطاقات يعيد Livewire رسمها، فالمستمع على الصفحة كلها. */
 (function () {
   if (!matchMedia('(hover: none)').matches) return;
@@ -45,3 +46,5 @@
   var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(fit, 60); }).observe(document.body, { childList: true, subtree: true });
   addEventListener('load', fit); setTimeout(fit, 400);
 })();
+
+}

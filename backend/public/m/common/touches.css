@@ -5,3 +5,33 @@
   html, body { overflow-x: clip; max-width: 100%; }
   @supports not (overflow: clip) { body { overflow-x: hidden; } }
 }
+
+/* (٢٩ نوفمبر · مراجعة ١ #14 #15 #19) اللمسة الأولى تكفي: على شاشات اللمس لا «مرور» بالفأرة، فتأثيرات المرور تُلغى (كانت تجعل Safari
+   يعدّ اللمسة الأولى مرورًا فيلزم الضغط مرتين)، و«manipulation» يزيل انتظار اللمستين للتكبير */
+@media (hover: none) {
+  a, button, [role="button"], summary, label, .person-card, .chip { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .footer-redesign a:hover, .footer-redesign .footer-navigation a:hover { color: inherit; }
+  .footer-redesign .footer-socials a:hover { transform: none; background: inherit; border-color: inherit; color: inherit; }
+  .menu nav a:hover { background: none; }
+  .menu nav a:hover::after { transform: rotate(45deg); }
+  .menu-close:hover { background: inherit; }
+  .cards-ov .person-card:hover, .cards-ov .ach:not(.person-card):hover { transform: none; box-shadow: inherit; }
+  .cards-ov .person-card:hover .ach-img, .cards-ov .ach:not(.person-card):hover .ach-img { transform: none; filter: none; }
+  /* بدلها: استجابة فورية عند اللمس */
+  .footer-redesign a:active, .menu nav a:active { opacity: .7; }
+}
+
+/* (٢٩ نوفمبر · مراجعة ١ #19) القائمة على الهاتف تنزلق من جهة زرّها بحركة واحدة سلسة بلا وميض */
+@media (max-width: 760px) {
+  .menu { opacity: 1 !important; transform: translate3d(-100%, 0, 0) !important; will-change: transform; backface-visibility: hidden;
+    transition: transform .34s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .34s !important; }
+  .menu.open { transform: translate3d(0, 0, 0) !important; transition: transform .34s cubic-bezier(.2, .8, .2, 1) !important; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .menu, .menu.open { transition: none !important; } }
+
+/* (٢٩ نوفمبر · مراجعة ١ #1) الخط مائل على الآيفون (سفاري وكروم كلاهما WebKit): خط Cairo المتغيّر فيه محور ميل slnt
+   (من −١١ إلى ١١)، فنثبّته على ٠ ونمنع الميل المصطنع، فتبقى الحروف قائمة كما في التصميم. الوزن لا يتأثر. */
+@media (max-width: 1099.98px) {
+  :root, body { font-variation-settings: "slnt" 0 !important; font-synthesis: weight !important; font-style: normal; }
+  em, i, cite, address, q, blockquote, dfn, var { font-style: normal; }
+}

@@ -1,3 +1,4 @@
+/* phone only */ if (window.matchMedia && matchMedia('(max-width: 1099.98px)').matches) {
 /* تعديلات الموبايل فقط — جامعة صحار.
    «عن الجامعة»: إنفوجرافيك «اليوبيل الفضي»: الأولى بين الجامعات الخاصة، حلقة فضية تُرسم حول ٢٥ عامًا، الافتتاح، الكليات الست، الدرجات.
    «محطات»: «لوحة المطار»: السنة على بطاقات تنقلب، والعنوان تحتها، وسطر السنوات للتنقل، وشريط وقت يملأ حتى المحطة التالية.
@@ -99,3 +100,5 @@
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { box.classList.add('go'); play(); } else clearInterval(timer); }, { threshold: .4 }); io.observe(box);
   });
 })();
+
+}

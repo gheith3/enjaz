@@ -40,3 +40,18 @@
 @media (max-width: 760px) {
   .ach-filters.fed-open .chip, .ach-filters.x-fed-on .chip { padding: 0 5px !important; font-size: 10px !important; flex: 1 1 auto !important; }
 }
+
+/* (٢٩ نوفمبر · مراجعة ١ #3 #6) بلا حلقة دوّارة حول القسم المختار: الزر يتلوّن فورًا، وخط رفيع ينزلق تحته أثناء الانتظار */
+@media (hover: none) {
+  .ach-filters .chip.x-now::after { inset: auto 22% 3px !important; height: 2px !important; border: 0 !important; border-radius: 2px !important;
+    background: linear-gradient(90deg, transparent, #F4DFAE, transparent) !important; background-size: 200% 100% !important; animation: x-chip-bar 1s ease-in-out infinite !important; transform: none !important; }
+}
+@keyframes x-chip-bar { 0% { background-position: 100% 0; opacity: .4; } 50% { opacity: 1; } 100% { background-position: -100% 0; opacity: .4; } }
+
+/* (٢٩ نوفمبر · مراجعة ١ #17) البطاقات تظهر فورًا على الهاتف (في المنجزين والإنجازات): بلا تتابع ظهور ولا ضبابية تحميل،
+   فلا «تظهر صورة صورة» عند الرجوع من صفحة منجز */
+@media (max-width: 760px) {
+  .ach.t-pre { opacity: 1 !important; transform: none !important; }
+  .ach.t-show { transition: none !important; }
+  .ach-img.t-loading { filter: none !important; opacity: 1 !important; animation: none !important; }
+}

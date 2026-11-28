@@ -1,3 +1,4 @@
+/* phone only */ if (window.matchMedia && matchMedia('(max-width: 1099.98px)').matches) {
 /* تعديلات الموبايل فقط — ملهمون من عُمان: لمس صورة في «وجوهٌ تُلهمنا» (انظر touches.css). */
 (function () {
   if (!matchMedia('(hover: none)').matches) return;
@@ -25,3 +26,5 @@
   document.addEventListener('touchmove', function (e) { if (Math.abs(e.touches[0].clientY - y0) > 10) clear(); }, { passive: true });
   addEventListener('pageshow', clear);
 })();
+
+}

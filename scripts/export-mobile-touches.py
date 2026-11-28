@@ -15,7 +15,7 @@ OUT = os.path.join(ROOT, 'backend', 'public', 'm')
 
 SLUGS = {
     'عام': 'common', 'الرئيسية': 'home', 'الإنجازات': 'achievements', 'المنجزون': 'achievers', 'صفحة المنجز': 'achiever',
-    'ملهمون من عمان': 'inspiring', 'كلمة الرئيس والمسؤول (مشترك)': 'word', 'جائزة السلطان قابوس للثقافة': 'award-culture',
+    'ملهمون من عمان': 'inspiring', 'من نحن': 'about', 'كلمة الرئيس والمسؤول (مشترك)': 'word', 'جائزة السلطان قابوس للثقافة': 'award-culture',
     'جائزة السلطان قابوس للعمل التطوعي': 'award-volunteer', 'جائزة بلعرب': 'award-bilarab', 'الجامعات': 'universities',
     'المؤسسات': 'organizations', 'صفحات الجامعات (مشترك)': 'university-pages', 'صفحات المؤسسات (مشترك)': 'organization-pages',
     'جامعة السلطان قابوس': 'org-squ', 'جامعة التقنية والعلوم التطبيقية': 'org-utas', 'جامعة صحار': 'org-sohar',
@@ -24,6 +24,10 @@ SLUGS = {
     'وزارة الثقافة والرياضة والشباب': 'org-mcsy', 'وزارة التراث والسياحة': 'org-ministry-heritage-tourism',
 }
 IMAGES = {'المؤسسات/صور': 'img/organizations', 'الجامعات/صور': 'img/universities'}
+
+MEDIA = '(max-width: 1099.98px)'
+GUARD_OPEN = "/* phone only */ if (window.matchMedia && matchMedia('" + MEDIA + "').matches) {\n"
+GUARD_CLOSE = '\n}\n'
 
 # Preview-only switches: the approved design only.
 OFF = [
@@ -47,6 +51,10 @@ def main():
                 text = re.sub(pattern, repl, text)
             if '/__t/' in text:
                 raise SystemExit('an image path is left in ' + src)
+            if ext == 'js':
+                # Loaded as a normal deferred script on every screen (same timing as the preview on every browser),
+                # and runs only on phones: the desktop never executes a line of it.
+                text = GUARD_OPEN + text + GUARD_CLOSE
             os.makedirs(os.path.join(OUT, slug), exist_ok=True)
             open(os.path.join(OUT, slug, 'touches.' + ext), 'w', encoding='utf-8').write(text)
     for folder, target in IMAGES.items():

@@ -1,3 +1,4 @@
+/* phone only */ if (window.matchMedia && matchMedia('(max-width: 1099.98px)').matches) {
 /* تعديلات الموبايل فقط — وزارة الصحة (صفحة معاينة: الوزارة غير موجودة بعد في الموقع؛ «صفحات افتراضية.mjs» يبنيها من «بيانات.json»).
    التصميم نفسه المعتمد لوزارة الثقافة والرياضة والشباب، والمحتوى من «بيانات.json». */
 
@@ -182,3 +183,5 @@
     while (ul.scrollWidth > ul.clientWidth + 1 && s > 8) { s -= .25; ul.querySelectorAll('li').forEach(function (l) { l.style.setProperty('font-size', s + 'px', 'important'); }); } };
   fit(); setTimeout(fit, 600); if (document.fonts) document.fonts.ready.then(fit);
 })();
+
+}

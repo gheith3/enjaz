@@ -19,6 +19,7 @@ class MobileTouches
         ['#^/achievers$#', ['achievements', 'achievers']],
         ['#^/achievers/[^/]+$#', ['achiever']],
         ['#^/inspiring$#', ['inspiring']],
+        ['#^/about$#', ['about']],
         ['#^/awards/culture$#', ['word', 'award-culture']],
         ['#^/awards/volunteer$#', ['word', 'award-volunteer']],
         ['#^/awards/bilarab$#', ['word', 'award-bilarab']],

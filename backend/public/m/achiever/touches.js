@@ -1,3 +1,4 @@
+/* phone only */ if (window.matchMedia && matchMedia('(max-width: 1099.98px)').matches) {
 /* تعديلات الموبايل فقط — صفحة المنجز.
    ٥) «قالوا عن»: القول بعرض المستطيل كاملًا (سطر أو سطران) بدل سطرين متوازنين قصيرين.
    سكربت الموقع (achiever-said.js) يقسم القول إلى أسطر متساوية الطول. عند النقل إلى الموقع يكفي تغيير سطر واحد فيه:
@@ -39,3 +40,28 @@
   var rel = document.querySelector('section.gray .rel');
   if (rel) new MutationObserver(function () { setTimeout(trim, 50); }).observe(rel, { childList: true, subtree: true });
 })();
+
+/* (٢٩ نوفمبر · مراجعة ١ #15) «منجزون في نفس المجال»: سحب بالإصبع + تقدّم هادئ كل ٣ ثوانٍ يتوقف عند اللمس ويعود بعده */
+(function () {
+  if (!matchMedia('(max-width: 760px)').matches) return;
+  var tries = 0;
+  (function wait() {
+    var rel = document.querySelector('.rel');
+    if (!rel || !rel.querySelector('.rel-card')) { if (tries++ < 80) setTimeout(wait, 150); return; }
+    if (rel.classList.contains('x-swipe')) return;
+    rel.classList.add('x-swipe'); rel.classList.remove('rel-moving');
+    var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, hold = 0, tm = null;
+    var step = function () {
+      if (RM || Date.now() < hold || !rel.isConnected) return;
+      var card = rel.querySelector('.rel-card'), w = card ? card.getBoundingClientRect().width + 10 : 140;
+      var max = rel.scrollWidth - rel.clientWidth, cur = Math.abs(rel.scrollLeft);
+      if (cur >= max - 4) rel.scrollTo({ left: 0, behavior: 'smooth' }); else rel.scrollBy({ left: getComputedStyle(rel).direction === 'rtl' ? -w : w, behavior: 'smooth' });
+    };
+    var pause = function () { hold = Date.now() + 5000; };
+    rel.addEventListener('touchstart', pause, { passive: true });
+    rel.addEventListener('scroll', function () { if (Date.now() < hold) pause(); }, { passive: true });
+    new IntersectionObserver(function (es) { clearInterval(tm); if (es[0].isIntersecting) tm = setInterval(step, 3000); }, { threshold: .4 }).observe(rel);
+  })();
+})();
+
+}

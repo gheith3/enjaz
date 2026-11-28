@@ -477,3 +477,22 @@
   .x-sm2 .sm-c p { font-size: 10.5px !important; line-height: 1.6 !important; min-height: 3.2em; text-wrap: balance; }
   .x-sm2 .sm-for { font-size: 10px !important; line-height: 1.55 !important; min-height: 3.1em; display: grid !important; place-items: center; text-wrap: balance; }
 }
+
+/* (٢٩ نوفمبر · مراجعة ١ #11) نافذة الفائز: كل المعلومات في الشاشة بلا سحب — صورة أصغر، والعمل والدورة والتكريم شبكة مدمجة،
+   و«ملف المنجز» ظاهر دائمًا في الأسفل (لكل من له ملف) */
+@media (max-width: 760px) {
+  .aw-sheet .aw-card { max-height: calc(100dvh - 24px) !important; overflow-y: auto; padding-top: 10px !important; padding-bottom: 12px !important; display: flex !important; flex-direction: column; }
+  .aw-sheet .aw-card .aw-card-rib { height: 22px !important; }
+  .aw-sheet .aw-card .aw-disc.big { width: 104px !important; height: 104px !important; margin: -6px auto 6px !important; flex: none; }
+  .aw-sheet .aw-card h3 { margin: 2px 0 2px !important; font-size: 18px !important; line-height: 1.35 !important; }
+  .aw-sheet .aw-card .aw-card-k { margin: 0 0 8px !important; font-size: 12px !important; }
+  .aw-sheet .aw-card .aw-why { margin: 0 0 8px !important; padding: 12px 12px 10px !important; }
+  .aw-sheet .aw-card .aw-why p { margin: 0 !important; font-size: 12.5px !important; line-height: 1.75 !important; }
+  .aw-sheet .aw-card dl { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px !important; margin: 0 0 10px !important; }
+  .aw-sheet .aw-card dl > div { margin: 0 !important; padding: 8px 10px !important; }
+  .aw-sheet .aw-card dl > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .aw-sheet .aw-card dt { font-size: 10px !important; margin: 0 0 1px !important; }
+  .aw-sheet .aw-card dd { margin: 0 !important; font-size: 12px !important; line-height: 1.5 !important; }
+  .aw-sheet .aw-card .aw-card-go { flex: none; margin-top: auto !important; min-height: 46px !important; height: auto !important; padding: 10px 16px !important; font-size: 15px !important; }
+}
+@media (max-width: 760px) { .aw-sheet .aw-card .aw-card-rib, .aw-sheet .aw-card .aw-disc.big { align-self: center; } }
