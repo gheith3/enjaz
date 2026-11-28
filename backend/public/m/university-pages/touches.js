@@ -1,3 +1,4 @@
+/* phone only */ if (window.matchMedia && matchMedia('(max-width: 1099.98px)').matches) {
 /* تعديلات الموبايل فقط — صفحات الجامعات (مشترك). انظر touches.css. يعمل على ‎.u-page فقط. */
 (function () {
   var page = document.querySelector('.u-page');
@@ -141,3 +142,5 @@
     } else cm.classList.add('x-go');
   })();
 })();
+
+}

@@ -534,3 +534,14 @@
   .x-wp .wp-hero img { object-position: 50% 25%; }
 }
 @media (max-width: 760px) { .x-wp .wp-menu span { flex: none !important; width: 30px !important; height: 30px; } }
+
+/* (٢٩ نوفمبر · مراجعة ١ #18) لافتة كل دورة أقصر (نحو النصف): حشوة وخط ودائرة السنة أصغر */
+@media (max-width: 760px) {
+  .x-wn .wn-h { min-height: 0 !important; padding: 8px 14px 8px 12px !important; gap: 10px !important; border-radius: 16px !important; }
+  .x-wn .wn-h::after { top: 50% !important; transform: translateY(-50%) !important; font-size: 30px !important; opacity: .8; }
+  .x-wn .wn-y { width: 34px !important; height: 34px !important; font-size: 11px !important; box-shadow: 0 0 0 3px rgba(255, 255, 255, .25) !important; }
+  .x-wn .wn-h small { font-size: 10px !important; line-height: 1.3; }
+  .x-wn .wn-h h3 { font-size: 20px !important; line-height: 1.2 !important; }
+  .x-wn .wn-h em { position: relative !important; left: auto !important; bottom: auto !important; align-self: center !important; margin: 0 auto 0 0 !important; padding: 2px 8px !important; font-size: 9.5px !important; }
+  .x-wn .wn-h:has(em)::after { display: none; }
+}

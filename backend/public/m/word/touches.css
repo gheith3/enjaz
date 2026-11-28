@@ -137,3 +137,8 @@
   .u-page .ww-eyebrow { display: none !important; }
   .u-page .ww-title { margin-top: 0 !important; }
 }
+
+/* (٢٩ نوفمبر · مراجعة ١ #10 #12 #13) الاقتباس في غلاف الكلمة كاملًا بلا قطع */
+@media (max-width: 760px) {
+  :is(.u-page, .op-page, [data-award]) .ww-quote { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; max-height: none !important; text-align: right !important; text-align-last: auto !important; word-spacing: normal !important; }
+}

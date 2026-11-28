@@ -1,3 +1,4 @@
+/* phone only */ if (window.matchMedia && matchMedia('(max-width: 1099.98px)').matches) {
 /* تعديلات الموبايل فقط — الصفحة الرئيسية. يعمل بعد site.js. */
 (function () {
   var mobile = matchMedia('(max-width: 760px)');
@@ -211,3 +212,23 @@
     });
   })();
 })();
+
+/* (٢٩ نوفمبر · مراجعة ١ #2) رحلة عبر الزمن: عند الوصول إلى القسم تظهر الدوائر واحدة بعد أخرى بترتيب الرحلة (من فاطمة حتى عمر)،
+   ويُرسم الخط الذهبي بينها بالمدة نفسها. مرة واحدة. */
+(function () {
+  if (!matchMedia('(max-width: 760px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var tries = 0;
+  (function wait() {
+    var rail = document.querySelector('.t-time .tt-rail.x-snake'), path = rail && rail.querySelector('.x-snake-line path');
+    if (!rail || !path) { if (tries++ < 80) setTimeout(wait, 150); return; }
+    if (rail.classList.contains('x-seq')) return;
+    var B = rail.querySelectorAll(':scope > button');
+    B.forEach(function (b, k) { b.style.setProperty('--k', k); });
+    path.setAttribute('pathLength', '1');
+    rail.style.setProperty('--x-dur', (B.length * .14 + .3).toFixed(2) + 's');
+    rail.classList.add('x-seq');
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { rail.classList.add('x-go'); o.disconnect(); } }, { threshold: .15 }).observe(rail);
+  })();
+})();
+
+}

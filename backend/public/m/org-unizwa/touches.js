@@ -1,3 +1,4 @@
+/* phone only */ if (window.matchMedia && matchMedia('(max-width: 1099.98px)').matches) {
 /* تعديلات الموبايل فقط — جامعة نزوى.
    «عن الجامعة»: إنفوجرافيك «صفحات التقويم»: ورقتا تقويم ليومي الإنشاء وأول دفعة، ونمو التخصصات من ٣٠ إلى ١١٠، والانتقال من بركة الموز إلى فرق.
    «محطات»: «ألبوم الصور»: صور المحطات بطاقات مكدّسة بإطار أبيض، تنقلب الأولى إلى الخلف فتظهر التالية. الصور من مكتبة الجامعة.
@@ -96,3 +97,5 @@
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { box.classList.add('go'); play(); } else clearInterval(timer); }, { threshold: .4 }); io.observe(box);
   });
 })();
+
+}

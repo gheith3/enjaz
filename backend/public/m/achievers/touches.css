@@ -46,3 +46,34 @@
   .cards-ov .person-card h3 { display: block !important; -webkit-line-clamp: unset !important; white-space: nowrap !important; overflow: hidden; text-overflow: clip;
     margin: 0 !important; padding: 0 !important; line-height: 1.5 !important; text-align: center; }
 }
+
+/* (٢٩ نوفمبر · مراجعة ١ #4 #6) لمس بطاقة المنجز: الصورة لا تكبر ولا تخرج من إطارها، وبلا حلقة دوّارة — إطار ذهبي يضيء بهدوء */
+@media (hover: none) {
+  .cards-ov .person-card { overflow: hidden; -webkit-mask-image: -webkit-radial-gradient(white, black); }
+  .cards-ov .person-card.x-tap .ach-img, .cards-ov .person-card .ach-img { transform: none !important; }
+  .cards-ov .person-card.x-tap .x-ring, .cards-ov .person-card.x-tap.x-held .x-ring { animation: x-ring-glow .35s ease both !important; background: linear-gradient(135deg, #FFF6DC, #F5CF7A 45%, #C9A24E) !important; }
+}
+@keyframes x-ring-glow { from { opacity: 0; } to { opacity: 1; } }
+
+/* (٢٩ نوفمبر · مراجعة ١ #5) نقاط الياء تحت السطر لا تُقص في أسماء البطاقات */
+@media (max-width: 760px) {
+  .cards-ov .person-card h3 { line-height: 1.8 !important; overflow: visible !important; padding-bottom: 1px; }
+}
+
+/* (٢٩ نوفمبر · مراجعة ١ #7) منجز ومنجزة الأسبوع: الشرارات خلف الصورة تصعد بإيقاع واحد متتابع ونعومة، ونقاط الخريطة تتلألأ ببطء */
+@media (max-width: 760px) {
+  .week-card i.spark { animation: x-wk-rise 6s cubic-bezier(.45, 0, .55, 1) infinite !important; width: 5px !important; height: 5px !important; border-radius: 50% !important; }
+  .week-card i.spark:nth-of-type(1) { animation-delay: 0s !important; } .week-card i.spark:nth-of-type(2) { animation-delay: -1s !important; }
+  .week-card i.spark:nth-of-type(3) { animation-delay: -2s !important; } .week-card i.spark:nth-of-type(4) { animation-delay: -3s !important; }
+  .week-card i.spark:nth-of-type(5) { animation-delay: -4s !important; } .week-card i.spark:nth-of-type(6) { animation-delay: -5s !important; }
+  .week-card .t-spark { animation-duration: 4s !important; }
+}
+@keyframes x-wk-rise { 0% { opacity: 0; transform: translateY(18px) scale(.6); } 20% { opacity: .9; } 80% { opacity: .7; } 100% { opacity: 0; transform: translateY(-120px) scale(1); } }
+
+/* (٢٩ نوفمبر · مراجعة ١ #8 #17) بنر المنجزين: الصور ثابتة من أول تحميل، فلا تختفي وتعود عند الرجوع للأعلى أو من صفحة منجز
+   (Safari يعيد حركة الظهور عند إعادة رسم الطبقة) — يبقى انسياب الجدار الهادئ فقط */
+@media (max-width: 760px) {
+  .apw-t { animation: none !important; opacity: 1 !important; }
+  .apw-g { will-change: transform; backface-visibility: hidden; }
+  .apw-g img { content-visibility: visible; }
+}

@@ -1,3 +1,4 @@
+/* phone only */ if (window.matchMedia && matchMedia('(max-width: 1099.98px)').matches) {
 /* تعديلات الموبايل فقط — كلمة الرئيس / المسؤول (مشترك): «الورقة المنبثقة».
    «اقرأ الكلمة كاملة» تفتح ورقة من أسفل الشاشة فيها الكلمة كاملة مرة واحدة: يصغر الخط قليلًا إن لزم حتى تتسع للشاشة بلا سحب
    (وإن طالت كلمة جدًا فلا ينزل الخط عن ١١٫٥ ويُسمح بالسحب داخل الورقة). التوقيع بالخط العربي يُكتب من اليمين إلى اليسار. */
@@ -70,3 +71,22 @@
     if ((!all.length || !document.querySelector('.ww .ww-p')) && tries++ < 60) setTimeout(wait, 150);
   })();
 })();
+
+/* (٢٩ نوفمبر · مراجعة ١ #10 #12 #13) صورة صاحب الكلمة في الغلاف تُحمَّل فورًا على الهاتف: كانت «كسولة» داخل نافذة بارتفاع صفر
+   فلا يبدأ تحميلها (رؤساء الجامعات، الوزراء، وزير الديوان). */
+(function () {
+  if (!matchMedia('(max-width: 760px)').matches) return;
+  function eager() {
+    document.querySelectorAll('.ww-photo img, .ww-key img, .xw-fig img').forEach(function (img) {
+      if (img.loading !== 'eager') img.loading = 'eager';
+      if (!img.complete || !img.naturalWidth) { var s = img.getAttribute('src'); if (s) { img.removeAttribute('src'); img.setAttribute('src', s); } }
+    });
+  }
+  var tries = 0;
+  (function wait() {
+    if (!document.querySelector('.ww-photo img')) { if (tries++ < 80) setTimeout(wait, 150); return; }
+    eager(); setTimeout(eager, 1200);
+  })();
+})();
+
+}

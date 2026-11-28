@@ -1,3 +1,4 @@
+/* phone only */ if (window.matchMedia && matchMedia('(max-width: 1099.98px)').matches) {
 /* تعديلات الموبايل فقط — صفحات المؤسسات (مشترك). انظر touches.css. يعمل على ‎.op-page فقط. */
 (function () {
   if (!document.querySelector('.op-page, body.op-page') || !matchMedia('(max-width: 760px)').matches) return;
@@ -65,3 +66,5 @@
   var h1 = document.querySelector('.op-head h1'), h2 = document.querySelector('#op-word h2, #o-word-h');
   if (h1 && h2 && /^\s*وزارة/.test(h1.textContent)) h2.textContent = 'كلمة الوزير';
 })();
+
+}

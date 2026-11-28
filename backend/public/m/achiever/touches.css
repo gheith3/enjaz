@@ -89,3 +89,29 @@
   .x-band h3 .x-band-num { font-size: 24px !important; }
   .x-band p { margin: 1px 0 0 !important; font-size: 11px !important; line-height: 1.5 !important; }
 }
+
+/* (٢٩ نوفمبر · مراجعة ١ #16) إنجازات المنجز: صورة أساسية وتحتها ثلاثة إنجازات في كل سطر بدل اثنين */
+@media (max-width: 760px) {
+  .aj .ab-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+  .aj .ab-grid > .ab-t.xl { grid-column: 1 / -1 !important; }
+  .aj .ab-grid > .ab-t:not(.xl) { height: auto !important; min-height: 0 !important; aspect-ratio: 3 / 4.4; border-radius: 14px !important; }
+  .aj .ab-grid > .ab-t:not(.xl) .ab-cap { left: 4px !important; right: 4px !important; bottom: 4px !important; padding: 6px 7px !important; border-radius: 10px !important; }
+  .aj .ab-grid > .ab-t:not(.xl) .ab-cap * { font-size: 9px !important; line-height: 1.35 !important; }
+  .aj .ab-grid > .ab-t:not(.xl) .ab-cap b, .aj .ab-grid > .ab-t:not(.xl) .ab-cap strong, .aj .ab-grid > .ab-t:not(.xl) .ab-cap h3, .aj .ab-grid > .ab-t:not(.xl) .ab-cap h4 {
+    font-size: 10.5px !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+}
+
+/* (٢٩ نوفمبر · مراجعة ١ #15) «منجزون في نفس المجال»: شريط يُسحب بالإصبع يمينًا ويسارًا بانسيابية (بدل الحركة المتواصلة
+   التي لا تقبل السحب ويصعب لمس بطاقاتها المتحركة)، يتقدّم وحده بهدوء ويتوقف عند اللمس */
+@media (max-width: 760px) {
+  .rel.x-swipe { overflow-x: auto !important; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; mask-image: none !important; -webkit-mask-image: none !important; }
+  .rel.x-swipe::-webkit-scrollbar { display: none; }
+  .rel.x-swipe .rel-track { animation: none !important; transform: none !important; width: max-content !important; }
+  .rel.x-swipe .rel-group[aria-hidden="true"], .rel.x-swipe .rel-group + .rel-group { display: none !important; }
+  .rel.x-swipe .rel-card { scroll-snap-align: start; }
+}
+
+/* (٢٩ نوفمبر · مراجعة ١ #16) بلا فراغ بين صفوف الثلاثية: الصفوف بارتفاع بطاقاتها */
+@media (max-width: 760px) {
+  .aj .ab-grid, .aj .ab-grid:has(> .ab-t.xl:first-child) { grid-template-rows: none !important; grid-auto-rows: auto !important; align-items: start !important; }
+}

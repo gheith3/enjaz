@@ -1,3 +1,4 @@
+/* phone only */ if (window.matchMedia && matchMedia('(max-width: 1099.98px)').matches) {
 /* تعديلات الموبايل فقط — الإنجازات (وتعمل أيضًا في المنجزين). انظر touches.css. */
 (function () {
   var phone = matchMedia('(max-width: 760px)'), touch = matchMedia('(hover: none)');
@@ -80,3 +81,5 @@
   addEventListener('resize', function () { clearTimeout(t); t = setTimeout(pagers, 120); });
   document.addEventListener('livewire:navigated', pagers);
 })();
+
+}
