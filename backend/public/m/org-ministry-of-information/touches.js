@@ -1,0 +1,167 @@
+/* تعديلات الموبايل فقط — وزارة الإعلام (صفحة معاينة: الوزارة غير موجودة بعد في الموقع؛ «صفحات افتراضية.mjs» يبنيها من «بيانات.json»).
+   التصميم نفسه المعتمد لوزارة الثقافة والرياضة والشباب، والمحتوى من «بيانات.json». */
+
+(function () {
+  if (!document.querySelector('.op-page') || !matchMedia('(max-width: 760px)').matches) return;
+  var ar = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+  var onView = function (el, fn, th) { if (!('IntersectionObserver' in window)) return fn(); var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { fn(); io.disconnect(); } }, { threshold: th || .3 }); io.observe(el); };
+  var txt = function (e) { return e ? e.textContent.replace(/\s+/g, ' ').replace('↗', '').trim() : ''; };
+  // «عن المؤسسة»: الإنفوجرافيك بدل النص، في مستطيل النص نفسه وبارتفاع «بطاقة المؤسسة» المقابلة
+  function about(cls, html, go) {
+    var tries = 0;
+    (function wait() {
+      var box = document.querySelector('.op-about-grid > .x-about-text'), card = document.querySelector('.op-about-grid > .op-card');
+      if (!box || !card) { if (tries++ < 60) setTimeout(wait, 120); return; }
+      if (box.querySelector('.x-mi')) return;
+      box.classList.remove('x-fold', 'x-open'); box.classList.add('x-mi-on');
+      var ig = document.createElement('div'); ig.className = 'x-mi ' + cls; ig.innerHTML = html; box.appendChild(ig);
+      var fit = function () { box.style.height = card.offsetHeight + 'px'; };
+      fit(); addEventListener('resize', fit); setTimeout(fit, 700);
+      onView(box, function () { ig.classList.add('go'); go && go(ig); });
+    })();
+  }
+  // «المؤسسة في سطور»: البيانات من الصفحة نفسها (الأرقام، الرؤية والرسالة، الأولويات، المحطات)
+  function story(build) {
+    var tries = 0;
+    (function wait() {
+      var sb = document.querySelector('.op-story .op-story-box'), path = sb && sb.querySelector('.op-path li');
+      if (!path) { if (tries++ < 60) setTimeout(wait, 150); return; }
+      if (sb.querySelector('.x-sto')) return;
+      var S = {
+        stats: [].map.call(sb.querySelectorAll('.op-ribbon li'), function (li) { return { b: txt(li.querySelector('b')), s: txt(li.querySelector('span')) }; }),
+        dir: [].map.call(sb.querySelectorAll('.op-direction article'), function (a) { return { k: txt(a.querySelector('span')), h: txt(a.querySelector('h3')), p: txt(a.querySelector('p')) }; }),
+        goalsH: txt(sb.querySelector('.op-goals h3')), goals: [].map.call(sb.querySelectorAll('.op-goals li'), txt),
+        pathH: txt(sb.querySelector('.op-path h3')),
+        path: [].map.call(sb.querySelectorAll('.op-path li'), function (li) { var st = li.querySelector('.op-step'); return { y: txt(li.querySelector('.op-y')), b: txt(st && st.querySelector('b')), dec: txt(st && st.querySelector('.op-decree')), p: txt(st && st.querySelector('p')), now: li.classList.contains('is-now') }; })
+      };
+      var box = document.createElement('div'); box.className = 'x-sto'; sb.appendChild(box); sb.classList.add('x-sto-on');
+      build(box, S);
+    })();
+  }
+
+  /* «عن المؤسسة» (وزارة الإعلام): «شاشة البث»: شاشة نشرة داكنة بإشارة بث تنبض و«منذ ١٩٧٠»، وعنوانها «إعلامٌ عُماني بأداء تنافسي»
+     وشريط سفلي برسالة الوزارة، ثم ثلاث مهام بأيقونات، وفي الأسفل شريط «عاجل» يمرّ بأهداف الوزارة. المحتوى من رؤية الوزارة ورسالتها. */
+  about('x-tv',
+    '<div class="scr"><span class="live"><i></i>على الهواء منذ ١٩٧٠</span><span class="ant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><circle cx="12" cy="9" r="2"/><path d="M8 13a5.5 5.5 0 0 1 0-8M16 5a5.5 5.5 0 0 1 0 8M5.5 15.5a9 9 0 0 1 0-13M18.5 2.5a9 9 0 0 1 0 13"/></svg></span>' +
+      '<b class="hl">إعلامٌ عُماني<br>بأداء تنافسي</b><div class="l3"><small>الرسالة</small><span>تطوير الأداء الإعلامي العُماني</span></div></div>' +
+    '<ul class="ch"><li style="--i:0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3 3v14H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg></i>تنظيم العمل الإعلامي</li><li style="--i:1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 3 7-8"/><path d="M15 8h5v5"/></svg></i>الارتقاء بأداء الإعلاميين</li><li style="--i:2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></i>خدمات إعلامية ذكية</li></ul>' +
+    '<div class="chn"><small>محطات البث</small><div>' +
+      '<span><i></i><b>١٩٧٠</b><em>أول بث لإذاعة سلطنة عُمان</em></span>' +
+      '<span><i></i><b>١٩٨٦</b><em>وكالة الأنباء العُمانية</em></span>' +
+      '<span><i></i><b>٥</b><em>إذاعات اليوم</em></span></div></div>' +
+    '<div class="tk"><span>عاجل</span><div><p><b>تعزيز مكانة عُمان داخليًا وخارجيًا ◆ خدمات إعلامية ذات فعالية وكفاءة عالية ◆ أداء تنافسي للإعلام العُماني ◆ </b><b>تعزيز مكانة عُمان داخليًا وخارجيًا ◆ خدمات إعلامية ذات فعالية وكفاءة عالية ◆ أداء تنافسي للإعلام العُماني ◆ </b></p></div></div>');
+
+  /* «المؤسسة في سطور» (وزارة الإعلام): «الصفحة الأولى»: صفحة جريدة كاملة ظاهرة بلا تنقّل: ترويسة بخط الرقعة «سجلّ الإعلام العُماني»،
+     ثم الأرقام عناوين كبيرة بين خطوط الأعمدة، ثم الرؤية والرسالة عمودا رأي، ثم المحطات عناوين أخبار بتاريخها، والمسمى الحالي خبر رئيسي في إطار. */
+  story(function (box, S) {
+    var P = S.path, last = P[P.length - 1];
+    box.innerHTML = '<div class="x-np">' +
+      '<div class="mast"><small><span>منذ ' + esc(P[0].y) + '</span><span>' + ar(P.length) + ' مسميات</span></small><b>سجلّ الإعلام العُماني</b><i></i></div>' +
+      '<div class="nums">' + S.stats.map(function (s) { return '<div><b>' + esc(s.b) + '</b><small>' + esc(s.s) + '</small></div>'; }).join('') + '</div>' +
+      (S.dir.length ? '<div class="ed">' + S.dir.map(function (d) { return '<article><small>' + esc(d.k) + '</small><h4>' + esc(d.h) + '</h4><p>' + esc(d.p) + '</p></article>'; }).join('') + '</div>' : '') +
+      '<h3 class="sec"><span>' + esc(S.pathH || 'من النشأة إلى اليوم') + '</span></h3>' +
+      '<div class="lead"><span class="dl">' + esc(last.y) + ' · المسمى الحالي</span><b>' + esc(last.b) + '</b>' + (last.dec ? '<em>' + esc(last.dec) + '</em>' : '') + '<p>' + esc(last.p) + '</p></div>' +
+      '<ol class="news">' + P.slice(0, -1).reverse().map(function (p, i) { return '<li style="--i:' + i + '"><span class="dl">' + esc(p.y) + '</span><b>' + esc(p.b) + '</b>' + (p.dec ? '<em>' + esc(p.dec) + '</em>' : '') + '<p>' + esc(p.p) + '</p></li>'; }).join('') + '</ol></div>';
+    var np = box.querySelector('.x-np'); onView(np, function () { np.classList.add('go'); }, .1);
+  });
+})();
+
+/* ===== من تعاقبوا على قيادتها (٢٦ نوفمبر): الصور داخل الإطار. المسؤول في دائرة ضوء ومعلوماته، وتحته داخل الإطار نفسه
+   الوجوه كلها على قوس ذهبي، يكبر وجه المسؤول الحالي ويمتلئ القوس حتى موضعه. تتبدل وحدها، ولمس الوجه ينتقل إليه. ===== */
+(function () {
+  if (!document.querySelector('.op-page, body.op-page') || !matchMedia('(max-width: 760px)').matches) return;
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+  var tries = 0;
+  (function wait() {
+    var box = document.querySelector('.op-heads'), slides = box && box.querySelectorAll('.oh-slide');
+    if (!slides || !slides.length) { if (tries++ < 60) setTimeout(wait, 150); return; }
+    if (box.querySelector('.x-oh')) return;
+    var faces = box.querySelectorAll('.oh-dot');
+    var D = [].map.call(slides, function (s, i) {
+      var q = function (c) { var e = s.querySelector(c); return e ? e.textContent.replace(/\s+/g, ' ').replace('↗', '').trim() : ''; };
+      var img = s.querySelector('.oh-pic img'), dec = s.querySelector('.op-decree'), f = faces[i];
+      return { img: img ? img.getAttribute('src') : '', pos: img ? img.style.objectPosition : '', yrs: /ذي يزن/.test(q('.oh-name')) && !/–/.test(q('.oh-yrs')) ? '٢٠٢٠ – ٢٠٢٦' : q('.oh-yrs'), name: q('.oh-name'),  /* فترة السيد ذي يزن: ٢٠٢٠ – ٢٠٢٦ (أكّدها المستخدم ٢٦ نوفمبر؛ تُصحَّح في لوحة التحكم عند النشر) */
+        role: q('.oh-role'),
+        dec: dec ? dec.textContent.replace('↗', '').trim() : '', href: dec && dec.href ? dec.href : '', y: (f && f.querySelector('small') ? f.querySelector('small').textContent.trim() : '') || q('.oh-yrs'), now: s.classList.contains('is-now') || i === slides.length - 1 && /الحالي/.test(q('.oh-yrs') + (f ? f.textContent : '')) };
+    });
+    var n = D.length, el = document.createElement('div'); el.className = 'x-oh';
+    el.innerHTML = '<span class="x-oh-wm" aria-hidden="true"></span>' +
+      '<div class="x-oh-top"><div class="x-oh-ph"><span class="x-oh-ring"></span><span class="x-oh-pic"><img alt=""></span></div>' +
+        '<div class="x-oh-info"><span class="x-oh-yrs"></span><b class="x-oh-n"></b><small class="x-oh-r"></small><a class="x-oh-d" target="_blank" rel="noopener"></a></div></div>' +
+      '<div class="x-oh-arc" role="tablist"><svg aria-hidden="true"><path class="bg"/><path class="fg" pathLength="1"/></svg>' +
+        D.map(function (d, i) { return '<button type="button" role="tab" class="x-oh-f" aria-label="' + esc(d.name) + '"><span><img src="' + d.img + '" alt="" loading="lazy"' + (d.pos ? ' style="object-position:' + d.pos + '"' : '') + '></span><small>' + esc(d.now && !/\d/.test(d.y) ? 'الحالي' : d.y) + '</small></button>'; }).join('') + '</div>';
+    var stage = box.querySelector('.oh-stage'); (stage || box.firstChild).before(el); box.classList.add('x-oh-on');
+    var fb = el.querySelectorAll('.x-oh-f'), arc = el.querySelector('.x-oh-arc'), cur = -1, timer, pts = [];
+    // القوس: الوجوه على منحنى يبتسم داخل الإطار، الأول يمينًا
+    function layout() {
+      var W = arc.clientWidth, H = arc.clientHeight, pad = 20, dip = 32; pts = [];
+      fb.forEach(function (b, i) { var t = n > 1 ? i / (n - 1) : .5, x = W - pad - t * (W - 2 * pad), y = 8 + dip * (1 - Math.pow(2 * t - 1, 2)); pts.push([x, y + 17]); b.style.left = x + 'px'; b.style.top = y + 'px'; });
+      var d = 'M' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L');
+      el.querySelectorAll('.x-oh-arc path').forEach(function (p) { p.setAttribute('d', d); });
+      var fg = el.querySelector('.x-oh-arc .fg'), L = fg.getTotalLength(), acc = [0];
+      for (var k = 1; k < pts.length; k++) acc.push(acc[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+      el.__acc = acc.map(function (a) { return a / (acc[acc.length - 1] || 1); }); if (cur >= 0) fg.style.strokeDashoffset = 1 - el.__acc[cur];
+    }
+    function go(i) {
+      if (i === cur) return; cur = i; var d = D[i];
+      var im = el.querySelector('.x-oh-pic img'); im.src = d.img; im.style.objectPosition = d.pos || '50% 20%';
+      el.querySelector('.x-oh-yrs').textContent = d.yrs; el.querySelector('.x-oh-n').textContent = d.name; el.querySelector('.x-oh-r').textContent = d.role;
+      var a = el.querySelector('.x-oh-d'); a.textContent = d.dec; a.hidden = !d.dec; if (d.href) a.href = d.href; else a.removeAttribute('href');
+      el.querySelector('.x-oh-wm').textContent = ((d.y + ' ' + d.yrs).match(/[٠-٩\d]{4}/) || [''])[0].replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });  // كما في رؤساء الجامعات: أرقام لاتينية مفرّغة
+      el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); el.classList.toggle('now', !!d.now);
+      fb.forEach(function (b, k) { b.classList.toggle('on', k === i); b.classList.toggle('past', k < i); b.setAttribute('aria-selected', k === i); });
+      if (el.__acc) el.querySelector('.x-oh-arc .fg').style.strokeDashoffset = 1 - el.__acc[i];
+      var nm = el.querySelector('.x-oh-n'); nm.style.removeProperty('font-size'); var s = parseFloat(getComputedStyle(nm).fontSize);
+      while (nm.scrollWidth > nm.clientWidth + 1 && s > 11) { s -= .5; nm.style.fontSize = s + 'px'; }
+    }
+    function play() { clearInterval(timer); timer = setInterval(function () { go((cur + 1) % n); }, 3800); }
+    fb.forEach(function (b, k) { b.addEventListener('click', function () { go(k); play(); }); });
+    layout(); go(0); addEventListener('resize', layout);
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { el.classList.add('go'); play(); } else clearInterval(timer); }, { threshold: .35 }); io.observe(el);
+  })();
+})();
+
+/* رأس الصفحة (٢٦ نوفمبر): «الموقع الرسمي» مع المجالات (كما في وزارة التراث والسياحة)، وشريط الأقسام سطر واحد:
+   بلا «مؤسسات أخرى»، و«كلمة المسؤول» ← «كلمة الوزير». عند النقل إلى الموقع: يُضاف الموقع الرسمي في لوحة التحكم. */
+(function () {
+  if (!document.querySelector('.op-page') || !matchMedia('(max-width: 760px)').matches) return;
+  var areas = document.querySelector('.op-head .op-areas');
+  if (areas && !areas.querySelector('a')) {
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="https://www.mcsy.gov.om/" target="_blank" rel="noopener">الموقع الرسمي ↗</a>';
+    areas.appendChild(li);
+  }
+  // شريط الأقسام (تعديل ٢٦ نوفمبر): بسيط وواضح: أربعة أجزاء متساوية بنص واضح، بلا «مؤسسات أخرى»، و«كلمة الوزير»
+  var jump = document.querySelector('.op-head .op-jump');
+  if (jump && !jump.classList.contains('x-one')) {
+    jump.classList.add('x-one', 'x-seg');
+    jump.querySelectorAll('a').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (h === '#op-others') a.remove();
+      else if (h === '#op-word') a.textContent = 'كلمة الوزير';
+    });
+  }
+})();
+
+
+/* إنجازات المؤسسة (٢٦ نوفمبر): زر «جميع الإنجازات» تحت الإنجازات التسعة، إلى صفحة الإنجازات (فيها فلاتر الفترة والنوع على الهاتف) */
+(function () {
+  if (!document.querySelector('.op-page') || !matchMedia('(max-width: 760px)').matches) return;
+  var sec = document.querySelector('#op-ach'), grid = sec && sec.querySelector('.op-grid');
+  if (!grid || sec.querySelector('.x-ach-all')) return;
+  var n = grid.querySelectorAll('.op-card-a').length, ar = function (x) { return String(x).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var slug = location.pathname.replace(/\/+$/, '').split('/').pop();
+  var w = document.createElement('div'); w.className = 'x-ach-all';
+  w.innerHTML = '<a href="/organizations/' + slug + '/achievements">جميع الإنجازات <small>' + ar(n) + '</small><i>←</i></a>';
+  grid.after(w);
+})();
+
+/* المجالات و«الموقع الرسمي» في سطر واحد: يصغر الخط قليلًا إن لم تتسع */
+(function () {
+  if (!document.querySelector('.op-page') || !matchMedia('(max-width: 760px)').matches) return;
+  var ul = document.querySelector('.op-head .op-areas'); if (!ul) return;
+  var fit = function () { var s = 10; ul.querySelectorAll('li').forEach(function (l) { l.style.fontSize = ''; });
+    while (ul.scrollWidth > ul.clientWidth + 1 && s > 8) { s -= .25; ul.querySelectorAll('li').forEach(function (l) { l.style.setProperty('font-size', s + 'px', 'important'); }); } };
+  fit(); setTimeout(fit, 600); if (document.fonts) document.fonts.ready.then(fit);
+})();

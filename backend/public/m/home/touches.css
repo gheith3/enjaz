@@ -1,0 +1,332 @@
+/* ===================== تعديلات الموبايل فقط — الصفحة الرئيسية =====================
+   كل القواعد داخل max-width: 760px، فلا يتغير شيء على الكمبيوتر. */
+@media (max-width: 760px) {
+
+  /* ---- ١) صور العرض تحت البنر: بلا خلفية خضراء، أسهم بلا دوائر، الاسم في سطر واحد ---- */
+  .home-achievers, .home-achievers .strip-frame, .home-achievers .strip { background: none !important; box-shadow: none !important; }
+  .home-achievers .t-stage-light { display: none !important; }
+  .home-achievers .strip-arrow::before, .home-achievers .strip-arrow::after { display: none !important; }
+  .home-achievers .strip-arrow { color: #096770 !important; background: none !important; box-shadow: none !important; }
+  .home-achievers .strip-arrow svg { width: 20px !important; height: 20px !important; stroke-width: 2.4; }
+  .home-achievers .strip-name { white-space: nowrap !important; -webkit-line-clamp: unset !important; display: block !important;
+    width: max-content !important; max-width: none !important; margin-inline: auto !important; overflow: visible !important; }
+
+  /* ---- ٢) رحلة عبر الزمن ---- */
+  .t-time .tt-head p { white-space: nowrap; font-size: clamp(10px, 2.95vw, 12.5px); letter-spacing: -.15px; }
+  .t-time .tt-box { padding: 12px 12px 16px !important; }
+  .t-time .tt-stage { height: 200px !important; min-height: 0 !important; aspect-ratio: auto !important; }
+  /* النص (معتمد، ٢٥ نوفمبر): على الصورة العام يسارًا والمجال يمينًا مقابله، مع تدرّج من الأسفل. تحت الصورة: العنوان،
+     ثم الاسم كبيرًا، ثم «اقرأ القصة» لكل المحطات. كل سطر بارتفاع ثابت، فلا يتحرك الصندوق ولا الصور تحته. */
+  .t-time .tt-box { position: relative; }
+  .t-time .tt-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(0deg, rgba(4, 30, 33, .88) 0%, rgba(4, 30, 33, .45) 28%, rgba(4, 30, 33, 0) 55%); }
+  .t-time .tt-copy { position: static !important; height: auto !important; margin-top: 6px !important; display: grid !important; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 54px 40px 20px; justify-items: center; align-items: center; gap: 4px; padding: 0 4px; text-align: center; }
+  .t-time .tt-year { position: absolute !important; z-index: 4; left: 26px; top: 160px; margin: 0 !important; font-size: 40px !important; line-height: 1 !important; text-align: left !important; }
+
+  /* العنوان: كلماته تظهر واحدة بعد الأخرى، وبين علامتي اقتباس ذهبيتين خفيفتين */
+  .t-time .tt-title { position: relative; margin: 0 !important; padding: 0 18px; font-size: 17px !important; line-height: 1.55 !important; text-align: center !important; text-wrap: balance;
+    display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .t-time .tt-title::before, .t-time .tt-title::after { position: absolute; color: rgba(230, 193, 119, .55); font-size: 26px; font-weight: 900; line-height: 1; }
+  .t-time .tt-title::before { content: "❞"; right: 0; top: 0; }
+  .t-time .tt-title::after { content: "❝"; left: 0; bottom: -6px; }
+  .t-time .tt-title .x-w { display: inline-block; }
+
+  /* الاسم: كبير بتدرّج ذهبي، بين خيطين ذهبيين */
+  .t-time .tt-who { display: flex !important; flex-direction: column; align-items: center; min-width: 0; max-width: 100%; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+  .t-time .tt-who::before, .t-time .tt-who::after { display: none !important; }
+  .t-time .tt-name { display: flex; align-items: center; justify-content: center; gap: 10px; height: 38px; max-width: 100%; font-size: 23px !important; line-height: 38px !important; white-space: nowrap;
+    background: linear-gradient(180deg, #FFF1D2 0%, #E6C177 55%, #C6A15A 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; }
+  .t-time .tt-name::before, .t-time .tt-name::after { content: ""; flex: none; width: 22px; height: 1.5px; border-radius: 2px; }
+  .t-time .tt-name::before { background: linear-gradient(270deg, #E6C177, rgba(230, 193, 119, 0)); }
+  .t-time .tt-name::after { background: linear-gradient(90deg, #E6C177, rgba(230, 193, 119, 0)); }
+
+  /* المجال على الصورة يمينًا مقابل العام، وجملة التميّز لا تظهر */
+  .t-time .tt-chips { height: 0; overflow: visible; }
+  .t-time .tt-chips .tt-tag { display: none !important; }
+  .t-time .tt-chips .tt-field:not(.tt-tag) { position: absolute; z-index: 4; right: 26px; top: 170px; margin: 0 !important; padding: 4px 12px !important; border-radius: 999px !important;
+    background: rgba(4, 30, 33, .5) !important; border: 1px solid rgba(244, 223, 174, .45) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    color: #F4DFAE !important; font-size: 12px !important; font-weight: 800; line-height: 1.5; box-shadow: none !important; }
+
+  /* «اقرأ القصة»: شريط زجاجي بحافة ذهبية، فيه أيقونة كتاب، وسهم يتقدم، ولمعة تعبره كل حين */
+  .t-time .tt-go[hidden] { display: inline-flex !important; }
+  .t-time .tt-go { position: relative; overflow: hidden; display: inline-flex !important; align-items: center; gap: 4px; height: 19px; margin: -4px 0 0 !important; padding: 0 3px 0 8px !important;
+    border-radius: 999px; border: 1px solid rgba(230, 193, 119, .6) !important; background: linear-gradient(90deg, rgba(230, 193, 119, .08), rgba(230, 193, 119, .2)) !important;
+    color: #F4DFAE !important; font-size: 8px !important; font-weight: 800; text-decoration: none !important; box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .7); }
+  .t-time .tt-go::before { display: none; content: none; width: 0; height: 0; flex: none; order: -1;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4DFAE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z'/%3E%3Cpath d='M12 6v13.5'/%3E%3C/svg%3E"); }
+  .t-time .tt-go i { display: grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; background: linear-gradient(135deg, #F4DFAE, #C6A15A); color: #063135;
+    font-style: normal; font-size: 8.5px; font-weight: 900; transition: transform .3s; }
+  .t-time .tt-go::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 246, 222, .45) 50%, transparent 65%) no-repeat; background-size: 250% 100%; background-position: 150% 0;
+    animation: x-go-sweep 4.5s ease-in-out 1.5s infinite; }
+  .t-time .tt-go:active i { transform: translateX(-4px); }
+  /* الأسهم: أسفل قليلًا وأصغر */
+  .t-time .tt-nav { margin-top: 4px !important; gap: 8px !important; }
+  .t-time .tt-nav button { width: 25px !important; height: 25px !important; min-width: 0 !important; min-height: 0 !important; padding: 0 !important; }
+  .t-time .tt-nav button svg { width: 11px !important; height: 11px !important; }
+  .t-time .tt-nav .count { font-size: 10.5px !important; }
+  /* خط الصور على سطرين متصلين (يرسمه touches.js) */
+  .t-time .tt-rail.x-snake { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 18px; position: relative;
+    height: auto !important; margin-top: 27px !important; padding: 4px 0 !important; }
+  .t-time .tt-rail.x-snake > .line, .t-time .tt-rail.x-snake > .fill { display: none !important; }
+  .t-time .tt-rail.x-snake > button { position: relative !important; right: auto !important; left: auto !important; top: auto !important;
+    transform: none !important; margin: 0 auto !important; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .t-time .tt-rail.x-snake > button .th { width: 38px !important; height: 38px !important; }
+  .t-time .tt-rail.x-snake > button small { position: static !important; transform: none !important; font-size: 10.5px !important; font-weight: 700; }
+  .t-time .tt-rail.x-snake > svg.x-snake-line { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+  .x-snake-line path { fill: none; stroke: #d7b266; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+
+  /* ---- ٣) وجوه من عُمان: الصندوق بحجمه القديم (صورة يمينًا ونص يسارًا)، واللمسات الحالية باقية ---- */
+  .aisha-feature { display: grid !important; grid-template-columns: 44% 1fr; align-items: end; min-height: 0 !important; height: auto !important;
+    padding: 16px 14px 0 !important; overflow: hidden; }
+  .aisha-feature .aisha-art { grid-column: 1; grid-row: 1; position: relative !important; inset: auto !important; width: 100% !important; height: 218px !important;
+    margin: 0 !important; transform: none !important; }
+  .aisha-feature .aisha-portrait { position: absolute !important; bottom: 0; right: 0; left: auto !important; top: auto !important;
+    height: 218px !important; width: auto !important; max-width: none !important; transform: none; }
+  .aisha-feature .aisha-copy { grid-column: 2; grid-row: 1; position: relative !important; inset: auto !important; width: auto !important;
+    padding: 0 0 16px !important; margin: 0 !important; transform: none !important; text-align: start; align-self: center; }
+  .aisha-feature .aisha-label { font-size: 12px !important; }
+  .aisha-feature h2 { font-size: 21px !important; line-height: 1.45 !important; white-space: nowrap; margin: 2px 0 8px !important; }
+  .aisha-feature h2 .ln { display: inline !important; }
+  .aisha-feature .aisha-bio { padding: 10px 12px !important; border-radius: 12px !important; width: 100% !important; max-width: none !important; margin: 0 !important; }
+  .aisha-feature .aisha-bio p { font-size: 12.5px !important; line-height: 1.75 !important; }
+  .aisha-feature .aisha-bio a { font-size: 11.5px !important; margin-top: 6px !important; }
+
+  /* ---- ٤) جوائز وطنية: السطر في سطر واحد، والشعار الدوّار أصغر وأخفّ ---- */
+  .home-awards .ha-lead { white-space: nowrap; font-size: clamp(10px, 2.9vw, 12.5px); letter-spacing: -.15px; }
+  .home-awards .t-aw-wm { background-size: 48% auto !important; background-position: center !important; opacity: .045 !important; }
+
+  /* ---- ٥) ملهمون من عُمان: اثنان مقابل اثنين، باللمسات الحالية ---- */
+  .home-inspiring .t-deck { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px !important;
+    overflow: visible !important; height: auto !important; padding: 0 !important; margin-inline: 0 !important; scroll-snap-type: none !important; }
+  .home-inspiring .t-deck .t-pc { position: relative !important; inset: auto !important; transform: none !important; width: auto !important;
+    max-width: none !important; margin: 0 !important; opacity: 1 !important; flex: none !important; }
+  .home-inspiring .t-deck .t-pc .cv { aspect-ratio: 3 / 4; width: 100% !important; height: auto !important; }
+  .home-inspiring .t-deck .t-pc .cv img { width: 100%; height: 100%; object-fit: cover; }
+  .home-inspiring .t-deck .t-pc .nm { padding: 8px 10px !important; }
+  .home-inspiring .t-deck .t-pc .nm b { font-size: 13px !important; white-space: nowrap; }
+  .home-inspiring .t-deck .t-pc .nm-f { font-size: 10.5px !important; }
+
+  /* ---- ٦) المقالات: مقال بدر العلوي بنفس مستطيل مقال سامي الحارثي (يبنيه touches.js) ---- */
+  .home-articles .article-lead { display: none !important; }
+  .home-articles .am-item.x-lead-item { display: block !important; }
+
+  /* ---- ٧) الرياضة: خلفية بيضاء، والأسماء في سطر واحد ---- */
+  .home-sports .sports-caption h3 { white-space: nowrap; font-size: 12.5px !important; }
+  .home-sports .sports-field { white-space: nowrap; font-size: 10.5px !important; }
+
+  /* ---- ٨) القسم العلمي: «تعرف على المزيد» أسفل الصور كما في القديم ---- */
+  .science-editorial { display: flex !important; flex-direction: column; }
+  .science-editorial .sx-head { display: contents !important; }
+  .science-editorial .sx-ttl { order: 0; }
+  .science-editorial > :not(.sx-head) { order: 1; }
+  .science-editorial .sx-more { order: 2; align-self: center; margin: 16px auto 0 !important; padding: 8px 18px !important; border-radius: 99px !important;
+    background: #096770 !important; color: #fff !important; border: 0 !important; font-size: 13px !important; text-decoration: none !important; }
+
+  /* ---- ٩) آخر الصفحة: الشعار أسفل، والكلمات المتطايرة لا تتداخل، والسطر في سطر واحد ---- */
+  .t-cta .mark { top: auto !important; bottom: -24px !important; transform: none !important; }
+  .t-cta .in p { white-space: nowrap; font-size: clamp(10px, 2.85vw, 12.5px) !important; letter-spacing: -.15px; }
+}
+
+/* على الكمبيوتر: نسخة المقال المصغرة مخفية */
+.home-articles .am-item.x-lead-item { display: none; }
+@media (max-width: 760px) {
+  .home-sports .sports-caption { overflow: hidden; }
+  .home-sports .sports-caption h3, .home-sports .sports-field { display: block; width: max-content; max-width: none; margin-inline: auto; }
+}
+
+/* رحلة عبر الزمن: حركة ظهور كل محطة (touches.js يضيف ‎.x-swap) */
+@keyframes x-go-sweep { 0%, 70% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+@keyframes x-tt-word { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes x-tt-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes x-tt-line { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes x-tt-arrow { 0%, 100% { transform: none; } 50% { transform: translateX(-4px); } }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .t-time.x-swap .tt-title .x-w { animation: x-tt-word .55s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 70ms) both; }
+  .t-time.x-swap .tt-name { animation: x-tt-wipe .9s cubic-bezier(.65, 0, .35, 1) .25s both; }
+  .t-time.x-swap .tt-name::before { transform-origin: left; animation: x-tt-line .6s cubic-bezier(.16, 1, .3, 1) .9s both; }
+  .t-time.x-swap .tt-name::after { transform-origin: right; animation: x-tt-line .6s cubic-bezier(.16, 1, .3, 1) .9s both; }
+  .t-time .tt-go i { animation: x-tt-arrow 1.8s ease-in-out infinite; }
+}
+
+/* العام: عدّاد — كل رقم تغيّر يصعد القديم منه ويختفي ويصعد الجديد مكانه، رقمًا بعد رقم (touches.js يبني ‎.x-odo).
+   في كل خانة رقمان فقط، فلا يظهر شيء خارج مكان العام. */
+.t-time .tt-year .x-odo { display: inline-flex; direction: ltr; line-height: 1; }
+.t-time .tt-year .x-odo > span { position: relative; display: block; height: 1em; padding: 0 .02em; clip-path: inset(0 -30%); }
+.t-time .tt-year .x-odo b { display: block; height: 1em; line-height: 1; font-weight: 900; text-align: center;
+  background: linear-gradient(180deg, #FFF1D2, #E6C177 55%, #B48A43); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.t-time .tt-year .x-odo b.x-old { position: absolute; inset: 0 0 auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .t-time .tt-year .x-odo b.x-new { animation: x-odo-in .75s cubic-bezier(.22, 1.2, .36, 1) var(--d, 0s) both; }
+  .t-time .tt-year .x-odo b.x-old { animation: x-odo-out .55s cubic-bezier(.55, 0, .7, .2) var(--d, 0s) both; }
+}
+@keyframes x-odo-in { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes x-odo-out { from { transform: none; opacity: 1; } to { transform: translateY(-100%); opacity: 0; } }
+.t-time .tt-year { overflow: visible; }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  /* المجال: يتفتح من اليمين كشريط، تُرسم حافته الذهبية، ثم يظهر نصه */
+}
+@keyframes x-field-open { 0% { clip-path: inset(0 0 0 100% round 999px); color: transparent; } 70% { clip-path: inset(0 0 0 0 round 999px); color: transparent; } 100% { clip-path: inset(0 0 0 0 round 999px); } }
+@keyframes x-field-glow { 0% { box-shadow: 0 0 0 0 rgba(244, 223, 174, .7); } 100% { box-shadow: 0 0 0 10px rgba(244, 223, 174, 0); } }
+
+/* لحظة الانتقال: صندوق النص لا يتحرك ولا يُموَّه (كانت حركته تُنزل العام والمجال مؤقتًا خلف سطر الصور)،
+   والاختفاء والظهور على العنوان والاسم و«اقرأ القصة» فقط. */
+@media (max-width: 760px) {
+  .t-time .tt-copy, .t-time .tt-copy.out { transform: none !important; filter: none !important; animation: none !important; opacity: 1 !important; transition: none !important; }
+  .t-time .tt-copy > .tt-title, .t-time .tt-copy > .tt-who > .tt-name, .t-time .tt-copy > .tt-go { transition: opacity .3s ease; }
+  .t-time .tt-copy.out > .tt-title, .t-time .tt-copy.out > .tt-who > .tt-name, .t-time .tt-copy.out > .tt-go { opacity: 0; }
+}
+
+/* «اقرأ القصة» يظهر بعد اكتمال الاسم */
+@keyframes x-go-in { from { opacity: 0; transform: translateY(6px) scale(.92); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .t-time.x-swap .tt-copy > .tt-go { animation: x-go-in .5s cubic-bezier(.16, 1, .3, 1) 1.2s both; }
+}
+
+/* المجال يتحرك مع السنة في اللحظة نفسها: touches.js يضيف ‎.x-yr حين يبدأ العدّاد */
+@keyframes x-field-in { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .t-time.x-yr .tt-chips .tt-field:not(.tt-tag) { animation: x-field-soft .7s cubic-bezier(.2, .7, .2, 1) both; }
+}
+
+@keyframes x-field-soft { from { opacity: 0; filter: blur(6px); transform: scale(.94); } to { opacity: 1; filter: none; transform: none; } }
+/* «اقرأ القصة» تتلاشى مع تلاشي الاسم (حركة ظهورها لا تمنع ذلك) */
+@media (max-width: 760px) {
+  .t-time .tt-copy.out > .tt-go { animation: none !important; opacity: 0 !important; }
+}
+/* الأسهم والعدّاد في الخانة الفارغة آخر السطر الثاني، بمحاذاة صوره، فلا يزيد طول المستطيل (يضعها touches.js) */
+@media (max-width: 760px) {
+  .t-time .tt-nav.x-slot { position: absolute !important; z-index: 2; margin: 0 !important; grid-area: auto !important; grid-row: auto !important; grid-column: auto !important; display: grid !important; grid-template-columns: auto auto; grid-template-areas: "c c" "p n";
+    justify-items: center; align-items: center; gap: 3px 4px !important; transform: translate(50%, -50%); }
+  .t-time .tt-nav.x-slot .count { grid-area: c; font-size: 10px !important; line-height: 1.2; }
+  .t-time .tt-nav.x-slot .prev { grid-area: p; } .t-time .tt-nav.x-slot .next { grid-area: n; }
+  .t-time .tt-nav.x-slot button { width: 22px !important; height: 22px !important; }
+  .t-time .tt-nav.x-slot button svg { width: 10px !important; height: 10px !important; }
+}
+
+/* الأسهم والعدّاد محذوفان */
+@media (max-width: 760px) {
+  .t-time .tt-nav, .t-time .tt-nav.x-slot { display: none !important; }
+}
+
+/* ===== تعديلات ٢٥ نوفمبر (الصفحة الرئيسية، الهاتف فقط) ===== */
+@media (max-width: 760px) {
+  /* صور العرض تحت البنر: الأسماء بمقاس واحد (الاسم والقبيلة فقط، يختصرها touches.js)، والاسم تحت الصورة الوسطى في منتصفها */
+  .home-achievers .strip-name { font-size: 10.5px !important; }
+  .home-achievers .strip > button.center .strip-name { font-size: 11.5px !important; }
+  /* «المزيد»: يسارًا في سطر الاسم (مكانه القديم)، ثابت ومستقل فلا يؤثر في توسيط الاسم ولا يتحرك مع الصور */
+  .home-achievers { position: relative; }
+  .home-achievers .strip-nav .strip-discover { visibility: hidden !important; }
+  .home-achievers .x-discover { position: absolute; z-index: 3; left: 8px; top: var(--x-dy, 140px); margin: 0; transform: translateY(-50%); }
+  .home-achievers .x-discover a { display: inline-flex; align-items: center; gap: 5px; color: #096770; font-size: 12px; font-weight: 800; text-decoration: none; }
+  /* الاسم تحت الصورة الوسطى في منتصفها تمامًا */
+  .home-achievers .strip > button { flex-direction: column; align-items: center !important; }
+  .home-achievers .strip > button .strip-name { align-self: center !important; margin-inline: 0 !important; left: 0 !important; right: 0 !important; transform: none !important; }
+  /* الخط الذي يقطع الصفحة فوق الصور (حد البياض تحت البنر): يتدرّج البياض فيختفي الحد */
+  .home-achievers { background: linear-gradient(180deg, #fff 0, #fff 12%, rgba(255, 255, 255, 0) 100%) !important; }
+
+  /* الإطار الأخضر حول الصور الرمادية: أرفع ٥٠٪ */
+  .home-achievers .strip > button:not(.center) .strip-photo::after { border-width: 1px !important; }
+  .home-achievers .strip > button:not(.center) .t-sring { padding: 1px !important; }
+
+  /* عائشة السيفي: صندوق التعريف أقصر ومزاح يسارًا قليلًا، والصورة كاملة غير مقطوعة من أسفل (الخطوط كما في أقدم تصميم) */
+  .aisha-feature { min-height: 252px !important; }
+  .aisha-feature .aisha-copy { transform: translateX(-8px) !important; }
+  .aisha-feature .aisha-art, .aisha-feature .aisha-portrait { height: 236px !important; }
+  .aisha-feature .aisha-bio { padding: 7px 10px !important; min-height: 0 !important; height: auto !important; }
+  .aisha-feature .aisha-bio p { margin: 0 !important; }
+  .aisha-feature .aisha-bio p { font-size: 11.5px !important; line-height: 1.65 !important; }
+  .aisha-feature .aisha-bio a { margin-top: 3px !important; font-size: 11px !important; }
+
+  /* ملهمون من عُمان: الأربعة في سطر واحد، وصندوق الأسماء أقصر */
+  .home-inspiring .t-deck { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
+  .home-inspiring .t-deck .t-pc .cv { aspect-ratio: 3 / 4.2; border-radius: 12px !important; }
+  .home-inspiring .t-deck .t-pc .nm { min-height: 0 !important; height: auto !important; padding: 4px 4px 5px !important; margin-top: 4px !important; gap: 0 !important; justify-content: center !important; border-radius: 10px !important; }
+  .home-inspiring .t-deck .t-pc .nm-tx { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center; }
+  .home-inspiring .t-deck .t-pc .nm-tx b { order: 1; }
+  .home-inspiring .t-deck .t-pc .nm-tx .nm-f { order: 2; }
+  .home-inspiring .t-deck .t-pc .nm b { font-size: 9.5px !important; line-height: 1.5 !important; }
+  .home-inspiring .t-deck .t-pc .nm-f { font-size: 8px !important; line-height: 1.4 !important; }
+  .home-inspiring .t-deck .t-pc .nm-go { display: none !important; }
+
+  /* المقالات: ٣ مقالات، و«كل المقالات» في الأسفل بخلفية خضراء */
+  .home-articles .am-list > li:nth-child(n+4) { display: none !important; }
+  .home-articles .am-head .am-all { display: none !important; }
+  .home-articles .x-all { display: flex; justify-content: center; margin-top: 12px; }
+  .home-articles .x-all a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 22px; border-radius: 999px; background: #096770; color: #fff; font-size: 13px; font-weight: 800;
+    text-decoration: none; box-shadow: 0 10px 18px -12px rgba(6, 49, 53, .7); }
+
+  /* الرياضة على خلفيتها الخضراء: العنوان ذهبي واضح */
+  .home-sports .sec-title h2 { background: linear-gradient(180deg, #FFF1D2, #E6C177 60%, #C6A15A) !important; -webkit-background-clip: text !important; background-clip: text !important;
+    color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; }
+
+  /* شعار «إنجازات» أسفل آخر الصفحة: أنزل بنحو ٢ سم، وأصغر ١٠٪ */
+  .t-cta .mark { transform: translateY(66px) scale(.9) !important; transform-origin: 50% 100%; }
+}
+
+@media (max-width: 760px) {
+  /* الرياضة: كل الأسماء على خط واحد (الاسم الطويل يصغر خطه ويبقى في السطر نفسه) */
+  .home-sports .sports-caption h3 { height: 22px !important; line-height: 22px !important; display: flex !important; align-items: center; justify-content: center; }
+  /* الأدب: الاسم والمجال أسفل قليلًا ككتلة واحدة، بمحاذاة أسفل البطاقة */
+  .home-culture .person .badge, .home-culture .person .name { translate: 0 4px; }
+}
+
+@media (max-width: 760px) {
+  /* ملهمون من عُمان: المجال بلا نقطة قبله */
+  .home-inspiring .t-pc .nm-f::before { display: none !important; content: none !important; }
+  .home-inspiring .t-pc .nm-f { padding-inline-start: 0 !important; gap: 0 !important; }
+  .home-inspiring .t-pc .nm::before { display: none !important; }
+}
+
+@media (max-width: 760px) {
+  /* الاسم داخل المستطيل الأخضر في منتصفه عموديًا */
+  .home-achievers .strip > button .strip-name { padding: 3px 10px 4px !important; line-height: 1.5 !important; }
+
+  /* عائشة السيفي: الصورة يمينًا قليلًا فلا تتداخل مع صندوق الكلام، والصندوق أقصر */
+  .aisha-feature .aisha-portrait { left: auto !important; right: -18px !important; }
+  .aisha-feature .aisha-bio { padding: 6px 9px !important; }
+  .aisha-feature .aisha-bio p { font-size: 11px !important; line-height: 1.55 !important; }
+  .aisha-feature .aisha-bio a { margin-top: 2px !important; font-size: 10.5px !important; }
+  /* الخطوط: أكبر ومتناسقة مع الصورة، وتمتد حتى يسار الصفحة */
+  .aisha-feature svg.aisha-lines { left: auto !important; right: -14px !important; top: auto !important; bottom: -4px !important;
+    width: calc(100% + 245px) !important; max-width: none !important; height: auto !important; }
+}
+
+@media (max-width: 760px) {
+  /* عائشة: الصورة أسفل حتى حافة القسم فلا يظهر تحتها شيء من الخلفية */
+  .aisha-feature .aisha-portrait { bottom: -10px !important; top: auto !important; }
+  /* صندوق الكلام: ينتهي قريبًا من «اقرأ عن إنجازها» (كان للرابط ارتفاع أدنى ٤٠ بكسل) */
+  .aisha-feature .aisha-bio a { min-height: 0 !important; height: auto !important; padding: 2px 0 !important; }
+  .aisha-feature .aisha-bio { padding-bottom: 6px !important; }
+  /* الشريطان الأخضر والأبيض: أعلى يمينًا فيلتفّان حول الصورة (يمدّهما touches.js رأسيًا) */
+  .aisha-feature svg.aisha-lines { height: 300px !important; bottom: -24px !important; }
+}
+
+/* عائشة السيفي: الخط الذهبي تحت الاسم محذوف */
+@media (max-width: 760px) {
+  .aisha-feature .aisha-copy h2::after { background: none !important; box-shadow: none !important; border: 0 !important; }   /* الخط شفاف ومساحته باقية، فلا يتحرك الاسم */
+}
+
+/* شريط القطاع العسكري والأمني: الشعارات الرسمية (طولية) داخل البطاقات نفسها */
+@media (max-width: 760px) {
+  .home-partners .partners-row--military .partner.x-mil-logo img { width: 100% !important; height: 100% !important; object-fit: contain !important; padding: 4px; box-sizing: border-box; filter: none !important; opacity: 1 !important; }
+}
+
+/* (٢٧ نوفمبر) اسم كل مؤسسة عسكرية تحت شعارها */
+@media (max-width: 760px) {
+  .home-partners .partners-row--military .partner.x-mil-logo { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: auto !important; min-height: 96px; padding: 8px 6px 7px !important; }
+  .home-partners .partners-row--military .partner.x-mil-logo img { width: 100% !important; height: 58px !important; flex: none; padding: 0 !important; }
+  .home-partners .partners-row--military .partner.x-mil-logo small { display: block; max-width: 100%; color: #063135; font-size: 10px; font-weight: 800; line-height: 1.3; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 760px) {
+  .home-partners .partners-row--military .partner.x-mil-logo small { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; font-size: 9.5px !important; line-height: 1.25 !important; }
+  .home-partners .partners-row--military .partner.x-mil-logo img { height: 54px !important; }
+}
+
+/* (٢٨ نوفمبر) مربعات القطاع العسكري بنفس ارتفاع بقية الصفوف (٥٦): الشعار بجانب الاسم */
+@media (max-width: 760px) {
+  .home-partners .partners-row--military .partner.x-mil-logo { flex-direction: row !important; justify-content: center; gap: 4px !important; height: 56px !important; min-height: 0 !important; padding: 5px 6px !important; }
+  .home-partners .partners-row--military .partner.x-mil-logo img { width: 34px !important; height: 40px !important; flex: none; }
+  .home-partners .partners-row--military .partner.x-mil-logo small { flex: 1; min-width: 0; font-size: 8.5px !important; line-height: 1.3 !important; text-align: right !important; white-space: normal !important; }
+}

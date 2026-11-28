@@ -69,7 +69,10 @@ class LayoutTest extends TestCase
 
         // One merged stylesheet for the page (resources/site/css-bundles), not one per design file.
         $links = collect(explode('<link', $html))->filter(fn ($l) => str_contains($l, 'rel="stylesheet"'));
-        $this->assertCount(1, $links);
+        // Phone-only touches (public/m) come on top, each limited to phones by its media query (MobileTouches).
+        [$phone, $site] = $links->partition(fn ($l) => str_contains($l, 'href="/m/'));
+        $this->assertCount(1, $site);
+        $phone->each(fn ($l) => $this->assertStringContainsString('media="(max-width: 1099.98px)"', $l));
         // Banner entrance motion plays on every page (the approved motion); nothing finishes it early.
         $this->assertStringNotContainsString('x-instant', $html);
         // Nothing holds the first paint or renders pages in the background (they made the site feel slow).

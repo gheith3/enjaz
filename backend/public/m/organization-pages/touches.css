@@ -1,0 +1,90 @@
+/* ===================== تعديلات الموبايل فقط — صفحات المؤسسات (مشترك) =====================
+   وزارة الثقافة والرياضة والشباب، وزارة التراث والسياحة، وكل ملف مؤسسة:
+   ١) «عن المؤسسة» و«بطاقة المؤسسة» متقابلتان. النص الطويل يُطوى و«اقرأ المزيد» يفتحه.
+   ٢) «من تعاقبوا على قيادتها» يرتفع إلى أسفل كلمة المسؤول، وصوره كلها ظاهرة بلا سحب لليسار (في سطرين إن كثرت).
+   ٣) «المؤسسة في سطور» أبسط: الأرقام في صفين مختصرين، والمحطات سطرًا واحدًا لكل محطة (السنة والاسم والمرسوم)،
+      وتفاصيل المحطة تظهر عند لمسها.
+   كلمة المسؤول في مجلد «كلمة الرئيس والمسؤول (مشترك)». */
+@media (max-width: 760px) {
+
+  /* ---- ١) عن المؤسسة + بطاقتها ---- */
+  .op-page .op-about-grid { display: grid !important; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important; gap: 10px !important; align-items: start; }
+  .op-page .op-about-grid.no-text { grid-template-columns: 1fr !important; }
+  .op-page .op-about-main { grid-column: 1 / -1; min-width: 0; }
+  .op-page .op-about-main > .op-h { margin-bottom: 2px; }
+  .op-page .op-about-grid > .x-about-text { position: relative; min-width: 0; margin: 0; padding: 12px 12px; border: 1px solid #E8DFC9; border-radius: 18px; background: #fff; box-shadow: 0 14px 26px -22px rgba(6, 49, 53, .45); }
+  .op-page .op-about-grid > .x-about-text p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.95; }
+  .op-page .op-about-grid > .x-about-text.x-fold { max-height: var(--x-h); overflow: hidden; padding-bottom: 44px; }
+  .op-page .op-about-grid > .x-about-text.x-fold::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; border-radius: 0 0 18px 18px; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 70%); }
+  .op-page .op-about-grid > .x-about-text.x-open { max-height: none; }
+  .op-page .op-about-grid > .x-about-text.x-open::after { display: none; }
+  .op-page .x-more { position: absolute; z-index: 1; bottom: 10px; inset-inline: 12px; min-height: 30px; border: 1px solid #C6A15A; border-radius: 999px; background: #fff; color: #8A6A2E; font: inherit; font-size: 12px; font-weight: 800; }
+  .op-page .x-about-text.x-open .x-more { position: static; width: 100%; margin-top: 6px; }
+  .op-page .op-card { min-width: 0; margin: 0 !important; padding: 12px 10px; border-radius: 18px; }
+  .op-page .op-card h3 { gap: 6px; margin: 0 0 6px; font-size: 13px; }
+  .op-page .op-card h3 svg { width: 16px; height: 16px; }
+  .op-page .op-card dl > div { padding: 7px 0; }
+  .op-page .op-card dt { font-size: 10px; }
+  .op-page .op-card dd { font-size: 11.5px; line-height: 1.6; overflow-wrap: anywhere; }
+  .op-page .op-card dd small { font-size: 9.5px; }
+
+  /* ---- ٢) من تعاقبوا على قيادتها: تحت كلمة المسؤول، بلا سحب ---- */
+  .op-page .x-heads-sec .op-heads { margin: 0; }
+  .op-page .x-heads-sec .op-heads > h3 { display: none; }
+  .op-page .oh-track { display: grid !important; grid-template-columns: repeat(var(--x-cols, 5), minmax(0, 1fr)) !important; gap: 10px 4px !important;
+    overflow: visible !important; width: auto !important; margin-inline: 0 !important; padding: 4px 0 0 !important; scroll-snap-type: none !important; }
+  .op-page .oh-track .oh-line { display: none !important; }
+  .op-page .oh-track .oh-dot { width: auto !important; min-width: 0 !important; flex: none !important; margin: 0 !important; }
+  .op-page .oh-track .oh-face { width: min(48px, 100%) !important; height: auto !important; aspect-ratio: 1; margin-inline: auto; }
+  .op-page .oh-track .oh-dot small { font-size: 10px; }
+
+  /* ---- ٣) المؤسسة في سطور: أبسط ---- */
+  .op-page .op-story-box { padding: 12px !important; }
+  .op-page .op-ribbon { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; margin-bottom: 14px !important; }
+  .op-page .op-ribbon li { min-height: 0 !important; padding: 8px 10px !important; border-radius: 12px; }
+  .op-page .op-ribbon li b { font-size: 18px !important; line-height: 1.3; }
+  .op-page .op-ribbon li span { font-size: 10.5px !important; line-height: 1.5; }
+  .op-page .op-direction { gap: 8px !important; }
+  .op-page .op-direction article { padding: 10px 12px !important; }
+  .op-page .op-direction h3 { font-size: 14px !important; }
+  .op-page .op-direction p { font-size: 12px !important; line-height: 1.8 !important; }
+  .op-page .op-goals li { font-size: 12px !important; line-height: 1.8 !important; padding-block: 4px !important; }
+
+  /* المحطات: سطر لكل محطة */
+  .op-page .op-path h3 { margin-bottom: 8px; font-size: 15px; }
+  .op-page .op-path ol { position: relative; display: grid; gap: 0 !important; margin: 0; padding: 0; }
+  .op-page .op-path ol::before { content: ""; position: absolute; top: 14px; bottom: 14px; right: 25px; width: 2px; background: linear-gradient(180deg, #E8D7AE, #C6A15A, #E8D7AE); }
+  .op-page .op-path li { position: relative; display: grid !important; grid-template-columns: 52px minmax(0, 1fr); align-items: start; gap: 10px; margin: 0 !important; padding: 6px 0 !important;
+    border: 0 !important; background: none !important; box-shadow: none !important; cursor: pointer; }
+  .op-page .op-path li::before, .op-page .op-path li::after { display: none !important; }
+  .op-page .op-path .op-y { position: relative; z-index: 1; display: grid !important; place-items: center; width: 52px !important; height: 26px !important; margin: 0 !important; border-radius: 999px !important;
+    background: #fff !important; border: 1.5px solid #C6A15A !important; color: #8A6A2E !important; font-size: 12px !important; font-weight: 900; box-shadow: 0 0 0 4px #FFFDF8 !important; }
+  .op-page .op-path li.is-now .op-y { background: #0C7F89 !important; border-color: #0C7F89 !important; color: #fff !important; }
+  .op-page .op-path .op-step { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; margin: 0 !important; padding: 3px 0 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+  .op-page .op-path .op-step b { font-size: 13px !important; line-height: 1.6; }
+  .op-page .op-path .op-step .op-decree { padding: 1px 8px !important; font-size: 10px !important; }
+  .op-page .op-path .op-step > p, .op-page .op-path .op-step > small { display: none; flex-basis: 100%; margin: 2px 0 4px !important; color: #3B5E61; font-size: 12px !important; line-height: 1.85 !important; }
+  .op-page .op-path .op-step::after { content: "+"; margin-inline-start: auto; color: #C6A15A; font-size: 15px; font-weight: 900; line-height: 1; }
+  .op-page .op-path li.x-open .op-step > p, .op-page .op-path li.x-open .op-step > small { display: block; }
+  .op-page .op-path li.x-open .op-step::after { content: "−"; }
+  .op-page .op-path li:not(:has(.op-step > p, .op-step > small)) .op-step::after { content: none; }
+}
+
+/* ===== شريط أقسام الصفحة تحت الشعار (٢٦ نوفمبر): يلتف داخل الشاشة بلا سحب إلى اليسار ===== */
+@media (max-width: 760px) {
+  .op-page .op-head { overflow-x: clip; }
+  .op-page .op-jump { width: auto !important; max-width: 100% !important; margin-inline: 0 !important; left: auto !important; right: auto !important; transform: none !important; }
+  .op-page .op-jump > div { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 6px !important; width: auto !important; overflow: visible !important; padding: 8px !important; }
+  .op-page .op-jump a { flex: none !important; padding: 5px 11px !important; font-size: 11.5px !important; white-space: nowrap; }
+}
+
+
+/* ===== شعار رأس الصفحة (٢٧ نوفمبر): بطاقة واحدة لكل المؤسسات بالنسبة الذهبية (١٩٤×١٢٠ ≈ ١٫٦١٨)، والشعار داخلها يتسع بلا قص،
+   مربعًا كان أو عرضيًا، أو مقسومًا (الخنجر فوق والمسمى تحته) ===== */
+@media (max-width: 760px) {
+  .op-page .op-head .op-logo { box-sizing: border-box; display: grid !important; place-items: center; width: 194px !important; height: 120px !important; aspect-ratio: auto !important; padding: 10px 14px !important; overflow: hidden; }
+  .op-page .op-head .op-logo { position: relative; }
+  .op-page .op-head .op-logo > img { position: absolute !important; inset: 10px 14px !important; width: calc(100% - 28px) !important; height: calc(100% - 20px) !important; max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; transform: none !important; scale: none !important; translate: none !important; margin: 0 !important; clip-path: none !important; }
+  .op-page .op-head .op-logo.x-logo-v { display: grid !important; padding: 8px !important; }
+  .op-page .op-head .op-logo .x-lg-in { display: flex; flex-direction: column; align-items: center; gap: 4px; transform-origin: center; }
+}

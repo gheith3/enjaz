@@ -1,0 +1,303 @@
+/* ===================== تعديلات الموبايل فقط — وزارة الثقافة والرياضة والشباب (touches.js يبني القسمين) ===================== */
+@media (max-width: 760px) {
+  /* عن المؤسسة: إنفوجرافيك الأساسيات (المستطيل الفاتح نفسه، بارتفاع بطاقة المؤسسة) */
+  .x-ess { gap: 6px !important; }
+  .x-es-top { padding: 6px 8px; border-radius: 10px; background: linear-gradient(135deg, #0C7F89, #063135); color: #F4DFAE; font-size: 10.5px; font-weight: 900; text-align: center; line-height: 1.45; }
+  .x-es-tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .x-es-tri span { display: grid; justify-items: center; gap: 3px; }
+  .x-es-tri i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #0A5C63; background: #fff; box-shadow: 0 0 0 1.5px #0C7F89, 0 6px 12px -8px rgba(6, 49, 53, .6);
+    transform: scale(.5); opacity: 0; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), opacity .3s ease; transition-delay: calc(.35s + var(--i) * .15s); }
+  .x-es-tri span:nth-child(1) i { color: #8E6A2C; box-shadow: 0 0 0 1.5px #C6A15A, 0 6px 12px -8px rgba(142, 106, 44, .6); }
+  .x-es-tri span:nth-child(3) i { color: #2E9A7F; box-shadow: 0 0 0 1.5px #3FB39A, 0 6px 12px -8px rgba(30, 107, 92, .6); }
+  .x-mi.go .x-es-tri i { transform: none; opacity: 1; }
+  .x-es-tri svg { width: 19px; height: 19px; }
+  .x-es-tri b { color: #063135; font-size: 10.5px; font-weight: 900; }
+  .x-es-do small, .x-es-jr small { display: block; color: #8A6A2E; font-size: 9.5px; font-weight: 800; }
+  .x-es-do small { margin-bottom: 3px; }
+  .op-page .op-about-grid .x-es-do p { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; padding: 4px 7px; border-radius: 9px; background: #fff; border: 1px solid #E8DFC9; color: #063135; font-size: 10.5px; font-weight: 800; line-height: 1.35; }
+  .op-page .op-about-grid .x-es-do p:last-child { margin: 0; }
+  .x-es-do i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: rgba(198, 161, 90, .16); color: #8E6A2C; }
+  .x-es-do svg { width: 14px; height: 14px; }
+  .x-es-jr { display: grid; }
+  .x-es-jr > div { display: flex; align-items: center; gap: 7px; padding: 4px 7px; border-radius: 11px; background: #fff; border: 1px solid #E8DFC9; }
+  .x-es-jr > div.on { background: linear-gradient(135deg, #0C7F89, #063135); border-color: #0B5459; }
+  .x-es-jr > div > i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(198, 161, 90, .15); color: #8E6A2C; }
+  .x-es-jr .on > i { background: rgba(244, 223, 174, .2); color: #F4DFAE; }
+  .x-es-jr > div > i svg { width: 16px; height: 16px; }
+  .op-page .op-about-grid .x-es-jr p { margin: 0; min-width: 0; font-size: 11px; line-height: 1.35; }
+  .x-es-jr b { display: block; color: #063135; font-size: 11px; font-weight: 900; line-height: 1.35; }
+  .x-es-jr em { display: block; color: #6B7A7B; font-size: 9px; font-style: normal; font-weight: 600; line-height: 1.4; }
+  .x-es-jr .on small { color: #E6C177; } .x-es-jr .on b { color: #fff; }
+  .x-es-jr > u { justify-self: center; position: relative; width: 2px; height: 10px; background: repeating-linear-gradient(180deg, #C6A15A 0 3px, transparent 3px 6px); transform-origin: top; transform: scaleY(0); transition: transform .5s ease 1.6s; }
+  .x-es-jr > u::after { content: ""; position: absolute; left: -3px; bottom: -4px; border: 4px solid transparent; border-top: 5px solid #C6A15A; border-bottom: 0; }
+  .x-mi.go .x-es-jr > u { transform: none; }
+  .x-es-jr ul { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .x-es-jr li { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 3px 4px; border-radius: 7px; background: rgba(12, 127, 137, .08); color: #0A5C63; font-size: 9.5px; font-weight: 800; text-align: center; line-height: 1.3;
+    opacity: 0; transform: scale(.85); transition: opacity .35s ease, transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+  .x-es-jr li:nth-child(1) { transition-delay: 2.2s; } .x-es-jr li:nth-child(2) { transition-delay: 2.3s; } .x-es-jr li:nth-child(3) { transition-delay: 2.4s; } .x-es-jr li:nth-child(4) { transition-delay: 2.5s; }
+  .x-mi.go .x-es-jr li { opacity: 1; transform: none; }
+
+  /* المؤسسة في سطور: لوحات الإرشاد وخريطة المسيرة (أسلوب خرائط المترو) */
+  .x-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .x-sign > div { position: relative; display: grid; align-content: center; gap: 2px; min-height: 64px; padding: 8px 12px 8px 10px; border-radius: 10px; overflow: hidden;
+    background: #0A3E43; color: #fff; box-shadow: 0 8px 16px -12px rgba(6, 38, 41, .9); opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * .1s); }
+  .x-sign > div::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 4px; background: #E6C177; }
+  .x-sign > div:nth-child(2)::before { background: #4DB38A; } .x-sign > div:nth-child(3)::before { background: #C0704F; } .x-sign > div:nth-child(4)::before { background: #12939D; }
+  .x-sign.go > div { opacity: 1; transform: none; }
+  .x-sign b { font-size: 20px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+  .x-sign small { color: rgba(255, 255, 255, .7); font-size: 9.5px; line-height: 1.4; }
+  .x-mt-hd { display: grid; justify-items: center; gap: 1px; margin: 4px 0 -4px; text-align: center; }
+  .x-mt-hd h3 { margin: 0; padding: 0 !important; color: #063135; font-size: 16px; font-weight: 900; }
+  .x-mt-hd h3::before, .x-mt-hd h3::after { content: none !important; display: none !important; }
+  .x-mt-hd small { color: #8A6A2E; font-size: 10.5px; font-weight: 700; }
+  .x-map { position: relative; }
+  .x-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+  .x-map-svg .ln { fill: none; stroke: #0C7F89; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .x-map.go .x-map-svg .ln { transition: stroke-dashoffset var(--t) cubic-bezier(.65, 0, .35, 1) var(--d); stroke-dashoffset: 0; }
+  .x-map-svg .st { fill: #fff; stroke: #0C7F89; stroke-width: 3.5; }
+  .x-map-svg .ix { fill: #fff; stroke-width: 3.5; opacity: 0; }
+  .x-map.go .x-map-svg .ix { animation: xIx .4s cubic-bezier(.34, 1.56, .64, 1) var(--d) both; }
+  @keyframes xIx { from { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0); } to { opacity: 1; transform: none; } }
+  .x-map ol { position: relative; z-index: 1; display: grid; gap: 14px; margin: 0; padding: 14px 0 6px; list-style: none; }
+  .x-map li { position: relative; padding-right: 36px; opacity: 0; transform: translateX(-8px); transition: opacity .5s ease, transform .5s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(.2s + var(--i) * .18s); }
+  .x-map.go li { opacity: 1; transform: none; }
+  .x-map .dot { position: absolute; right: 9px; top: 9px; width: 12px; height: 12px; }
+  .x-map li .y { display: inline-block; margin-inline-end: 6px; padding: 0 7px; border-radius: 5px; background: #0C7F89; color: #fff; font-size: 11.5px; font-weight: 800; line-height: 1.7; vertical-align: 1px; }
+  .x-map li b { color: #063135; font-size: 13px; font-weight: 900; line-height: 1.6; }
+  .x-map li em { display: block; margin-top: 1px; color: #A88344; font-size: 10px; font-style: normal; font-weight: 700; }
+  .x-map li p { margin: 3px 0 0; color: #4A5F61; font-size: 11px; line-height: 1.75; }
+  .x-map .exit { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; padding: 2px 9px; border-radius: 999px; border: 1px dashed #C6A15A; color: #8A6A2E; font-size: 9.5px; font-weight: 800; }
+  .x-map .exit::before { content: "↙"; color: #C6A15A; }
+  .x-feed { position: relative; z-index: 1; display: grid; gap: 6px; padding: 10px 0 18px; }
+  .x-feed .fd { justify-self: end; display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 6px; margin-left: calc(var(--i) * 17% + 2px); max-width: 62%; padding: 3px 9px 3px 4px; border-radius: 999px;
+    background: #fff; border: 1.5px solid var(--c); box-shadow: 0 4px 10px -6px rgba(6, 49, 53, .5); opacity: 0; transform: translateY(-6px); transition: opacity .45s ease, transform .45s ease; transition-delay: calc(1.2s + var(--i) * .2s); }
+  .x-map.go .x-feed .fd { opacity: 1; transform: none; }
+  .x-feed .fd i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 3px solid var(--c); box-sizing: border-box; }
+  .x-feed .fd b { color: #063135; font-size: 10.5px; font-weight: 800; }
+  .x-feed .fd span { display: grid; line-height: 1.3; }
+  .x-feed .fd small { color: #8A6A2E; font-size: 9px; font-weight: 700; }
+  .x-hub { position: relative; z-index: 1; padding: 20px 14px 14px; border-radius: 18px; color: #fff; background: radial-gradient(120% 90% at 100% 0%, #12666C 0%, #0A4448 50%, #062629 100%);
+    box-shadow: 0 16px 28px -16px rgba(6, 38, 41, .9), inset 0 0 0 1px rgba(244, 223, 174, .25); opacity: 0; transform: translateY(10px); transition: opacity .6s ease 2s, transform .6s cubic-bezier(.16, 1, .3, 1) 2s; }
+  .x-map.go .x-hub { opacity: 1; transform: none; }
+  .x-hub .tag { position: absolute; top: -10px; right: 50%; transform: translateX(50%); padding: 2px 12px; border-radius: 999px; background: linear-gradient(135deg, #F4DFAE, #C6A15A); color: #063135; font-size: 10px; font-weight: 900; white-space: nowrap; }
+  .x-hub .y { display: inline-block; margin-inline-end: 6px; color: #F4DFAE; font-size: 20px; font-weight: 300; }
+  .x-hub b { color: #fff; font-size: 14px; font-weight: 900; line-height: 1.55; }
+  .x-hub em { display: block; margin-top: 2px; color: #E6C177; font-size: 10.5px; font-style: normal; font-weight: 700; }
+  .x-hub p { margin: 6px 0 0; color: rgba(255, 255, 255, .82); font-size: 11.5px; line-height: 1.85; }
+
+  /* إنجازات المؤسسة: ٣ في كل سطر */
+  .op-page #op-ach .op-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .op-page #op-ach .op-card-a { min-width: 0; padding: 0 0 8px !important; border-radius: 14px !important; }
+  .op-page #op-ach .op-img { height: 86px !important; aspect-ratio: auto !important; }
+  .op-page #op-ach .op-pill { margin: 6px 6px 0 !important; padding: 1px 7px !important; font-size: 9px !important; }
+  .op-page #op-ach .op-card-a b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 4px 6px 0 !important; font-size: 10.5px !important; line-height: 1.55 !important; }
+  .op-page #op-ach .op-card-a small { display: block; margin: 4px 6px 0 !important; font-size: 8.5px !important; line-height: 1.45 !important; }
+}
+
+@media (max-width: 760px) {
+  .op-page .op-about-grid > .x-about-text.x-mi-on { max-height: none !important; overflow: hidden; display: flex; flex-direction: column; padding: 12px 10px 10px !important; }
+  .op-page .op-about-grid > .x-about-text.x-mi-on > p, .op-page .op-about-grid > .x-about-text.x-mi-on > .x-more, .op-page .op-about-grid > .x-about-text.x-mi-on::after { display: none !important; }
+  .x-mi { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; flex: 1 1 0; min-height: 0; color: #24494B; }
+  .x-mi > * { opacity: 0; transform: translateY(8px); transition: opacity .55s ease, transform .55s cubic-bezier(.16, 1, .3, 1); }
+  .x-mi.go > * { opacity: 1; transform: none; }
+  .x-mi.go > :nth-child(2) { transition-delay: .2s; } .x-mi.go > :nth-child(3) { transition-delay: .9s; } .x-mi.go > :nth-child(4) { transition-delay: 1.4s; } .x-mi.go > :nth-child(5) { transition-delay: 1.9s; }
+  .op-page .op-story-box.x-sto-on > :not(.x-sto) { display: none !important; }
+  .x-sto { display: grid; gap: 16px; }
+  .x-sto h3.x-hh { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: #063135; font-size: 15px; font-weight: 900; }
+  .x-sto h3.x-hh::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: #C6A15A; transform: rotate(45deg); }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .x-mi *, .x-sto * { animation: none !important; transition: none !important; } }
+
+/* ===== من تعاقبوا على قيادتها: الصور داخل الإطار على قوس ذهبي (touches.js يبنيه) ===== */
+@media (max-width: 760px) {
+  .op-page .op-heads.x-oh-on .oh-stage, .op-page .op-heads.x-oh-on .oh-track { display: none !important; }
+  .x-oh { position: relative; overflow: hidden; isolation: isolate; padding: 16px 14px 8px; border-radius: 22px; color: #fff;
+    background: radial-gradient(120% 90% at 85% 10%, #12939D 0%, #0A5F67 42%, #063135 100%); box-shadow: 0 16px 34px -20px rgba(6, 49, 53, .8); }
+  .x-oh::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, #F4DFAE, transparent); opacity: .7; }
+  .x-oh-wm { position: absolute; z-index: -1; left: 10px; top: 8px; color: transparent; -webkit-text-stroke: 1px rgba(244, 223, 174, .2); font-size: 58px; font-weight: 900; line-height: 1; }
+  .x-oh-top { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 14px; min-height: 128px; }
+  .x-oh-ph { position: relative; width: 112px; height: 112px; }
+  .x-oh-ring { position: absolute; inset: -6px; border-radius: 50%; border: 1.5px dashed rgba(244, 223, 174, .55); animation: xOhSpin 30s linear infinite; }
+  @keyframes xOhSpin { to { transform: rotate(360deg); } }
+  .x-oh-pic { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 50% 30%, rgba(244, 223, 174, .5), transparent 70%), #0B5459;
+    box-shadow: 0 0 0 3px #C6A15A, 0 14px 26px -12px rgba(0, 0, 0, .6); }
+  .x-oh-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .x-oh-info { display: grid; justify-items: start; gap: 3px; min-width: 0; }
+  .x-oh-yrs { padding: 2px 10px; border-radius: 999px; background: rgba(244, 223, 174, .16); border: 1px solid rgba(244, 223, 174, .35); color: #F4DFAE; font-size: 11px; font-weight: 800; }
+  .x-oh-n { display: block; max-height: 2.9em; overflow: hidden; color: #fff; font-size: 15px; font-weight: 900; line-height: 1.45; }
+  .x-oh-r { color: rgba(255, 255, 255, .75); font-size: 10.5px; line-height: 1.5; }
+  .x-oh-d { padding: 1px 8px; border-radius: 6px; background: rgba(255, 255, 255, .1); color: #E6C177; font-size: 10px; font-weight: 700; text-decoration: none; }
+  .x-oh-d[hidden] { display: none; }
+  .x-oh.now .x-oh-yrs { background: #7EE2C9; border-color: #7EE2C9; color: #063135; }
+  .x-oh.in .x-oh-pic img { animation: xOhPic .8s cubic-bezier(.16, 1, .3, 1) both; }
+  .x-oh.in .x-oh-info > * { animation: xOhUp .55s cubic-bezier(.16, 1, .3, 1) both; }
+  .x-oh.in .x-oh-info > :nth-child(2) { animation-delay: .06s; } .x-oh.in .x-oh-info > :nth-child(3) { animation-delay: .12s; } .x-oh.in .x-oh-info > :nth-child(4) { animation-delay: .18s; }
+  .x-oh.in .x-oh-wm { animation: xOhUp .8s ease both; }
+  @keyframes xOhPic { from { opacity: 0; transform: scale(1.15); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes xOhUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  /* القوس داخل الإطار */
+  .x-oh-arc { position: relative; height: 92px; margin: 6px -6px 0; }
+  .x-oh-arc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .x-oh-arc path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .x-oh-arc .bg { stroke: rgba(255, 255, 255, .2); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .x-oh-arc .fg { stroke: #E6C177; stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.65, 0, .25, 1); filter: drop-shadow(0 0 3px rgba(230, 193, 119, .6)); }
+  .x-oh-f { position: absolute; z-index: 1; width: 34px; margin-left: -17px; padding: 0; border: 0; background: none; display: grid; justify-items: center; gap: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .x-oh-f span { display: block; width: 34px; height: 34px; overflow: hidden; border-radius: 50%; background: #0B5459; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .35);
+    transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s ease; }
+  .x-oh-f img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(.8) brightness(.85); transition: filter .3s ease; }
+  .x-oh-f small { color: rgba(255, 255, 255, .55); font-size: 8.5px; font-weight: 800; white-space: nowrap; opacity: 0; transition: opacity .3s ease; }
+  .x-oh-f.past span { box-shadow: 0 0 0 1.5px rgba(230, 193, 119, .75); }
+  .x-oh-f.past img { filter: grayscale(.3); }
+  .x-oh-f.on span { transform: scale(1.3); box-shadow: 0 0 0 2px #E6C177, 0 0 0 5px rgba(230, 193, 119, .25); }
+  .x-oh-f.on img { filter: none; }
+  .x-oh-f.on small { opacity: 1; color: #F4DFAE; transform: translateY(5px); }
+  .x-oh-f:first-of-type small, .x-oh-f:last-of-type small { opacity: 1; }
+}
+
+/* (٢٦ نوفمبر) الاسم والتفاصيل تحت الصورة في الوسط فلا تتداخل مع السنة الشفافة، وألوان مقروءة */
+@media (max-width: 760px) {
+  .x-oh-top { grid-template-columns: 1fr !important; justify-items: center; gap: 12px !important; min-height: 0 !important; text-align: center; }
+  .x-oh-ph { width: 104px !important; height: 104px !important; }
+  .x-oh-info { justify-items: center !important; width: 100%; }
+  .x-oh-wm { top: 10px !important; left: 12px !important; font-size: 46px !important; }
+  .x-oh .x-oh-n { color: #fff !important; font-size: 16px !important; max-height: none !important; white-space: nowrap; overflow: hidden; text-overflow: clip; max-width: 100%; }
+  .x-oh .x-oh-r { color: #F4DFAE !important; font-size: 11.5px !important; }
+  .x-oh .x-oh-yrs { color: #F4DFAE !important; }
+  .x-oh.now .x-oh-yrs { color: #063135 !important; }
+  .x-oh .x-oh-d { color: #fff !important; background: rgba(255, 255, 255, .14) !important; }
+}
+
+/* ===== رأس الصفحة (٢٦ نوفمبر): بلا «مؤسسة حكومية – تأسست عام ٢٠٢٠»، وشريط الأقسام سطر واحد متساوي الأجزاء ===== */
+@media (max-width: 760px) {
+  .op-page .op-head .op-type { display: none !important; }
+}
+
+/* ===== كلمة الوزير (٢٦ نوفمبر): بلا مسمى الوزارة على الغلاف ===== */
+@media (max-width: 760px) {
+  .op-page .ww .ww-eyebrow { display: none !important; }
+}
+
+/* ===== شريط الأقسام في البنر (تعديل ٢٦ نوفمبر): سطر واحد، وكل قسم بخلفية ذهبية كاملة، بمقاسات أصغر ٢٠٪ ===== */
+@media (max-width: 760px) {
+  .op-page .op-jump.x-seg { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; overflow: visible; }
+  .op-page .op-jump.x-seg > div { display: flex !important; justify-content: center !important; gap: 4px !important; padding: 0 !important; flex-wrap: nowrap !important; overflow: visible !important; background: none !important; }
+  .op-page .op-jump.x-seg a { flex: 0 1 auto !important; min-width: 0; display: grid !important; place-items: center; padding: 6px 9px !important; border-radius: 999px !important; border: 0 !important;
+    background: linear-gradient(180deg, #F4DFAE, #C6A15A) !important; color: #063135 !important; font-size: 8.5px !important; font-weight: 800; line-height: 1.3; text-align: center; white-space: nowrap !important;
+    box-shadow: 0 5px 11px -7px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .5); }
+  .op-page .op-jump.x-seg a::before { display: none !important; }
+  .op-page .op-jump.x-seg a:active { filter: brightness(.92); }
+}
+
+/* ===== إنجازات المؤسسة (٢٦ نوفمبر): ٩ إنجازات على الأكثر (٣ أسطر)، وتحتها «جميع الإنجازات» إلى صفحة الإنجازات بفلاترها ===== */
+@media (max-width: 760px) {
+  .op-page #op-ach .op-grid > .op-card-a:nth-child(n+10) { display: none !important; }
+  .op-page #op-ach .x-ach-all { display: flex; justify-content: center; margin-top: 14px; }
+  .op-page #op-ach .x-ach-all a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; text-decoration: none; color: #fff; font-size: 13px; font-weight: 800;
+    background: linear-gradient(135deg, #0C7F89, #063135); box-shadow: 0 12px 22px -12px rgba(6, 49, 53, .8); }
+  .op-page #op-ach .x-ach-all a small { padding: 1px 8px; border-radius: 999px; background: rgba(244, 223, 174, .2); color: #F4DFAE; font-size: 11px; }
+  .op-page #op-ach .x-ach-all a i { font-style: normal; color: #E6C177; }
+}
+
+/* ===== «من النشأة إلى اليوم» (٢٦ نوفمبر): معلومات كل محطة في إطار ===== */
+@media (max-width: 760px) {
+  .x-map li > div { padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid #E8DFC9; box-shadow: 0 8px 16px -14px rgba(6, 49, 53, .6); }
+  .x-map .dot { top: 18px; }
+  .x-map ol { gap: 10px; }
+}
+
+/* أسماء الأيقونات الثلاث الطويلة: سطران بخط أصغر */
+@media (max-width: 760px) { .x-es-tri b { font-size: 8.8px; line-height: 1.3; letter-spacing: -.2px; text-align: center; white-space: normal; } }
+
+/* ===== وزارة الإعلام: «شاشة البث» (عن المؤسسة) و«الصفحة الأولى» (المؤسسة في سطور) ===== */
+@media (max-width: 760px) {
+  .x-tv { gap: 7px !important; }
+  .x-tv .scr { position: relative; overflow: hidden; padding: 10px 10px 8px; border-radius: 12px; color: #fff; background: radial-gradient(120% 90% at 80% 10%, #1A5A60, #08262A 70%);
+    box-shadow: inset 0 0 0 1px rgba(244, 223, 174, .2); }
+  .x-tv .scr::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 3px); }
+  .x-tv .live { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px; border-radius: 4px; background: rgba(193, 39, 45, .9); font-size: 8.5px; font-weight: 800; }
+  .x-tv .live i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: xTvBlink 1.2s ease-in-out infinite; }
+  @keyframes xTvBlink { 50% { opacity: .2; } }
+  .x-tv .ant { position: absolute; left: 8px; top: 6px; color: #E6C177; }
+  .x-tv .ant svg { width: 26px; height: 26px; }
+  .x-tv .ant svg path:nth-child(n+3) { animation: xTvWave 1.6s ease-in-out infinite; }
+  .x-tv .ant svg path:nth-child(4), .x-tv .ant svg path:nth-child(5) { animation-delay: .3s; }
+  @keyframes xTvWave { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+  .x-tv .hl { display: block; margin: 10px 0 8px; font-size: 15px; font-weight: 900; line-height: 1.4; }
+  .x-tv .l3 { display: flex; align-items: stretch; border-radius: 6px; overflow: hidden; font-size: 9.5px; line-height: 1.4; transform: translateX(110%); transition: transform .7s cubic-bezier(.16, 1, .3, 1) .6s; }
+  .x-tv.go .l3 { transform: none; }
+  .x-tv .l3 small { flex: none; display: grid; place-items: center; padding: 3px 6px; background: linear-gradient(180deg, #F4DFAE, #C6A15A); color: #063135; font-size: 8.5px; font-weight: 900; }
+  .x-tv .l3 span { padding: 3px 6px; background: rgba(255, 255, 255, .92); color: #063135; font-weight: 800; }
+  .x-tv .ch { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .x-tv .ch li { display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 9px; background: #fff; border: 1px solid #E8DFC9; color: #063135; font-size: 10.5px; font-weight: 800; }
+  .x-tv .ch i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: rgba(12, 127, 137, .1); color: #0A5C63; }
+  .x-tv .ch svg { width: 14px; height: 14px; }
+  .x-tv .tk { display: flex; align-items: stretch; overflow: hidden; border-radius: 8px; background: #08262A; color: #fff; font-size: 9.5px; font-weight: 700; }
+  .x-tv .tk > span { flex: none; display: grid; place-items: center; padding: 4px 7px; background: #C1272D; font-weight: 900; }
+  .x-tv .tk > div { flex: 1; overflow: hidden; display: flex; align-items: center; }
+  .x-tv .tk p { width: max-content; margin: 0; padding: 4px 0; white-space: nowrap; animation: xTvTick 16s linear infinite; }
+  @keyframes xTvTick { from { transform: translateX(-140px); } to { transform: translateX(100%); } }
+
+  .x-np { position: relative; padding: 14px 14px 16px; border-radius: 6px; color: #1C1C1C; box-shadow: 0 16px 30px -22px rgba(0, 0, 0, .6);
+    background: radial-gradient(rgba(120, 100, 60, .06) 1px, transparent 1.2px) 0 0 / 5px 5px, linear-gradient(180deg, #FBF7EC, #F3ECDB); }
+  .x-np .mast { display: grid; justify-items: center; padding-bottom: 6px; border-bottom: 3px double #1C1C1C; text-align: center; }
+  .x-np .mast small { display: flex; justify-content: space-between; width: 100%; padding-bottom: 4px; border-bottom: 1px solid #1C1C1C; font-size: 9.5px; font-weight: 700; color: #444; }
+  .x-np .mast b { margin-top: 4px; font-family: "Aref Ruqaa", serif; font-size: 27px; font-weight: 700; line-height: 1.4; }
+  .x-np .nums { display: grid; grid-template-columns: 1fr 1fr; margin: 8px 0; border-bottom: 1px solid #1C1C1C; }
+  .x-np .nums > div { display: grid; gap: 1px; padding: 8px 6px; text-align: center; }
+  .x-np .nums > div:nth-child(odd) { border-left: 1px solid rgba(0, 0, 0, .25); } .x-np .nums > div:nth-child(-n+2) { border-bottom: 1px solid rgba(0, 0, 0, .25); }
+  .x-np .nums b { font-size: 24px; font-weight: 900; line-height: 1.15; color: #7A1D1D; }
+  .x-np .nums small { font-size: 9.5px; color: #444; line-height: 1.45; }
+  .x-np .ed { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid #1C1C1C; padding-bottom: 8px; }
+  .x-np .ed article { padding: 0 8px; } .x-np .ed article + article { border-right: 1px solid rgba(0, 0, 0, .25); }
+  .x-np .ed small { font-size: 9px; font-weight: 800; color: #7A1D1D; }
+  .x-np .ed h4 { margin: 2px 0; font-size: 12px; font-weight: 900; line-height: 1.4; }
+  .x-np .ed p { margin: 0; font-size: 10.5px; line-height: 1.75; color: #333; text-align: start; }
+  .x-np .sec { display: flex; align-items: center; gap: 8px; margin: 12px 0 8px; font-size: 13px; font-weight: 900; }
+  .x-np .sec::before, .x-np .sec::after { content: ""; flex: 1; height: 1px; background: #1C1C1C; }
+  .x-np .dl { display: block; font-size: 10px; font-weight: 800; color: #7A1D1D; }
+  .x-np .lead { padding: 10px 12px; border: 2px solid #1C1C1C; background: rgba(255, 255, 255, .5); }
+  .x-np .lead b { display: block; font-size: 20px; font-weight: 900; line-height: 1.35; }
+  .x-np em { display: block; font-size: 10px; font-style: normal; font-weight: 700; color: #7A1D1D; }
+  .x-np .lead p { margin: 4px 0 0; font-size: 12px; line-height: 1.85; color: #222; }
+  .x-np .news { margin: 0; padding: 0; list-style: none; }
+  .x-np .news li { padding: 10px 2px; border-bottom: 1px solid rgba(0, 0, 0, .3); opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; transition-delay: calc(.2s + var(--i) * .12s); }
+  .x-np.go .news li { opacity: 1; transform: none; }
+  .x-np .news b { display: block; font-size: 15px; font-weight: 900; line-height: 1.4; }
+  .x-np .news p { margin: 3px 0 0; font-size: 11.5px; line-height: 1.8; color: #333; }
+}
+
+@media (max-width: 760px) { .x-tv { justify-content: flex-start !important; gap: 8px !important; } .x-tv .tk { margin-top: auto; } }
+
+/* كلمة الوزير: الاقتباس محاذٍ من اليمين بلا فراغات واسعة (كما في وزارة التراث والسياحة) */
+@media (max-width: 760px) { .op-page .ww .ww-quote { text-align: start !important; text-align-last: auto !important; } }
+
+/* رأس الصفحة: المجالات و«الموقع الرسمي» في سطر واحد */
+@media (max-width: 760px) {
+  .op-page .op-head .op-areas { display: flex !important; flex-wrap: nowrap !important; justify-content: center; gap: 4px !important; max-width: 100%; }
+  .op-page .op-head .op-areas li { flex: 0 1 auto; min-width: 0; white-space: nowrap; font-size: 10px !important; padding: 4px 8px !important; }
+  .op-page .op-head .op-areas li a { font-size: inherit !important; white-space: nowrap; }
+}
+
+/* (٢٧ نوفمبر) «عن المؤسسة»: محطات البث في المنتصف، وشريط «عاجل» يمرّ باستمرار بلا فراغ */
+@media (max-width: 760px) {
+  .x-tv .chn small { display: block; margin-bottom: 4px; color: #8A6A2E; font-size: 9.5px; font-weight: 800; }
+  .x-tv .chn > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .x-tv .chn span { position: relative; display: grid; justify-items: center; gap: 1px; padding: 7px 3px 6px; border-radius: 9px; text-align: center; background: #08262A; color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(244, 223, 174, .2); }
+  .x-tv .chn i { position: absolute; top: 5px; right: 5px; width: 5px; height: 5px; border-radius: 50%; background: #E0403F; animation: xTvBlink 1.4s ease-in-out infinite; }
+  .x-tv .chn b { color: #F4DFAE; font-size: 15px; font-weight: 900; line-height: 1.2; }
+  .x-tv .chn em { color: rgba(255, 255, 255, .8); font-size: 8.5px; font-style: normal; font-weight: 700; line-height: 1.35; }
+  .x-tv .tk > div { direction: ltr; }
+  .x-tv .tk p { display: flex; width: max-content !important; padding: 4px 0; animation: xTvLoop 22s linear infinite !important; }
+  .x-tv .tk p b { direction: rtl; padding: 0 6px; font-weight: 700; color: #fff !important; white-space: nowrap; }
+  @keyframes xTvLoop { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+}
+
+/* شريط «عاجل»: الجملة المتحركة في منتصف الشريط عموديًا */
+@media (max-width: 760px) {
+  .x-tv .tk { height: 26px; align-items: center; }
+  .x-tv .tk > span { align-self: stretch; }
+  .x-tv .tk > div { height: 100%; display: flex; align-items: center; }
+  .x-tv .tk p { align-items: center; height: 100%; padding: 0 !important; margin: 0 !important; }
+  .x-tv .tk p b { display: block; line-height: 26px !important; }
+}

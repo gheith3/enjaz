@@ -1,0 +1,183 @@
+/* ===================== تعديلات الموبايل فقط — الجامعات والكليات (الصفحة الرئيسية للقسم) =====================
+   ١) جامعة السلطان قابوس وجامعة التقنية والعلوم التطبيقية بجانب بعض: الشعار وتفاصيل مختصرة.
+   ٢) الجامعات التي في الأسفل كل ٤ في سطر، والكليات كذلك. */
+@media (max-width: 760px) {
+
+  /* ---- ١) البطاقتان الكبيرتان ---- */
+  .u-group[data-g="uni"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+  .u-group[data-g="uni"] > .u-gh, .u-group[data-g="uni"] > .u-grid { grid-column: 1 / -1; }
+  .u-group[data-g="uni"]:not(:has(> .u-tech)) > .u-spot { grid-column: 1 / -1; }
+  .u-group[data-g="uni"] > .u-spot, .u-group[data-g="uni"] > .u-tech { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; min-height: 0;
+    margin: 0 !important; padding: 12px 10px 14px; border-radius: 18px; overflow: hidden; text-align: center; text-decoration: none; }
+  .u-group[data-g="uni"] > .u-tech { color: #fff; background: radial-gradient(90% 70% at 50% 0%, #13959F 0%, #0C7F89 35%, #0A5359 75%, #073A3E 100%);
+    box-shadow: 0 18px 30px -22px rgba(6, 49, 53, .8), inset 0 0 0 1px rgba(244, 223, 174, .3); }
+
+  /* الشعار في لوحة بيضاء بالارتفاع نفسه في البطاقتين */
+  .u-group[data-g="uni"] .u-spot-logo, .u-group[data-g="uni"] .u-tech .u-logo { display: grid; place-items: center; box-sizing: border-box; width: 100%; height: 66px; margin: 0; padding: 8px 10px;
+    border-radius: 12px; background: #fff; box-shadow: 0 8px 16px -12px rgba(0, 0, 0, .5); }
+  .u-group[data-g="uni"] .u-spot-logo img, .u-group[data-g="uni"] .u-tech .u-logo img { width: auto !important; height: auto !important; max-width: 100%; max-height: 48px; object-fit: contain; }
+  .u-group[data-g="uni"] .u-tech .u-tech-top { display: contents; }
+
+  /* التفاصيل المختصرة */
+  .u-group[data-g="uni"] .u-spot-txt, .u-group[data-g="uni"] .u-tech .u-info { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 0; text-align: center; }
+  .u-group[data-g="uni"] .u-spot-txt > small, .u-group[data-g="uni"] .u-tech .u-info > small { order: 2; font-size: 10px; line-height: 1.6; opacity: .9; }
+  .u-group[data-g="uni"] .u-spot-txt > b, .u-group[data-g="uni"] .u-tech .u-info > b { order: 1; font-size: 14px; font-weight: 900; line-height: 1.45; }
+  .u-group[data-g="uni"] .u-spot-stats { order: 3; display: flex; justify-content: center; gap: 5px; margin: 4px 0 0; }
+  .u-group[data-g="uni"] .u-spot-stats > span { display: grid; gap: 0; min-width: 0; padding: 4px 8px; border-radius: 10px; font-size: 9px; line-height: 1.5; text-align: center; }
+  .u-group[data-g="uni"] .u-spot-stats > span:nth-child(n+3) { display: none; }
+  .u-group[data-g="uni"] .u-spot-stats > span b { font-size: 14px; line-height: 1.2; }
+  .u-group[data-g="uni"] .u-spot-txt em { order: 4; margin-top: 6px; font-size: 10.5px; }
+  .u-group[data-g="uni"] .u-spot .u-links { display: none; }
+  .u-group[data-g="uni"] .u-tech .u-branches { display: none; }
+  .u-group[data-g="uni"] .u-tech .u-tech-count { order: 3; position: static; display: grid; gap: 0; margin: 4px 0 0; padding: 4px 12px; border-radius: 10px; background: rgba(244, 223, 174, .16);
+    border: 1px solid rgba(244, 223, 174, .3); box-shadow: none; color: #fff; font-size: 9px; line-height: 1.5; transform: none; }
+  .u-group[data-g="uni"] .u-tech .u-tech-count b { color: #F4DFAE; font-size: 14px; line-height: 1.2; }
+  .u-group[data-g="uni"] .u-tech .x-tech-go { margin-top: auto; padding-top: 6px; color: #F4DFAE; font-size: 10.5px; font-style: normal; font-weight: 800; }
+
+  /* ---- ٢) الجامعات والكليات: كل ٤ في سطر ---- */
+  .u-group .u-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .u-group .u-grid .u-card { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; min-height: 0; margin: 0; padding: 6px 5px 8px; border-radius: 12px; text-align: center; }
+  .u-group .u-grid .u-card .u-logo { width: 100%; height: auto; aspect-ratio: 1; margin: 0; padding: 6px; border-radius: 9px; }
+  .u-group .u-grid .u-card .u-logo img { width: 100% !important; height: 100% !important; object-fit: contain; }
+  .u-group .u-grid .u-card .u-mono { font-size: 13px; }
+  .u-group .u-grid .u-card .u-info { display: block; min-width: 0; padding: 0; }
+  .u-group .u-grid .u-card .u-info b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 10.5px; line-height: 1.55; }
+  .u-group .u-grid .u-card .u-info small, .u-group .u-grid .u-card .u-links { display: none; }
+}
+
+/* ===== بطاقتا قابوس والتقنية (٢٦ نوفمبر): الشعار ثم الاسم ثم سطر في إطار ثم «الملف التعريفي»، والشعاران بالحجم نفسه ===== */
+@media (max-width: 760px) {
+  .u-group[data-g="uni"] .u-spot-logo img, .u-group[data-g="uni"] .u-tech .u-logo img { height: 46px !important; width: auto !important; max-width: 100% !important; max-height: none !important; }
+  /* قابوس: بلا الأرقام، و«وعد السلطان لأبناء شعبه» في إطار */
+  .u-group[data-g="uni"] .u-spot-stats { display: none !important; }
+  .u-group[data-g="uni"] .u-spot-txt > small { order: 3; display: block; margin-top: 4px; padding: 4px 12px; border-radius: 10px; font-size: 10px !important; font-weight: 700; line-height: 1.5;
+    background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .35); opacity: 1 !important; }
+  /* التقنية: بلا «سابقًا…»، والفروع في إطارها */
+  .u-group[data-g="uni"] .u-tech .u-info > small { display: none !important; }
+  /* البطاقتان بالترتيب نفسه والمسافات نفسها، و«الملف التعريفي» في أسفل كل منهما */
+  .u-group[data-g="uni"] > .u-spot, .u-group[data-g="uni"] > .u-tech { gap: 8px; }
+  .u-group[data-g="uni"] .u-spot-txt { flex: 1; width: 100%; }
+  .u-group[data-g="uni"] .u-spot-txt em, .u-group[data-g="uni"] .u-tech .x-tech-go { order: 4; margin-top: auto !important; padding-top: 8px; font-size: 11px !important; font-style: normal; font-weight: 800; }
+  .u-group[data-g="uni"] .u-tech .u-info { flex: 1; width: 100%; }
+  .u-group[data-g="uni"] .u-spot-txt > b, .u-group[data-g="uni"] .u-tech .u-info > b { min-height: 42px; display: flex; align-items: center; justify-content: center; }
+}
+
+/* ===== (٢٦ نوفمبر ٢) إطاران متماثلان في البطاقتين، واسم التقنية في سطر واحد، و«الجامعات الخاصة» تحتهما ===== */
+@media (max-width: 760px) {
+  .u-group[data-g="uni"] .x-frame { order: 3; display: grid; gap: 1px; width: 100%; box-sizing: border-box; margin-top: 2px; padding: 7px 8px; border-radius: 12px; text-align: center;
+    background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .35); color: #fff; }
+  .u-group[data-g="uni"] .x-frame b { display: block; font-size: 12px; font-weight: 900; line-height: 1.4; color: #FFF4D6; }
+  .u-group[data-g="uni"] .x-frame span { display: block; font-size: 9.5px; font-weight: 700; line-height: 1.5; opacity: .92; }
+  .u-group[data-g="uni"] .u-spot-txt > small, .u-group[data-g="uni"] .u-tech .u-tech-count { display: none !important; }
+  .u-group[data-g="uni"] .u-tech .u-info > b, .u-group[data-g="uni"] .u-spot-txt > b { white-space: nowrap; max-width: 100%; overflow: hidden; }
+  /* «الجامعات الخاصة»: عنوان بتنسيق «الكليات» نفسه (‎.u-gh)، بعرض الشبكة */
+  .u-group[data-g="uni"] > .x-priv { grid-column: 1 / -1; margin-top: 18px; }
+}
+@media (max-width: 760px) {
+  .u-group[data-g="uni"] > .u-spot .u-spot-txt > b,
+  .u-group[data-g="uni"] > .u-tech .u-info > b {
+    position: absolute; width: 1px; height: 1px; min-height: 0;
+    overflow: hidden; clip-path: inset(50%);
+  }
+  .u-group[data-g="uni"] > .u-spot, .u-group[data-g="uni"] > .u-tech {
+    gap: 5px; padding-block: 8px;
+  }
+}
+
+/* ===== (٢٨ نوفمبر) شريط الجامعات والكليات العرضي ===== */
+@media (max-width: 760px) {
+  .x-ustrip { position: relative; margin: 14px 16px 6px; padding: 12px 10px 12px; border-radius: 20px; direction: rtl; overflow: hidden;
+    background: radial-gradient(70% 90% at 100% 0%, rgba(230, 193, 119, .2), transparent 60%), linear-gradient(150deg, #0E6B72, #063F44); box-shadow: 0 18px 30px -22px rgba(4, 50, 54, .9), inset 0 0 0 1px rgba(230, 193, 119, .25); }
+  .x-ustrip .us-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .x-ustrip .us-t { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; margin: 0; padding: 4px 3px; border: 0; background: none; color: #fff; font: inherit; text-align: center; cursor: pointer; opacity: 0; transform: translateY(10px); transition: all .5s ease calc(var(--i) * .1s); }
+  .x-ustrip.in .us-t { opacity: 1; transform: none; }
+  .x-ustrip .us-t + .us-t::before { content: ""; position: absolute; right: 0; top: 10%; bottom: 10%; width: 1px; background: rgba(255, 255, 255, .15); }
+  .x-ustrip .us-t b { color: var(--c); font-size: 30px; font-weight: 900; line-height: 1.05; text-shadow: 0 2px 12px rgba(0, 0, 0, .3); }
+  .x-ustrip .us-t span { font-size: 11px; font-weight: 900; line-height: 1.35; }
+  .x-ustrip .us-t:active { transform: scale(.95); }
+  .x-ustrip .us-bar { display: flex; gap: 3px; height: 6px; margin: 10px 4px 0; }
+  .x-ustrip .us-bar i { flex: 0 0 auto; width: 0; border-radius: 6px; background: var(--c); box-shadow: 0 0 8px var(--c); transition: width .9s cubic-bezier(.2, .8, .2, 1) calc(.3s + var(--i) * .15s); }
+  .x-ustrip.in .us-bar i { width: calc(var(--w) - 3px); }
+}
+@media (max-width: 760px) {
+  .uh .uh-stats.x-utot-src { display: none !important; }
+  .x-utot { display:inline-grid; box-sizing:border-box; width:max-content; grid-template-columns:48px minmax(0,auto); align-items:center; gap:8px; max-width:100%; margin-top:10px; padding:5px 8px; border:1px solid rgba(241,211,151,.48); border-radius:13px; background:linear-gradient(125deg,#0b474f,#082f37 72%); box-shadow:0 4px 10px rgba(0,26,33,.2); direction:rtl; text-align:right; }
+  .x-utot .ut-number { position:relative; display:grid; place-items:center; aspect-ratio:1; overflow:hidden; border:1px solid #f4d79e; border-radius:8px; background:linear-gradient(155deg,#ffe6af,#d7a750); color:#143438; }
+  .x-utot b { font-size:27px; font-weight:900; font-variant-numeric:tabular-nums; line-height:1; }
+  .x-utot em { display:block; color:#fff; font-size:12px; white-space:normal; font-style:normal; font-weight:900; line-height:1.4; }
+  .x-utot small { display:block; color:#f4d79e; font-size:10.5px; line-height:1.45; font-weight:700; }
+  .x-utot .ut-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .x-utot-motion { animation:ut-enter .55s ease-out both; }
+  .x-utot-motion .ut-number::after { content:""; position:absolute; inset:0; background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.68) 50%,transparent 68%); animation:ut-shine .7s ease-out 1s both; pointer-events:none; }
+  @keyframes ut-shine { from { transform:translateX(100%); } to { transform:translateX(-100%); } }
+  @keyframes ut-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@media (max-width: 760px) {
+  .u-group > h2.u-gh {
+    --group-color: #115d62;
+    display: flex; align-items: center; justify-content: space-between;
+    box-sizing: border-box; width: 100%; grid-column: 1 / -1;
+    padding: 8px 15px; gap: 12px; border-radius: 12px;
+    color: white;
+    background-color: var(--group-color);
+    background-image: linear-gradient(to left, var(--group-color), color-mix(in srgb, var(--group-color) 77%, white));
+  }
+  .u-group > h2.u-gh[hidden] { display: none; }
+  .u-group > h2.u-gh.x-priv { --group-color: #36537e; }
+  .u-group[data-g="college"] > h2.u-gh { --group-color: #805124; }
+  .u-group[data-g="tech"] > h2.u-gh { --group-color: #654778; }
+  .u-group > h2.u-gh::before, .u-group > h2.u-gh::after { display: none; }
+  .u-group > h2.u-gh > span { color: white; }
+  .u-group > h2.u-gh > b {
+    margin: 0; padding: 0; background: none; color: #ffe09a;
+    border: 0; box-shadow: none;
+    font-size: 28px; font-weight: 800; line-height: 1.2;
+  }
+}
+
+@media (max-width: 760px) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .u-group > h2.u-gh > b {
+      background-image: linear-gradient(110deg, #e9b94f 15%, #ffe298 35%, #fff9db 48%, #f3c763 60%, #ffdf86 85%);
+      background-size: 220% 100%;
+      background-position: 55% center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .u-group > h2.u-gh > b { animation: u-heading-gold 4s ease-in-out infinite alternate; }
+      @keyframes u-heading-gold {
+        from { background-position: 0% center; }
+        to { background-position: 100% center; }
+      }
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .u-group[data-g="uni"] > .u-grid .u-card .u-logo {
+    background: #fff;
+    box-sizing: border-box;
+    box-shadow: inset 0 0 0 1px #ececec;
+  }
+  .u-group[data-g="uni"] > .u-grid .u-card:is([href$="/asu"], [href$="/aou"]) .u-logo {
+    padding: 1px;
+  }
+  .u-group[data-g="uni"] > .u-grid .u-card[href$="/nust"] .u-logo {
+    padding: 3px;
+  }
+  .u-group[data-g="uni"] > .u-grid .u-card:is([href$="/asu"], [href$="/aou"]) .u-logo img {
+    max-width: 100%; max-height: 100%;
+  }
+  .u-group[data-g="uni"] > .u-grid .u-card[href$="/nust"] .u-logo img {
+    max-width: 90%; max-height: 90%;
+  }
+  .u-group[data-g="uni"] > .u-grid .u-card[href$="/gutech"] .u-logo img {
+    max-width: 93.6%; max-height: 86.4%;
+  }
+}

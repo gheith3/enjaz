@@ -1,0 +1,91 @@
+/* ===================== تعديلات الموبايل فقط — صفحة المنجز (كل المنجزين، مثل د. جوخة الحارثية) ===================== */
+@media (max-width: 760px) {
+
+  /* ١) شريط «البطاقة التعريفية»: أيقونة المشاركة داخل المستطيل */
+  .profile-contact-row { gap: 6px !important; padding-inline: 10px !important; box-sizing: border-box; }
+  .profile-contact-row .id-launch { flex: 0 1 auto; min-width: 0; gap: 6px !important; padding-inline: 0 !important; }
+  .profile-contact-row .profile-socials { gap: 2px !important; margin-inline-start: auto; }
+  .profile-contact-row .profile-social-icon { width: 32px !important; height: 32px !important; }
+  .profile-contact-row .profile-share { position: static !important; flex: none; width: 32px !important; height: 32px !important; margin: 0 !important; }
+
+  /* ٢) إجمالي الإنجازات: المساحة الخضراء أقصر والدائرة أصغر */
+  .km .km-top { padding: 12px 18px !important; min-height: 0 !important; }
+  .km .km-badge { width: 86px !important; height: 86px !important; }
+  .km .km-badge strong { font-size: 30px !important; }
+  .km .km-tt em { font-size: 19px !important; }
+  .km .km-rows { padding-top: 2px !important; }
+
+  /* ٣) شريط «إنجازاتي الدولية / المحلية»: سطران، والعدد في أقصى اليسار */
+  .x-band { padding: 12px 16px !important; }
+  .x-band h3 { display: flex !important; align-items: baseline; gap: 6px; margin: 0 !important; }
+  .x-band h3 { width: 100%; }
+  .x-band h3 .x-band-num { display: inline-block !important; margin-inline-start: auto !important; position: static !important; font-size: 30px !important; font-weight: 900; line-height: 1; vertical-align: baseline;
+    background: linear-gradient(180deg, #FFF1D2, #E6C177 55%, #B48A43) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+  .x-band-local h3 .x-band-num { background: linear-gradient(180deg, #FFFFFF, #FFF4D9 60%, #F4DFAE) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+  .x-band p { display: flex !important; align-items: center; gap: 8px; flex-wrap: nowrap !important; margin: 4px 0 0 !important; white-space: nowrap; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box; }
+  .x-band { min-width: 0; overflow: hidden; }
+  .x-band p .x-band-places { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block !important; }
+  .x-band p .x-band-places * { display: inline !important; white-space: nowrap; }
+  .x-band p .x-band-years { flex: none; margin-inline-start: auto; }
+
+  /* ٤) الإنجاز الأبرز (الصورة الكبيرة الأولى): بلا اسم المؤسسة ولا نص الإنجاز — التاريخ والوسم والعنوان و«اقرأ القصة» فقط */
+  .ab-t.xl .ab-cap .ab-sub, .ab-t.xl .ab-cap .ab-ex { display: none !important; }
+
+  /* ٦) المكتبة المرئية — الصور: الصور الثلاث المتداخلة كما كانت، بلا «٣ صور»، والنص و«افتح الألبوم» أسفل فلا يتداخلان مع الصور */
+  .ml-cv.ph .ml-txt .sub { display: none !important; }
+  .ml-cv.ph .ml-txt { margin-top: 26px !important; transform: translateY(14px); }
+  .ml-cv.ph { padding-bottom: 26px !important; }
+
+  /* ٧) المكتبة المرئية — الفيديو: «مكتبة الفيديو» والاسم في سطر واحد، و«شاهد الآن» أصغر ويمينًا */
+  .ml-cv.vd .ml-txt .kick { white-space: nowrap !important; width: max-content !important; font-size: 12px !important; padding: 5px 12px !important; }
+  .ml-cv.vd .ml-txt .name { white-space: nowrap !important; font-size: 16px !important; line-height: 1.4 !important; }
+  .ml-cv.vd .ml-txt .open { align-self: flex-start !important; margin-inline-start: 0 !important; margin-inline-end: auto !important; padding: 6px 14px !important; font-size: 12px !important; min-height: 0 !important; }
+
+  /* ٨) منجزون في نفس المجال: صور أصغر، يظهر ٤ أو ٥ منجزين معًا */
+  section.gray .rel .rel-card { width: 78px !important; min-width: 78px !important; flex: 0 0 78px !important; height: 104px !important; border-radius: 12px !important; }
+  section.gray .rel .rel-card .x-pc-body { padding: 4px 4px 6px !important; }
+  section.gray .rel .rel-card .x-pc-body b { font-size: 10px !important; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  section.gray .rel .rel-card .x-pc-body small { font-size: 8px !important; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  section.gray .rel .rel-group { gap: 8px !important; }
+}
+
+/* ٩) رأس الصفحة: الاسم العربي والإنجليزي بمحاذاة الحافة اليمنى لمستطيل التعريف، وعلامة التوثيق (النجمة) خارجة يمينًا */
+@media (max-width: 760px) {
+  .profile-hero .who { display: flex !important; flex-direction: column; align-items: flex-start !important; text-align: start !important; width: 100%; padding-inline: 0 !important; margin-inline: 0 !important; }
+  .profile-hero .who-name { position: relative; display: flex !important; justify-content: flex-start !important; width: 100%; }
+  .profile-hero .who-name h1, .profile-hero .who .en { text-align: start !important; margin-inline: 0 !important; }
+  .profile-hero .who-name .featured-mark { position: absolute !important; right: -26px; top: calc(50% - 11px); margin: 0 !important; }
+}
+
+/* ١٠) عدد «إنجازاتي الدولية / المحلية»: بمحاذاة كلمة «الدولية / المحلية»، ذهبي دائمًا وتعبره لمعة */
+@media (max-width: 760px) {
+  .x-band h3 { align-items: center !important; }
+  .x-band h3 .x-band-num { transform: none !important; top: auto !important; align-self: center; animation: x-num-gleam 3.6s ease-in-out 1s infinite !important;
+    background: linear-gradient(105deg, #C9A35C 0%, #F4DFAE 30%, #FFFBEA 45%, #E6C177 60%, #B48A43 100%) !important; background-size: 260% 100% !important;
+    -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 1px 0 rgba(60, 40, 5, .45)); }
+  .x-band-local h3 .x-band-num { filter: drop-shadow(0 1px 1px rgba(60, 40, 5, .7)) drop-shadow(0 0 1px rgba(60, 40, 5, .5)); }
+}
+@keyframes x-num-gleam { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .x-band h3 .x-band-num { animation: none !important; } }
+
+/* ١١) الإنجاز الأبرز (الصورة الكبيرة الأولى في الدولي والمحلي): أقصر بنحو ٢٥٪ */
+@media (max-width: 760px) {
+  .ab-grid:has(> .ab-t.xl:first-child) { grid-template-rows: 330px !important; }
+  .ab-grid .ab-t.xl { grid-row: span 1 !important; height: 330px !important; min-height: 0 !important; }
+  .ab-grid .ab-t.xl img { height: 100% !important; }
+}
+
+/* ١٢) منجزون في نفس المجال: الاسم في سطر واحد، والمجال كلمتان على الأكثر (يختصره touches.js) */
+@media (max-width: 760px) {
+  section.gray .rel .rel-card .x-pc-body b { white-space: nowrap !important; -webkit-line-clamp: unset !important; overflow: hidden; text-overflow: clip; }
+  section.gray .rel .rel-card .x-pc-body small { white-space: nowrap !important; -webkit-line-clamp: unset !important; }
+}
+
+/* (٢٧ نوفمبر) شريط «إنجازاتي الدولية / المحلية» أقصر بنحو ٣٠٪ (٨٨ ← ٦٢ بكسل) لكل المنجزين */
+@media (max-width: 760px) {
+  .x-band { padding: 7px 14px !important; min-height: 0 !important; }
+  .x-band h3 { font-size: 15px !important; line-height: 1.35 !important; }
+  .x-band h3 .x-band-num { font-size: 24px !important; }
+  .x-band p { margin: 1px 0 0 !important; font-size: 11px !important; line-height: 1.5 !important; }
+}
