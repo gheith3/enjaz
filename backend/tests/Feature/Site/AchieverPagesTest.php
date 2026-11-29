@@ -55,11 +55,13 @@ class AchieverPagesTest extends TestCase
         Achiever::factory()->create(['name' => ['ar' => 'سالم العامري'], 'headline' => ['ar' => 'مدرب فريق بشرى الرياضي'], 'field_id' => $sports->id, 'is_featured' => true]);
         Achiever::factory()->create(['name' => ['ar' => 'بشرى خلفان'], 'headline' => ['ar' => 'القصة القصيرة'], 'field_id' => $literature->id]);
 
-        Livewire::test(AchieversIndex::class, ['sitePage' => Page::forKey('achievers')])
+        $html = Livewire::test(AchieversIndex::class, ['sitePage' => Page::forKey('achievers')])
             ->call('setField', 'sports')
             ->set('q', 'بشرى')
             ->assertSet('field', '')
-            ->assertSeeInOrder(['بشرى خلفان', 'سالم العامري']);
+            ->html();
+
+        $this->assertLessThan(strpos($html, 'aria-label="سالم العامري"'), strpos($html, 'aria-label="بشرى خلفان"'));
     }
 
     public function test_cards_show_the_first_name_and_the_tribe(): void

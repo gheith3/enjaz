@@ -94,11 +94,13 @@ class AchievementPagesTest extends TestCase
         $this->achievement(['title' => ['ar' => 'جائزة كتارا للرواية'], 'field_id' => $this->literature->id, 'achieved_at' => '2018-05-01'],
             Achiever::factory()->create(['name' => ['ar' => 'بشرى خلفان'], 'gender' => 'f']));
 
-        Livewire::test(AchievementsIndex::class, ['sitePage' => Page::forKey('achievements')])
+        $html = Livewire::test(AchievementsIndex::class, ['sitePage' => Page::forKey('achievements')])
             ->call('setField', 'sports')
             ->set('q', 'بشرى')
             ->assertSet('field', '')
-            ->assertSeeInOrder(['جائزة كتارا للرواية', 'اكتشاف في الوراثة البشرية']);
+            ->html();
+
+        $this->assertLessThan(strpos($html, '<h3>اكتشاف في الوراثة البشرية</h3>'), strpos($html, '<h3>جائزة كتارا للرواية</h3>'));
     }
 
     public function test_honour_board_is_not_repeated_in_the_grid(): void
