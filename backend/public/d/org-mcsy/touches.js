@@ -1,0 +1,183 @@
+/* desktop only */ if (window.matchMedia && matchMedia('(min-width: 1100px)').matches) {
+/* وزارة الثقافة والرياضة والشباب — للكمبيوتر فقط. ملف مولَّد: عدّل «من الهاتف.txt» و«كمبيوتر.js» ثم شغّل «نقل من الهاتف.py». */
+/* ← من الهاتف: صفحات المؤسسات (مشترك)/touches.js 2–21 */
+(function () {
+  if (!document.querySelector('.op-page, body.op-page')) return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  /* ---- ١) عن المؤسسة + بطاقتها متقابلتان: نص النبذة يخرج من العمود ليجاور البطاقة ---- */
+  (function about() {
+    var grid = $('.op-about-grid'), text = grid && $('.op-about-main > .op-text', grid), card = grid && $('.op-card', grid);
+    if (!text || !card) return;
+    text.classList.add('x-about-text');
+    grid.insertBefore(text, card);
+    requestAnimationFrame(function () {
+      var limit = Math.max(280, card.offsetHeight);
+      if (text.scrollHeight <= limit + 40) return;
+      text.style.setProperty('--x-h', limit + 'px'); text.classList.add('x-fold');
+      var more = document.createElement('button'); more.type = 'button'; more.className = 'x-more'; more.textContent = 'اقرأ المزيد';
+      more.addEventListener('click', function () { var open = text.classList.toggle('x-open'); more.textContent = open ? 'إخفاء' : 'اقرأ المزيد'; });
+      text.appendChild(more);
+    });
+  })();
+
+
+/* ← من الهاتف: صفحات المؤسسات (مشترك)/touches.js 38–67 */
+  /* ---- ٣) المحطات: لمس المحطة يُظهر تفاصيلها ---- */
+  document.addEventListener('click', function (e) {
+    var li = e.target.closest('.op-path li');
+    if (!li || e.target.closest('a')) return;
+    li.classList.toggle('x-open');
+  });
+})();
+
+
+/* شعار رأس الصفحة بالنسبة الذهبية: الشعار المقسوم (الخنجر فوق والمسمى تحته) يُصغَّر ليتسع داخل البطاقة الموحّدة */
+(function () {
+  if (!document.querySelector('.op-page')) return;
+  var tries = 0;
+  (function wait() {
+    var logo = document.querySelector('.op-head .op-logo.x-logo-v');
+    if (!logo) { if (tries++ < 30) setTimeout(wait, 150); return; }
+    if (!logo.querySelector('.x-lg-in')) { var w = document.createElement('div'); w.className = 'x-lg-in'; while (logo.firstChild) w.appendChild(logo.firstChild); logo.appendChild(w); }
+    var inn = logo.querySelector('.x-lg-in');
+    var fit = function () { inn.style.transform = ''; var cs = getComputedStyle(logo), aw = logo.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ah = logo.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var s = Math.min(1, aw / inn.offsetWidth, ah / inn.offsetHeight) * .94; inn.style.transform = 'scale(' + s + ')'; };
+    fit(); setTimeout(fit, 500);
+  })();
+})();
+
+/* (٢٧ نوفمبر) في صفحات الوزارات: عنوان القسم «كلمة الوزير» بدل «كلمة المسؤول» */
+(function () {
+  if (!document.querySelector('.op-page')) return;
+  var h1 = document.querySelector('.op-head h1'), h2 = document.querySelector('#op-word h2, #o-word-h');
+  if (h1 && h2 && /^\s*وزارة/.test(h1.textContent)) h2.textContent = 'كلمة الوزير';
+})();
+
+/* ← من الهاتف: وزارة الثقافة والرياضة والشباب/touches.js 5–103 */
+(function () {
+  if (!document.querySelector('.op-page')) return;
+  var ar = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+  var onView = function (el, fn, th) { if (!('IntersectionObserver' in window)) return fn(); var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { fn(); io.disconnect(); } }, { threshold: th || .3 }); io.observe(el); };
+  var txt = function (e) { return e ? e.textContent.replace(/\s+/g, ' ').replace('↗', '').trim() : ''; };
+  // «عن المؤسسة»: الإنفوجرافيك بدل النص، في مستطيل النص نفسه وبارتفاع «بطاقة المؤسسة» المقابلة
+  function about(cls, html, go) {
+    var tries = 0;
+    (function wait() {
+      var box = document.querySelector('.op-about-grid > .x-about-text'), card = document.querySelector('.op-about-grid > .op-card');
+      if (!box || !card) { if (tries++ < 60) setTimeout(wait, 120); return; }
+      if (box.querySelector('.x-mi')) return;
+      box.classList.remove('x-fold', 'x-open'); box.classList.add('x-mi-on');
+      var ig = document.createElement('div'); ig.className = 'x-mi ' + cls; ig.innerHTML = html; box.appendChild(ig);
+      var fit = function () { box.style.height = card.offsetHeight + 'px'; };
+      fit(); addEventListener('resize', fit); setTimeout(fit, 700);
+      onView(box, function () { ig.classList.add('go'); go && go(ig); });
+    })();
+  }
+  // «المؤسسة في سطور»: البيانات من الصفحة نفسها (الأرقام، الرؤية والرسالة، الأولويات، المحطات)
+  function story(build) {
+    var tries = 0;
+    (function wait() {
+      var sb = document.querySelector('.op-story .op-story-box'), path = sb && sb.querySelector('.op-path li');
+      if (!path) { if (tries++ < 60) setTimeout(wait, 150); return; }
+      if (sb.querySelector('.x-sto')) return;
+      var S = {
+        stats: [].map.call(sb.querySelectorAll('.op-ribbon li'), function (li) { return { b: txt(li.querySelector('b')), s: txt(li.querySelector('span')) }; }),
+        dir: [].map.call(sb.querySelectorAll('.op-direction article'), function (a) { return { k: txt(a.querySelector('span')), h: txt(a.querySelector('h3')), p: txt(a.querySelector('p')) }; }),
+        goalsH: txt(sb.querySelector('.op-goals h3')), goals: [].map.call(sb.querySelectorAll('.op-goals li'), txt),
+        pathH: txt(sb.querySelector('.op-path h3')),
+        path: [].map.call(sb.querySelectorAll('.op-path li'), function (li) { var st = li.querySelector('.op-step'); return { y: txt(li.querySelector('.op-y')), b: txt(st && st.querySelector('b')), dec: txt(st && st.querySelector('.op-decree')), p: txt(st && st.querySelector('p')), now: li.classList.contains('is-now') }; })
+      };
+      var box = document.createElement('div'); box.className = 'x-sto'; sb.appendChild(box); sb.classList.add('x-sto-on');
+      build(box, S);
+    })();
+  }
+
+  /* «عن المؤسسة» (تعديل ٢٦ نوفمبر): إنفوجرافيك بالأساسيات فقط، بجانب «بطاقة المؤسسة» وبارتفاعها (من عائلة إنفوجرافيك الجامعات):
+     ثلاثة قطاعات في وزارة واحدة، ثم ما تقدّمه (الخدمات والتسهيلات والمرافق، البرامج والأنشطة)،
+     ثم الأمس: الأندية الحاضنة الأولى للشباب ← اليوم: مجتمع رقمي متكامل (فرص للأعمال، الفعاليات، المواهب، الخدمات).
+     التصاميم السابقة محفوظة في مجلدات «نسخة سابقة». */
+  about('x-ess',
+    '<span class="x-es-top">ثلاثة قطاعات في وزارة واحدة</span>' +
+    '<div class="x-es-tri"><span style="--i:0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5c-2-1.6-4.8-2-8-1.6v13c3.2-.4 6 0 8 1.6 2-1.6 4.8-2 8-1.6v-13c-3.2-.4-6 0-8 1.6z"/><path d="M12 6.5v13"/></svg></i><b>الثقافة</b></span><span style="--i:1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l3.6 2.6-1.4 4.2H9.8L8.4 10.1z"/></svg></i><b>الرياضة</b></span><span style="--i:2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6.5 20.5v-3.5a5.5 5.5 0 0 1 11 0v3.5"/></svg></i><b>الشباب</b></span></div>' +
+    '<div class="x-es-do"><small>تقدّم لها</small>' +
+      '<p><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M5 20.5V10l7-5 7 5v10.5"/><path d="M9.5 20.5v-5h5v5"/></svg></i><span>الخدمات والتسهيلات والمرافق</span></p>' +
+      '<p><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/></svg></i><span>البرامج والأنشطة</span></p></div>' +
+    '<div class="x-es-jr">' +
+      '<div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V9.5L12 4l8 5.5v11"/><path d="M12 4V1.5h3l-1 1 1 1h-3"/></svg></i><p><small>الأمس</small><b>الأندية</b><em>الحاضنة الأولى للشباب</em></p></div>' +
+      '<u aria-hidden="true"></u>' +
+      '<div class="on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5l-5.5 4.8M12 11.5l5.5 4.8"/></svg></i><p><small>اليوم</small><b>مجتمع رقمي متكامل</b></p></div>' +
+      '<ul><li>فرص للأعمال</li><li>الفعاليات</li><li>إبراز المواهب</li><li>الخدمات</li></ul></div>');
+
+  /* «المؤسسة في سطور» (تعديل ٢٦ نوفمبر): «خريطة المسيرة» بأسلوب خرائط المترو، كلها ظاهرة بلا تنقّل:
+     الأرقام لوحات إرشاد، ثم خط رئيسي تمر عليه المسميات من ١٩٧٦ إلى ٢٠٠٤ (وعند ٢٠٠٤ تخرج الأنشطة الثقافية من الخط)،
+     ثم تلتقي الخطوط في محطة تبادل كبيرة ٢٠٢٠: الخط الرئيسي (وزارة الشؤون الرياضية) ومعه وزارة شؤون الفنون واللجنة الوطنية للشباب
+     والشؤون الثقافية العائدة من وزارة التراث والثقافة، وهي الجهات الأربع التي اندمجت في الوزارة (من نص محطة ٢٠٢٠ نفسه). */
+  story(function (box, S) {
+    var P = S.path, last = P[P.length - 1], mid = P.slice(0, -1);
+    var FEED = [{ t: 'اللجنة الوطنية للشباب', re: /اللجنة الوطنية للشباب/, c: '#4DB38A' }, { t: 'وزارة شؤون الفنون', re: /شؤون الفنون/, c: '#C0704F' }, { t: 'الشؤون الثقافية', s: 'تعود من وزارة التراث والثقافة', re: /الشؤون الثقافية/, c: '#C6A15A' }]
+      .filter(function (f) { return f.re.test(last.p || ''); });
+    box.innerHTML =
+      '<div class="x-sign">' + S.stats.map(function (s, i) { return '<div style="--i:' + i + '"><b>' + esc(s.b) + '</b><small>' + esc(s.s) + '</small></div>'; }).join('') + '</div>' +
+      '<div class="x-mt-hd"><h3>' + esc(S.pathH || 'من النشأة إلى اليوم') + '</h3><small>خريطة المسيرة · ' + ar(P.length) + ' محطات</small></div>' +
+      '<div class="x-map"><svg class="x-map-svg" aria-hidden="true"></svg>' +
+        '<ol>' + mid.map(function (p, i) {
+          var out = /الثقافية إلى وزارة التراث/.test(p.p || '');
+          return '<li style="--i:' + i + '"><i class="dot"></i><div><span class="y">' + esc(p.y) + '</span><b>' + esc(p.b) + '</b>' + (p.dec ? '<em>' + esc(p.dec) + '</em>' : '') +
+            (p.p ? '<p>' + esc(p.p) + '</p>' : '') + (out && FEED.length ? '<span class="exit">الأنشطة الثقافية تغادر الخط… وتعود في ' + esc(last.y) + '</span>' : '') + '</div></li>';
+        }).join('') + '</ol>' +
+        (FEED.length ? '<div class="x-feed">' + FEED.map(function (f, i) { return '<span class="fd" style="--c:' + f.c + ';--i:' + i + '"><i></i><span><b>' + esc(f.t) + '</b>' + (f.s ? '<small>' + esc(f.s) + '</small>' : '') + '</span></span>'; }).join('') + '</div>' : '') +
+        '<div class="x-hub"><span class="tag">محطة التبادل · اليوم</span><div><span class="y">' + esc(last.y) + '</span><b>' + esc(last.b) + '</b></div>' + (last.dec ? '<em>' + esc(last.dec) + '</em>' : '') + (last.p ? '<p>' + esc(last.p) + '</p>' : '') + '</div>' +
+      '</div>';
+    var map = box.querySelector('.x-map'), svg = box.querySelector('.x-map-svg');
+    var draw = function () {
+      var r = map.getBoundingClientRect(); if (!r.width) return;
+      var c = function (e) { var b = e.getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; };
+      var dots = [].map.call(map.querySelectorAll('li .dot'), c), hub = map.querySelector('.x-hub').getBoundingClientRect(), hy = hub.top - r.top + 2;
+      var g = '', ends = [];
+      var x0 = dots[0][0];
+      g += '<path class="ln main" pathLength="1" style="--d:0s;--t:1.6s" d="M' + x0 + ' ' + (dots[0][1] - 18) + ' L' + x0 + ' ' + hy + '"/>';
+      ends.push([x0, '#0C7F89']);
+      [].forEach.call(map.querySelectorAll('.fd'), function (f, i) {
+        var p = c(f.querySelector('i')), col = getComputedStyle(f).getPropertyValue('--c');
+        g += '<path class="ln" pathLength="1" style="stroke:' + col + ';--d:' + (1.4 + i * .25) + 's;--t:.7s" d="M' + p[0] + ' ' + p[1] + ' L' + p[0] + ' ' + hy + '"/>';
+        ends.push([p[0], col]);
+      });
+      dots.forEach(function (d) { g += '<circle class="st" cx="' + d[0] + '" cy="' + d[1] + '" r="6"/>'; });
+      ends.forEach(function (e, i) { g += '<circle class="ix" style="--d:' + (2.1 + i * .08) + 's;stroke:' + e[1] + '" cx="' + e[0] + '" cy="' + hy + '" r="6"/>'; });
+      svg.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height); svg.innerHTML = g;
+    };
+    draw(); setTimeout(draw, 700); addEventListener('resize', draw); if (document.fonts) document.fonts.ready.then(draw);
+    onView(box.querySelector('.x-sign'), function () { box.querySelector('.x-sign').classList.add('go'); }, .5);
+    onView(map, function () { map.classList.add('go'); }, .12);
+  });
+})();
+
+
+/* ← من الهاتف: وزارة الثقافة والرياضة والشباب/touches.js 159–181 */
+/* رأس الصفحة (٢٦ نوفمبر): «الموقع الرسمي» مع المجالات (كما في وزارة التراث والسياحة)، وشريط الأقسام سطر واحد:
+   بلا «مؤسسات أخرى»، و«كلمة المسؤول» ← «كلمة الوزير». عند النقل إلى الموقع: يُضاف الموقع الرسمي في لوحة التحكم. */
+(function () {
+  if (!document.querySelector('.op-page')) return;
+  var areas = document.querySelector('.op-head .op-areas');
+  if (areas && !areas.querySelector('a')) {
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="https://www.mcsy.gov.om/" target="_blank" rel="noopener">الموقع الرسمي ↗</a>';
+    areas.appendChild(li);
+  }
+  // شريط الأقسام (تعديل ٢٦ نوفمبر): بسيط وواضح: أربعة أجزاء متساوية بنص واضح، بلا «مؤسسات أخرى»، و«كلمة الوزير»
+  var jump = document.querySelector('.op-head .op-jump');
+  if (jump && !jump.classList.contains('x-one')) {
+    jump.classList.add('x-one', 'x-seg');
+    jump.querySelectorAll('a').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (h === '#op-others') a.remove();
+      else if (h === '#op-word') a.textContent = 'كلمة الوزير';
+    });
+  }
+})();
+
+
+
+}

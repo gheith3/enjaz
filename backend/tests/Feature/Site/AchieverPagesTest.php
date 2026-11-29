@@ -48,6 +48,22 @@ class AchieverPagesTest extends TestCase
             ->set('q', 'عايشه')->assertSee('عائشة السيفي')->assertDontSee('>أحمد<', false);
     }
 
+    public function test_search_looks_through_every_field_and_lists_name_matches_first(): void
+    {
+        $sports = Field::factory()->create(['slug' => 'sports', 'name' => ['ar' => 'الرياضة']]);
+        $literature = Field::factory()->create(['slug' => 'literature', 'name' => ['ar' => 'الأدب']]);
+        Achiever::factory()->create(['name' => ['ar' => 'سالم العامري'], 'headline' => ['ar' => 'مدرب فريق بشرى الرياضي'], 'field_id' => $sports->id, 'is_featured' => true]);
+        Achiever::factory()->create(['name' => ['ar' => 'بشرى خلفان'], 'headline' => ['ar' => 'القصة القصيرة'], 'field_id' => $literature->id]);
+
+        $html = Livewire::test(AchieversIndex::class, ['sitePage' => Page::forKey('achievers')])
+            ->call('setField', 'sports')
+            ->set('q', 'بشرى')
+            ->assertSet('field', '')
+            ->html();
+
+        $this->assertLessThan(strpos($html, 'aria-label="سالم العامري"'), strpos($html, 'aria-label="بشرى خلفان"'));
+    }
+
     public function test_cards_show_the_first_name_and_the_tribe(): void
     {
         $short = fn (string $name) => (new Achiever(['name' => ['ar' => $name]]))->shortName();

@@ -164,4 +164,53 @@
   })();
 })();
 
+/* (٣٠ نوفمبر · كما في الكمبيوتر) ١) «بخطّ يدي جلالة السلطان المعظم» فوق الرسالة */
+(function () {
+  var tries = 0;
+  (function wait() {
+    var l = document.querySelector('.od-letter'), s = l && l.querySelector('.od-letter-t small');
+    if (!s) { if (tries++ < 80) setTimeout(wait, 150); return; }
+    s.textContent = 'بخطّ يدي جلالة السلطان المعظم';
+    l.setAttribute('aria-label', 'اقرأ رسالة جلالة السلطان المعظم بخط يديه');
+  })();
+})();
+
+/* (٣٠ نوفمبر · كما في الكمبيوتر) ٣) المؤسسات المميّزة: شعار وزارة الثقافة والرياضة والشباب الأصلي كاملًا (الوصف يُخفى في touches.css) */
+(function () {
+  var tries = 0;
+  (function wait() {
+    var a = document.querySelector('.xo-ft a.xo-fc[href$="/organizations/mcsy"] img');
+    if (!a) { if (tries++ < 80) setTimeout(wait, 150); return; }
+    a.src = '/m/img/organizations/min-mcsy-crop.png';
+  })();
+})();
+
+/* (٣٠ نوفمبر · كما في الكمبيوتر) ٥) القطاعات المنسدلة: عند الرجوع إلى الصفحة (مثلًا بعد فتح وزارة الإعلام) يبقى القطاع منسدلًا كما تُرك
+   والصفحة في مكانها، للتنقل بين الوزارات. الحالة في الجلسة فقط. */
+(function () {
+  var K = 'xm-org-open', KY = 'xm-org-y';
+  var get = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  var set = function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} };
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+  var tries = 0;
+  (function wait() {
+    var G = document.querySelectorAll('.xo-acc .xo-grp');
+    if (!G.length || !document.querySelector('.xo-acc .xo-grp .hd')) { if (tries++ < 80) setTimeout(wait, 120); return; }
+    var save = function () {
+      set(K, [].filter.call(document.querySelectorAll('.xo-acc .xo-grp'), function (g) { return g.classList.contains('open'); }).map(function (g) { return g.getAttribute('data-k'); }).join(','));
+    };
+    var saved = get(K);
+    if (saved !== null && nav === 'back_forward') {
+      var keys = saved ? saved.split(',') : [];
+      G.forEach(function (g) { g.classList.toggle('open', keys.indexOf(g.getAttribute('data-k')) >= 0); });
+      var y = +get(KY);
+      if (y) { var h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; requestAnimationFrame(function () { scrollTo(0, y); setTimeout(function () { scrollTo(0, y); h.style.scrollBehavior = sb; }, 350); }); }
+    }
+    document.querySelectorAll('.xo-acc .hd').forEach(function (b) { b.addEventListener('click', function () { setTimeout(save, 0); }); });
+    document.addEventListener('click', function (e) { var a = e.target.closest('.xo-acc a[href]'); if (a) { save(); set(KY, String(Math.round(scrollY))); } }, true);
+    addEventListener('pagehide', function () { save(); set(KY, String(Math.round(scrollY))); });
+    save();
+  })();
+})();
+
 }

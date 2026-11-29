@@ -88,6 +88,21 @@ class AchievementPagesTest extends TestCase
             ->set('q', 'جائزه الادب')->assertSee('جائزة الأدب العربي')->assertDontSee('بطولة السباحة');
     }
 
+    public function test_search_looks_through_every_field_and_lists_the_named_persons_achievements_first(): void
+    {
+        $this->achievement(['title' => ['ar' => 'اكتشاف في الوراثة البشرية'], 'achieved_at' => '2024-05-01']);
+        $this->achievement(['title' => ['ar' => 'جائزة كتارا للرواية'], 'field_id' => $this->literature->id, 'achieved_at' => '2018-05-01'],
+            Achiever::factory()->create(['name' => ['ar' => 'بشرى خلفان'], 'gender' => 'f']));
+
+        $html = Livewire::test(AchievementsIndex::class, ['sitePage' => Page::forKey('achievements')])
+            ->call('setField', 'sports')
+            ->set('q', 'بشرى')
+            ->assertSet('field', '')
+            ->html();
+
+        $this->assertLessThan(strpos($html, '<h3>اكتشاف في الوراثة البشرية</h3>'), strpos($html, '<h3>جائزة كتارا للرواية</h3>'));
+    }
+
     public function test_honour_board_is_not_repeated_in_the_grid(): void
     {
         $this->achievement(['title' => ['ar' => 'إنجاز لوحة الشرف'], 'is_featured' => true]);

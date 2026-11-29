@@ -227,7 +227,9 @@
     path.setAttribute('pathLength', '1');
     rail.style.setProperty('--x-dur', (B.length * .14 + .3).toFixed(2) + 's');
     rail.classList.add('x-seq');
-    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { rail.classList.add('x-go'); o.disconnect(); } }, { threshold: .15 }).observe(rail);
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { rail.classList.add('x-go'); o.disconnect();
+      // (٣٠ نوفمبر) بعد انتهاء الظهور تُفصل الحركة عن الدوائر، فلا تعود عند تبدّل المحطة
+      setTimeout(function () { rail.classList.add('x-done'); }, (B.length * 140) + 900); } }, { threshold: .15 }).observe(rail);
   })();
 })();
 

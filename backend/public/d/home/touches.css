@@ -1,0 +1,35 @@
+/* الرئيسية — للكمبيوتر فقط (يُحمَّل بشرط العرض ١١٠٠ فأكثر؛ الهاتف لا يراه) */
+
+/* (٢٩ نوفمبر) «المزيد من المبدعين»: يسار سطر الاسم كما في الهاتف، والأسماء أكبر ٢٠٪ (الاسم والقبيلة فقط، يختصرها touches.js) */
+.home-achievers { position: relative; }
+.home-achievers .strip-name { font-size: 16.8px !important; white-space: nowrap !important; }
+.home-achievers .strip > button.center .strip-name { font-size: 18px !important; }
+.home-achievers .strip-nav .strip-discover { display: none !important; }
+.home-achievers .strip-nav:not(:has(> :not(.strip-discover))) { display: none !important; }
+.home-achievers .x-discover { position: absolute; z-index: 3; left: 0; top: var(--x-dy, 360px); margin: 0; transform: translateY(-50%); }
+.home-achievers .x-discover a { display: inline-flex; align-items: center; gap: 8px; color: #096770; font-size: 16px; font-weight: 800; text-decoration: none; transition: color .2s, gap .2s; }
+.home-achievers .x-discover a:hover { color: #B48A43; gap: 12px; }
+
+/* (٢٩ نوفمبر) رحلة عبر الزمن: بلا أسهم ولا عدّاد في الأسفل، والمساحة للدوائر (أكبر)؛ والكلام بنسق واحد في كل المحطات */
+.t-time .tt-nav { display: none !important; }
+.t-time .tt-box { grid-template-rows: 400px auto !important; padding-bottom: 34px !important; }
+.t-time .tt-rail { height: 104px !important; margin-top: 30px !important; }
+.t-time .tt-rail > button .th { width: 54px !important; height: 54px !important; margin-top: -9px !important; }  /* الدائرة النشطة تكبر ×١٫٣ كما في الموقع */
+.t-time .tt-rail > button small { margin-top: 12px !important; font-size: 15px !important; }
+.t-time .tt-rail > button.on small { margin-top: 19px !important; }
+.t-time .tt-copy .tt-title, .t-time .tt-copy .tt-name { white-space: nowrap !important; }
+.t-time .tt-copy .tt-chips { flex-wrap: nowrap !important; white-space: nowrap !important; }
+.t-time .tt-copy .tt-chips > * { flex: none !important; white-space: nowrap !important; }
+
+/* (٢٩ نوفمبر) الرياضة: بلا محمد المشايخي */
+.home-sports a.sports-person[href$="/mohammed-almashaikhi"] { display: none !important; }
+.home-sports .sports-grid:has(> a.sports-person[href$="/mohammed-almashaikhi"]) { grid-template-columns: repeat(4, minmax(0, 178px)) !important; justify-content: center !important; }
+
+/* (٢٩ نوفمبر) الأدب «أقلام عُمانية وصلت إلى العالم»: الاسم والمجال أنزل قليلًا في الصورة */
+.home-culture .person .name { bottom: 7px !important; }
+.home-culture .person .badge { bottom: 38px !important; }
+
+/* (٢٩ نوفمبر) إنجازات المؤسسات: «القطاع العسكري والأمني» بالشعارات الرسمية بدل الخوذة المرسومة، واسم المؤسسة تحت الشعار */
+.home-partners .partners-row--military .partner.x-mil-logo { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 10px 7px !important; }
+.home-partners .partners-row--military .partner.x-mil-logo img { width: auto !important; max-width: 100% !important; height: 48px !important; object-fit: contain !important; filter: none !important; opacity: 1 !important; flex: none; }
+.home-partners .partners-row--military .partner.x-mil-logo small { display: block; max-width: 100%; color: #063135; font-size: 11.5px; font-weight: 800; line-height: 1.3; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

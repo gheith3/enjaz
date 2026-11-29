@@ -37,6 +37,18 @@ class ArabicSearch
         return sprintf("regexp_replace(translate(lower(%s), '%s', '%s'), '[ًٌٍَُِّْـ]', '', 'g')", $value, self::FROM, self::TO);
     }
 
+    /** The LIKE pattern for a term, normalized and escaped: "%term%". */
+    public static function needle(string $term): string
+    {
+        return '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], self::normalize($term)).'%';
+    }
+
+    /** SQL condition "this translatable column contains the needle" (Arabic or English), for ranking results. */
+    public static function matches(string $column): string
+    {
+        return '('.self::expression($column, 'ar').' like ? or '.self::expression($column, 'en').' like ?)';
+    }
+
     /**
      * Adds "any of these translatable columns contains the term" to a query (OR group).
      *
@@ -44,7 +56,7 @@ class ArabicSearch
      */
     public static function where(Builder $query, array $columns, string $term): Builder
     {
-        $needle = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], self::normalize($term)).'%';
+        $needle = self::needle($term);
 
         return $query->where(function (Builder $q) use ($columns, $needle) {
             foreach ($columns as $column) {

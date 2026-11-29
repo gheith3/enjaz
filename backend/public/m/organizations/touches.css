@@ -246,3 +246,9 @@
     background: white;
   }
 }
+
+/* (٣٠ نوفمبر · كما في الكمبيوتر) المؤسسات المميّزة: الاسم فقط بلا الوصف، وشعار وزارة الثقافة كاملًا في إطاره */
+@media (max-width: 1099.98px) {
+  .xo-ft .xo-fc .t em { display: none !important; }
+  .xo-ft a.xo-fc[href$="/organizations/mcsy"] .pl img { object-fit: contain !important; }
+}
