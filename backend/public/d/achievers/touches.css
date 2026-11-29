@@ -1,0 +1,7 @@
+/* المنجزون — للكمبيوتر فقط (يُحمَّل بشرط العرض ١١٠٠ فأكثر؛ صفحة المنجزين تحمّل «الإنجازات» قبله) */
+
+/* (٢٩ نوفمبر) بطاقة المنجز: المجال بالذهبي، والاسم والمجال أكبر ٣٠٪ */
+.person-card .ach-body .ach-cat { display: inline-block !important; align-self: center; padding: 2px 12px !important; border: 0 !important; border-radius: 999px !important;
+  background: linear-gradient(180deg, #F8E3AA, #E6C177 60%, #C9A35C) !important; color: #3A2A0B !important;
+  font-size: 15px !important; font-weight: 800 !important; line-height: 1.6 !important; white-space: nowrap; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .55); }
+.person-card h3 { font-size: 21.5px !important; line-height: 1.6 !important; white-space: nowrap !important; overflow: visible !important; -webkit-line-clamp: unset !important; }

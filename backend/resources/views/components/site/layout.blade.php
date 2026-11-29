@@ -79,6 +79,7 @@
 @vite($stylesheets)
 {{ $head ?? '' }}
 <x-site.mobile-touches />
+<x-site.desktop-touches />
 </head>
 <body class="{{ $bodyClass }}">
 @if ($shell === 'about')

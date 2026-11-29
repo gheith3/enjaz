@@ -47,6 +47,15 @@ class AchieversIndex extends Component
         $this->resetPage();
     }
 
+    /** A search looks through every field: typing returns the field and federation filters to "all". */
+    public function updatedQ(): void
+    {
+        if (trim($this->q) !== '') {
+            $this->field = '';
+            $this->org = '';
+        }
+    }
+
     public function setField(string $slug): void
     {
         // A second press on an open federations field (its ✕) returns to all fields.
@@ -188,9 +197,22 @@ class AchieversIndex extends Component
         return $query;
     }
 
+    /** While searching, people whose name matches come first, then those whose headline matches, then the field matches. */
+    private function ranked(Builder $query): Builder
+    {
+        if (trim($this->q) === '') {
+            return $query;
+        }
+        $needle = ArabicSearch::needle($this->q);
+
+        return $query->reorder()
+            ->orderByRaw('case when '.ArabicSearch::matches('achievers.name').' then 0 when '.ArabicSearch::matches('achievers.headline').' then 1 else 2 end', [$needle, $needle, $needle, $needle])
+            ->orderByDesc('is_featured')->orderBy('sort_order')->orderBy('id');
+    }
+
     public function render(): View
     {
-        $results = $this->query()->paginate(15);
+        $results = $this->ranked($this->query())->paginate(15);
 
         return view('livewire.site.achievers-index', [
             'results' => $results,

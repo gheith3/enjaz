@@ -1,0 +1,292 @@
+/* جامعة السلطان قابوس — للكمبيوتر فقط. ملف مولَّد: عدّل «من الهاتف.txt» و«كمبيوتر.css» ثم شغّل «نقل من الهاتف.py». */
+/* ← من الهاتف: صفحات الجامعات (مشترك)/touches.css 11–89 */
+  /* ---- ١) النبذة ومستطيلها ---- */
+  .u-page #u-about .x-pair { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+  .u-page #u-about .x-pair.x-side-first { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .u-page #u-about .x-about, .u-page #u-about .x-side { position: relative; min-width: 0; padding: 14px 12px; border: 1px solid #E8DFC9; border-radius: 18px;
+    background: linear-gradient(180deg, #FFFDF8, #FAF5EA); box-shadow: 0 14px 26px -22px rgba(6, 49, 53, .45); }
+  .u-page #u-about .x-about .u-text { margin: 0 0 8px; font-size: 12.5px; line-height: 1.95; text-align: start; }
+  .u-page #u-about .x-about .u-site { font-size: 12px; }
+  .u-page #u-about .x-about.x-fold { max-height: var(--x-h); overflow: hidden; padding-bottom: 44px; }
+  .u-page #u-about .x-about.x-fold::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; border-radius: 0 0 18px 18px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(250, 245, 234, 0), #FAF5EA 70%); }
+  .u-page #u-about .x-about.x-open { max-height: none; }
+  .u-page #u-about .x-about.x-open::after { display: none; }
+  .u-page #u-about .x-more { position: absolute; z-index: 1; bottom: 10px; inset-inline: 12px; min-height: 30px; border: 1px solid #C6A15A; border-radius: 999px;
+    background: #fff; color: #8A6A2E; font: inherit; font-size: 12px; font-weight: 800; }
+  .u-page #u-about .x-about.x-open .x-more { position: static; width: 100%; margin-top: 6px; }
+
+  /* المستطيل المقابل: التصنيف */
+  .u-page .x-side-h { display: block; margin: 0 0 10px; color: #063135; font-size: 14px; font-weight: 900; }
+  .u-page .x-rank .uk { padding: 0; border: 0; background: none; box-shadow: none; }
+  .u-page .x-rank .uk-cols { gap: 5px; height: 150px; }
+  .u-page .x-rank .uk-bar b { font-size: 13px; }
+  .u-page .x-rank .uk-bar em { font-size: 9px; }
+  .u-page .x-rank .uk-col small { font-size: 10px; }
+  .u-page .x-rank .uk-l { margin: 8px 0 6px; font-size: 10.5px; line-height: 1.7; }
+  .u-page .x-rank .uk-hl { display: grid; gap: 5px; }
+  .u-page .x-rank .uk-hl span { font-size: 10.5px; padding: 4px 8px; }
+  .u-page .x-rank .uk-note { font-size: 9.5px; }
+  /* المستطيل المقابل: الفروع (كل فرع في مستطيل) أو المراكز */
+  .u-page .x-side .u-br, .u-page .x-side .u-ctr { margin: 0; padding: 0; border: 0; background: none; }
+  .u-page .x-side .u-br > b, .u-page .x-side .u-ctr > b { display: block; margin: 0 0 10px; color: #063135; font-size: 14px; font-weight: 900; }
+  .u-page .x-side .u-br > div { display: grid; gap: 6px; }
+  .u-page .x-side .u-br > div > span { display: flex; align-items: center; gap: 8px; min-height: 34px; margin: 0; padding: 6px 10px; border: 1px solid #DCE9E7; border-radius: 10px;
+    background: #fff; color: #0A5C63; font-size: 12.5px; font-weight: 800; box-shadow: 0 6px 12px -10px rgba(6, 49, 53, .5); }
+  .u-page .x-side .u-br > div > span::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #C6A15A; box-shadow: 0 0 0 3px rgba(198, 161, 90, .2); }
+  .u-page .x-side .u-ctr ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .u-page .x-side .u-ctr li { padding: 6px 10px; border: 1px solid #DCE9E7; border-radius: 10px; background: #fff; font-size: 11.5px; line-height: 1.7; }
+
+  /* ---- ٢) الرؤساء ---- */
+  .u-page #u-pres.x-ps-on .ur, .u-page #u-pres.x-ps-on .up-rail { display: none !important; }
+  .x-ps { margin-top: 14px; }
+  .x-ps-stage { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 14px;
+    min-height: 210px; padding: 20px 16px; border-radius: 20px; color: #fff;
+    background: radial-gradient(80% 90% at 85% 20%, #11858C 0%, #0A4B50 55%, #062F33 100%); box-shadow: 0 24px 40px -30px rgba(6, 49, 53, .9); }
+  .x-ps-stage::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, #F4DFAE, transparent); opacity: .7; }
+  .x-ps-year { position: absolute; left: 10px; bottom: -14px; z-index: -1; color: transparent; -webkit-text-stroke: 1px rgba(244, 223, 174, .28); font-size: 76px; font-weight: 900; line-height: 1; letter-spacing: 2px; }
+  .x-ps-photo { position: relative; width: 128px; height: 128px; }
+  .x-ps-ring { position: absolute; inset: -6px; border-radius: 50%; border: 1.5px dashed rgba(244, 223, 174, .55); }
+  .x-ps-pic { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 50% 30%, rgba(244, 223, 174, .55), transparent 70%), #0B5459;
+    box-shadow: 0 0 0 3px #C6A15A, 0 0 0 7px rgba(198, 161, 90, .18), 0 16px 26px -12px rgba(0, 0, 0, .7); }
+  .x-ps-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .x-ps-info { display: grid; justify-items: start; gap: 2px; min-width: 0; }
+  .x-ps-no { color: #F4DFAE; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+  .x-ps-k { color: #E9D6A5; font-size: 12px; font-weight: 800; }
+  .x-ps-t { color: rgba(255, 255, 255, .7); font-size: 11px; }
+  .x-ps-n { color: #fff; font-size: 17px; font-weight: 900; line-height: 1.45; }
+  .x-ps-y { margin-top: 6px; padding: 2px 12px; border-radius: 999px; background: rgba(244, 223, 174, .16); border: 1px solid rgba(244, 223, 174, .35); color: #F4DFAE; font-size: 12px; font-weight: 800; }
+  .x-ps-d { color: rgba(255, 255, 255, .75); font-size: 11px; }
+  .x-ps-note { color: rgba(255, 255, 255, .6); font-size: 10.5px; line-height: 1.6; }
+  .x-ps-note:empty, .x-ps-d:empty { display: none; }
+  .x-ps-stage.is-now .x-ps-k::after { content: " ●"; color: #7EE2C9; }
+  .x-ps-stage.x-in .x-ps-pic img { animation: x-ps-pic .9s cubic-bezier(.16, 1, .3, 1) both; }
+  .x-ps-stage.x-in .x-ps-info > * { animation: x-ps-up .6s cubic-bezier(.16, 1, .3, 1) both; }
+  .x-ps-stage.x-in .x-ps-info > :nth-child(2) { animation-delay: .05s; } .x-ps-stage.x-in .x-ps-info > :nth-child(3) { animation-delay: .1s; }
+  .x-ps-stage.x-in .x-ps-info > :nth-child(4) { animation-delay: .15s; } .x-ps-stage.x-in .x-ps-info > :nth-child(n+5) { animation-delay: .22s; }
+  .x-ps-stage.x-in .x-ps-year { animation: x-ps-year .9s cubic-bezier(.16, 1, .3, 1) both; }
+
+  /* الصور كلها في سطر واحد بعرض الشاشة */
+  .x-ps-track { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; margin-top: 14px; padding-top: 2px; }
+  .x-ps-line { position: absolute; top: 22px; inset-inline: calc(50% / var(--n)); height: 2px; border-radius: 2px; background: #E8DFC9; }
+  .x-ps-line i { position: absolute; inset-block: 0; right: 0; width: calc(var(--p, 0) * 100%); border-radius: inherit; background: linear-gradient(270deg, #F4DFAE, #C6A15A); transition: width .6s ease; }
+  .x-ps-dot { position: relative; z-index: 1; display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .x-ps-face { display: block; width: min(42px, 100%); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: #E8EFEE; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #E1D3B2;
+    filter: grayscale(1); opacity: .75; transition: transform .35s ease, filter .35s ease, opacity .35s ease, box-shadow .35s ease; }
+  .x-ps-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .x-ps-dot small { color: #8A9A9B; font-size: 10px; font-weight: 800; }
+  .x-ps-dot.done .x-ps-face { filter: grayscale(.4); opacity: 1; }
+  .x-ps-dot.on .x-ps-face { transform: scale(1.14); filter: none; opacity: 1; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #C6A15A, 0 8px 14px -8px rgba(6, 49, 53, .6); }
+  .x-ps-dot.on small { color: #8A6A2E; }
+
+
+/* ← من الهاتف: صفحات الجامعات (مشترك)/touches.css 157–194 */
+@media (prefers-reduced-motion: reduce) {
+  .x-cm-path { stroke-dashoffset: 0; } .x-cm-grid li { opacity: 1; transform: none; }
+  .x-cm.x-go * { animation: none !important; }
+}
+
+/* ===== الرؤساء (تعديل ٢٥ نوفمبر): التصميم السابق كما هو، مع هذه فقط:
+   العام الكبير المفرّغ أسفل الصورة يمينًا (كان يسارًا)، بلا أرقام الترتيب، الاسم في سطر واحد، المنصّة أعلى ١٠٪،
+   والخيط خلف الصور الصغيرة دائمًا فلا يظهر من خلالها أثناء ظهورها. ===== */
+.x-ps-stage { min-height: 231px; }
+.x-ps-no { display: none !important; }
+.x-ps-year { left: auto !important; right: 10px; bottom: -12px; }
+.x-ps-n { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; }
+.x-ps-line { z-index: 0; }
+.x-ps-dot { z-index: 1; }
+.x-ps-face { opacity: 1 !important; background: #DCE6E4; filter: grayscale(1) brightness(1.05); }
+
+/* «عرض جميع المنجزين»: شريط بعرض القسم مثل «كل إنجازات الجامعة» */
+.u-page .us-more { display: flex !important; align-items: center; justify-content: space-between; gap: 10px; width: 100%; box-sizing: border-box; min-height: 50px; margin: 12px 0 0 !important;
+  padding: 0 8px 0 18px !important; border: 0 !important; border-radius: 16px !important; color: #fff !important; text-decoration: none;
+  background: linear-gradient(135deg, #0C7F89, #075A62) !important; box-shadow: 0 14px 24px -16px rgba(6, 49, 53, .8), inset 0 0 0 1px rgba(244, 223, 174, .25) !important; }
+.u-page .us-more span { order: 1; flex: 1; color: #fff; font-size: 14px; font-weight: 800; }
+.u-page .us-more b { order: 0; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px; background: linear-gradient(180deg, #F8E3AA, #E6C177 60%, #C9A35C);
+  color: #063135; font-size: 14px; font-weight: 900; }
+.u-page .us-more i { order: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #F4DFAE; font-style: normal; font-size: 16px; }
+
+/* الرؤساء (٢٦ نوفمبر): المنصّة أطول بنحو ١ سم، والصورة أعلاها والعام الكبير تحتها كاملًا غير مقطوع وبحجمه نفسه،
+   وصف الصور الصغيرة أسفل قليلًا */
+.x-ps-stage { min-height: 270px; align-items: start; }
+.x-ps-photo { margin-top: 4px; }
+.x-ps-info { align-self: center; }
+.x-ps-year { bottom: -8px !important; right: 12px; line-height: 1; }  /* أنزل ١٦ بكسل: لا يتداخل مع آخر سطر (مثل «المرسوم السلطاني ٦٧/٢٠٢٠») */
+.x-ps-track { margin-top: 24px; }
+
+/* ← من الهاتف: جامعة السلطان قابوس/touches.css 4–130 */
+.u-page #u-colleges { display: none !important; }
+
+/* ===== «عن الجامعة» إنفوجرافيك متحرك (٢٦ نوفمبر) بدل النص، في المستطيل نفسه (touches.js يبنيه) ===== */
+.u-page #u-about .x-about.x-ig-on { max-height: none !important; overflow: hidden; padding: 12px 11px 10px !important; display: flex; flex-direction: column; }
+.u-page #u-about .x-about.x-ig-on::after, .u-page #u-about .x-about.x-ig-on .x-more, .u-page #u-about .x-about.x-ig-on .u-text { display: none !important; }
+.x-ig { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.x-ig-first { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px;
+  background: linear-gradient(135deg, #0C7F89, #075A62); color: #F4DFAE; font-size: 10.5px; font-weight: 800; }
+.x-ig-first i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: conic-gradient(from 200deg, #F4DFAE, #C6A15A, #8E6A2C, #E9CF96, #F4DFAE);
+  color: #063135; font-style: normal; font-size: 11px; font-weight: 900; }
+/* الخط الزمني: ثلاث محطات على خيط ذهبي يُرسم */
+.x-ig-tl { position: relative; display: grid; gap: 9px; margin: 0; padding: 0 16px 0 0; list-style: none; }
+.x-ig-tl::before { content: ""; position: absolute; top: 6px; bottom: 6px; right: 5px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, #E6C177, #C6A15A);
+  transform-origin: top; transform: scaleY(0); transition: transform 1.1s cubic-bezier(.65, 0, .35, 1); }
+.x-ig-tl li { position: relative; opacity: 0; transform: translateX(-8px); transition: opacity .5s ease, transform .5s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(.25s + var(--i) * .3s); }
+.x-ig-tl li::before { content: ""; position: absolute; right: -16px; top: 4px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 2.5px solid #C6A15A; }
+.x-ig-tl li:last-child::before { background: #0C7F89; border-color: #0C7F89; box-shadow: 0 0 0 3px rgba(12, 127, 137, .18); }
+.x-ig-tl b { display: block; color: #8E6A2C; font-size: 17px; font-weight: 900; line-height: 1.1; }
+.x-ig-tl span { display: block; color: #24494B; font-size: 10.5px; line-height: 1.55; }
+/* الأرقام */
+.x-ig-st { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.x-ig-st > div { display: grid; justify-items: center; align-content: center; gap: 0; min-height: 58px; padding: 6px 4px; border-radius: 12px; text-align: center;
+  background: #fff; border: 1px solid #E8DFC9; opacity: 0; transform: scale(.9); transition: opacity .5s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(1.3s + var(--i) * .15s); }
+.x-ig-st b { color: #0A5C63; font-size: 21px; font-weight: 900; line-height: 1.1; }
+.x-ig-st b.w { font-size: 13px; line-height: 1.6; }
+.x-ig-st small { color: #6B7A7B; font-size: 9px; line-height: 1.45; }
+/* المكان */
+.x-ig-pl { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; border-top: 1px dashed rgba(198, 161, 90, .45);
+  color: #24494B; font-size: 10px; line-height: 1.5; opacity: 0; transition: opacity .6s ease 1.8s; }
+.x-ig-pl svg { flex: none; width: 16px; height: 16px; color: #C6A15A; }
+.x-ig-pl b { color: #063135; font-size: 11px; }
+.u-page #u-about .x-about.x-ig-on .u-site { margin-top: 6px; font-size: 11px; }
+/* الحركة حين يصل إليها الزائر */
+.x-ig.go .x-ig-tl::before { transform: none; }
+.x-ig.go .x-ig-tl li { opacity: 1; transform: none; }
+.x-ig.go .x-ig-st > div { opacity: 1; transform: none; }
+.x-ig.go .x-ig-pl { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .x-ig * { transition: none !important; }
+}
+.x-ig { gap: 7px; } .x-ig-tl { gap: 6px; } .x-ig-st > div { min-height: 52px; } .x-ig-pl { padding-top: 6px; } .u-page #u-about .x-about.x-ig-on .u-site { margin-top: 4px; }
+.x-ig { flex: 1 1 0; min-height: 0; } .x-ig-st > div { min-height: 46px; padding: 4px; } .u-page #u-about .x-about.x-ig-on { padding-bottom: 8px !important; } .u-page #u-about .x-about.x-ig-on .u-site { margin-top: 2px; }
+
+/* «الموقع الرسمي»: خارج المستطيل، مقابل عنوان «عن الجامعة» جهة اليسار */
+.u-page #u-about .x-h-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.u-page #u-about .x-h-row .u-h { margin-bottom: 0 !important; }
+.u-page #u-about .x-site { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 5px 12px 5px 6px; border-radius: 999px; text-decoration: none;
+  background: #fff; border: 1px solid #E8DFC9; color: #0A5C63; font-size: 11.5px; font-weight: 800; box-shadow: 0 6px 14px -10px rgba(6, 49, 53, .45); }
+.u-page #u-about .x-site i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #0C7F89, #075A62); color: #F4DFAE; font-style: normal; }
+.u-page #u-about .x-site i svg { width: 12px; height: 12px; }
+.u-page #u-about .x-about.x-ig-on .u-site { display: none !important; }
+
+/* «الموقع الرسمي» أصغر وأخف: رابط نصي بأيقونة صغيرة وخط ذهبي رفيع، ومسافة بين العنوان والمستطيلين */
+.u-page #u-about .x-h-row { margin-bottom: 14px; }
+.u-page #u-about .x-site { gap: 5px; padding: 0 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none;
+  border-bottom: 1px solid rgba(198, 161, 90, .6); color: #8A6A2E; font-size: 11px; font-weight: 700; line-height: 1.6; }
+.u-page #u-about .x-site i { width: auto; height: auto; background: none; color: #C6A15A; }
+.u-page #u-about .x-site i svg { width: 13px; height: 13px; }
+.u-page #u-about .x-site::after { content: "↗"; font-size: 10px; color: #C6A15A; }
+
+/* ===== «محطات» رحلة عبر الزمن (٢٦ نوفمبر) — touches.js يبنيها بدل القائمة ===== */
+.u-page #u-ms .um { display: none !important; }
+.x-trip { position: relative; margin-top: 12px; padding: 12px 12px 14px; border-radius: 22px; color: #fff;
+  background: radial-gradient(120% 70% at 50% 0%, #0E8A94 0%, #0A5F67 45%, #063135 100%); box-shadow: 0 14px 34px -18px rgba(6, 49, 53, .7); }
+.x-tr-stage { position: relative; height: 200px; border-radius: 16px; overflow: hidden; background: #052A2E; isolation: isolate; }
+.x-tr-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .9s ease, transform 5.5s ease-out; }
+.x-tr-stage img.on { opacity: 1; transform: scale(1); }
+.x-tr-stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(4, 32, 35, .92) 0%, rgba(4, 32, 35, .45) 32%, rgba(4, 32, 35, 0) 60%); }
+.x-tr-odo { position: absolute; z-index: 2; left: 16px; bottom: 10px; display: flex; direction: ltr; height: 42px; line-height: 42px;
+  font-size: 40px; font-weight: 900; letter-spacing: -.5px; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
+.x-tr-odo i { display: block; width: .56em; height: 42px; overflow: visible; font-style: normal; clip-path: inset(0 -60%); }
+.x-tr-odo { height: 46px !important; line-height: 46px !important; } .x-tr-odo i, .x-tr-odo em { height: 46px !important; }
+.x-tr-odo b { display: flex; flex-direction: column; font-weight: inherit; transition: transform .9s cubic-bezier(.65, 0, .25, 1); }
+.x-tr-odo em { display: block; height: 42px; font-style: normal; text-align: center; }
+.x-tr-tag { position: absolute; z-index: 2; right: 14px; bottom: 18px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #063135;
+  background: linear-gradient(135deg, #F4DFAE, #C6A15A); box-shadow: 0 4px 14px -4px rgba(0, 0, 0, .4); }
+.x-tr-tag.in { animation: xTrTag .7s cubic-bezier(.16, 1, .3, 1) .25s both; }
+@keyframes xTrTag { from { opacity: 0; transform: translateX(14px); clip-path: inset(0 0 0 100% round 999px); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 999px); } }
+.x-tr-play { position: absolute; z-index: 2; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 4px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; color: #fff; text-decoration: none; background: rgba(4, 32, 35, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .22); }
+.x-tr-play[hidden] { display: none; }
+.x-tr-play i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: 8px; font-style: normal; color: #063135; background: linear-gradient(135deg, #F4DFAE, #C6A15A); padding-left: 1px; }
+.x-tr-copy { min-height: 64px; margin-top: 10px; text-align: center; }
+.x-tr-t { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.45; color: #fff; }
+.x-tr-t span { display: inline-block; }
+.x-tr-copy.in .x-tr-t span { animation: xTrW .6s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.15s + var(--k) * .09s); }
+@keyframes xTrW { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.x-tr-s { margin: 3px 0 0; font-size: 12.5px; line-height: 1.6; color: #E6C177; text-wrap: balance; }
+.x-tr-copy.in .x-tr-s { animation: xTrS .7s ease .45s both; }
+@keyframes xTrS { from { opacity: 0; clip-path: inset(0 0 0 100%); } to { opacity: 1; clip-path: inset(0); } }
+.x-tr-rail { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 14px; margin-top: 14px; padding: 4px 6px 0; }
+.x-tr-rail button:nth-child(n+6) { grid-row: 2; }
+.x-tr-rail button:nth-child(6) { grid-column: 4; } .x-tr-rail button:nth-child(7) { grid-column: 3; }
+.x-tr-rail button:nth-child(8) { grid-column: 2; } .x-tr-rail button:nth-child(9) { grid-column: 1; }
+.x-tr-line { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+.x-tr-line path { fill: none; stroke-linecap: round; }
+.x-tr-line .bg { stroke: rgba(255, 255, 255, .22); stroke-width: 2; stroke-dasharray: 3 5; }
+.x-tr-line .fg { stroke: #E6C177; stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(.65, 0, .25, 1); filter: drop-shadow(0 0 3px rgba(230, 193, 119, .6)); }
+.x-tr-rail button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .7); cursor: pointer;
+  opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * .07s); -webkit-tap-highlight-color: transparent; }
+.x-trip.go .x-tr-rail button { opacity: 1; transform: none; }
+.x-tr-rail .th { display: block; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; background: #052A2E; box-shadow: 0 0 0 2px rgba(255, 255, 255, .28);
+  transition: box-shadow .4s ease, transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.x-tr-rail .th img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.7) brightness(.8); transition: filter .4s ease; }
+.x-tr-rail small { font-size: 11px; font-weight: 800; line-height: 1; transition: transform .4s ease; }
+.x-tr-rail button.on small { transform: translateY(4px); }
+.x-tr-rail button.past .th { box-shadow: 0 0 0 2px rgba(230, 193, 119, .65); }
+.x-tr-rail button.past .th img { filter: grayscale(.2); }
+.x-tr-rail button.on { color: #E6C177; }
+.x-tr-rail button.on .th { transform: scale(1.14); box-shadow: 0 0 0 2.5px #E6C177, 0 0 0 6px rgba(230, 193, 119, .22); }
+.x-tr-rail button.on .th img { filter: none; }
+
+/* رأس الصفحة: سطر «وعدُ السلطان لأبناء شعبه · مسقط – الخوض» في سطر واحد (٢٦ نوفمبر) */
+.u-page .uh-about { white-space: nowrap; font-size: clamp(11px, 3.45vw, 14px) !important; letter-spacing: -.1px; padding-inline: 10px !important; text-align: center; }
+
+/* ===== تنسيق الكمبيوتر (فوق المنقول) ===== */
+/* كلمة الرئيس: تبقى بتصميمها الحالي، بلا «جامعة السلطان قابوس» فوقها */
+#u-word .ww-eyebrow { display: none !important; }
+/* محذوفتان: «كيف نمت كلياتها» و«مسيرة التصنيف» — و«محطات» بعد الإنجازات بعرض القسم */
+#u-colleges, #u-ranks { display: none !important; }
+#u-ms { grid-column: 1 / -1 !important; width: auto !important; max-width: none !important; }
+
+/* (٢٩ نوفمبر) «عن الجامعة» و«رؤساء الجامعة»: الخطوط أكبر */
+#u-about .x-pair { zoom: 1.18; }
+#u-pres .x-ps { zoom: 1; }
+
+/* (٢٩ نوفمبر) «رؤساء الجامعة» بتنسيق «من تعاقبوا على قيادتها» في الوزارات: صورة ٢٢٠ والاسم كبير، والتواريخ يسار البطاقة */
+#u-pres .x-ps-stage { grid-template-columns: 220px minmax(0, 1fr) !important; column-gap: 40px !important; align-items: center !important;
+  min-height: 0 !important; padding: 40px 48px 40px 300px !important; border-radius: 26px; }
+#u-pres .x-ps-photo { width: 220px !important; height: 220px !important; margin: 0 !important; }
+#u-pres .x-ps-ring { inset: -10px !important; border: 0 !important; background: conic-gradient(from 200deg, #F4DFAE, #C6A15A, #8A6A2E, #F4DFAE); z-index: -1;
+  -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%); mask: radial-gradient(circle, transparent 66%, #000 67%); opacity: .95; }
+#u-pres .x-ps-info { gap: 6px !important; align-self: center !important; }
+#u-pres .x-ps-k { font-size: 15px !important; }
+#u-pres .x-ps-t { font-size: 17px !important; color: rgba(255, 255, 255, .78) !important; }
+#u-pres .x-ps-n { font-size: 34px !important; line-height: 1.35 !important; white-space: normal !important; overflow: visible !important; }
+#u-pres .x-ps-note { font-size: 14px !important; max-width: 46ch; }
+/* التواريخ: يسار البطاقة، الفترة كبيرة وتحتها المدة */
+#u-pres .x-ps-y { position: absolute; left: 56px; top: 50%; transform: translateY(-62%); margin: 0 !important; padding: 10px 22px !important;
+  font-size: 24px !important; letter-spacing: .5px; border-radius: 16px !important; width: 196px; box-sizing: border-box; text-align: center; }
+#u-pres .x-ps-d { position: absolute; left: 56px; top: 50%; transform: translateY(105%); width: 196px; text-align: center; font-size: 15px !important; }
+#u-pres .x-ps-year { right: auto !important; left: 40px !important; bottom: -14px !important; font-size: 104px !important; -webkit-text-stroke-color: rgba(244, 223, 174, .2) !important; }
+/* الوجوه في الخط الزمني أكبر */
+#u-pres .x-ps-track { margin-top: 26px !important; }
+#u-pres .x-ps-line { top: 30px !important; }
+#u-pres .x-ps-face { width: min(58px, 100%) !important; }
+#u-pres .x-ps-dot small { font-size: 13px !important; }
+
+/* «محطات»: الصورة يسارًا بارتفاع مريح (غير مقطوعة)، والعنوان والمحطات يمينًا */
+#u-ms .x-trip { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto 1fr; column-gap: 26px; align-items: center; padding: 18px !important; }
+#u-ms .x-trip > .x-tr-stage { grid-column: 2; grid-row: 1 / span 2; height: 380px !important; border-radius: 18px; overflow: hidden; }
+#u-ms .x-trip > .x-tr-stage img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 50% 30%; }
+#u-ms .x-trip > .x-tr-copy { grid-column: 1; grid-row: 1; align-self: end; zoom: 1.25; text-align: right; }
+#u-ms .x-trip > .x-tr-rail { grid-column: 1; grid-row: 2; align-self: start; zoom: 1.1; }
+
+/* (٣٠ نوفمبر) «محطات»: الصورة في إطار ذهبي */
+#u-ms .x-trip > .x-tr-stage { border: 4px solid transparent !important; background: linear-gradient(#052A2E, #052A2E) padding-box, linear-gradient(135deg, #F7E6BC, #C9A55C 35%, #8A6A2E 60%, #F4DFAE) border-box !important;
+  box-shadow: 0 0 0 1px rgba(244, 223, 174, .35), 0 24px 46px -22px rgba(0, 0, 0, .7) !important; border-radius: 20px !important; }
+#u-ms .x-trip > .x-tr-stage::before { content: ""; position: absolute; inset: 8px; z-index: 2; border: 1px solid rgba(244, 223, 174, .55); border-radius: 13px; pointer-events: none; }
+/* دوائر التواريخ: صفّان بترتيب القراءة (من اليمين إلى اليسار في كل صف)، خط يصل كل صف، صورة بحلقة ذهبية، والسنة في شارة */
+#u-ms .x-trip > .x-tr-rail { zoom: 1 !important; row-gap: 22px !important; padding: 6px 0 0 !important; }
+#u-ms .x-tr-rail > svg { display: none !important; }
+#u-ms .x-tr-rail button { grid-row: auto !important; grid-column: auto !important; gap: 8px !important; color: rgba(255, 255, 255, .75) !important; }
+#u-ms .x-tr-rail button:not(:nth-child(5)):not(:last-child)::after { content: ""; position: absolute; z-index: -1; top: 31px; right: 50%; width: 100%; height: 2px; border-radius: 2px;
+  background: rgba(244, 223, 174, .22); }
+#u-ms .x-tr-rail button.past:not(:nth-child(5)):not(:last-child)::after, #u-ms .x-tr-rail button.on:not(:nth-child(5)):not(:last-child)::after { background: linear-gradient(270deg, #E6C177, rgba(230, 193, 119, .35)); }
+#u-ms .x-tr-rail .th { width: 62px !important; height: 62px !important; box-shadow: 0 0 0 3px #063A3F, 0 0 0 5px rgba(230, 193, 119, .5) !important; transition: transform .35s ease, box-shadow .35s ease !important; }
+#u-ms .x-tr-rail button.past .th { box-shadow: 0 0 0 3px #063A3F, 0 0 0 5px rgba(230, 193, 119, .85) !important; }
+#u-ms .x-tr-rail button.on .th { transform: scale(1.1) !important; box-shadow: 0 0 0 3px #063A3F, 0 0 0 6px #E6C177, 0 0 22px 4px rgba(230, 193, 119, .45) !important; }
+#u-ms .x-tr-rail button:hover .th { transform: scale(1.06); }
+#u-ms .x-tr-rail small { display: inline-block; padding: 3px 12px !important; border-radius: 999px; font-size: 13px !important; letter-spacing: .5px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(244, 223, 174, .3); transform: none !important; }
+#u-ms .x-tr-rail button.on small { background: linear-gradient(135deg, #F4DFAE, #C9A55C); border-color: transparent; color: #063135 !important; }
+

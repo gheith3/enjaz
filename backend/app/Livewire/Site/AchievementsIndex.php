@@ -68,6 +68,15 @@ class AchievementsIndex extends Component
         $this->resetPage();
     }
 
+    /** A search looks through every field: typing returns the field and federation filters to "all". */
+    public function updatedQ(): void
+    {
+        if (trim($this->q) !== '') {
+            $this->field = '';
+            $this->org = '';
+        }
+    }
+
     public function setField(string $slug): void
     {
         // A second press on an open federations field (its ✕) returns to all fields, as in the design.
@@ -287,9 +296,23 @@ class AchievementsIndex extends Component
         return $query->orderBy('achieved_at', $this->sort === 'old' ? 'asc' : 'desc')->orderBy('achievements.id');
     }
 
+    /** While searching, achievements of the person named come first, then those whose title matches, then the rest (newest first). */
+    private function ranked(Builder $query): Builder
+    {
+        if (trim($this->q) === '') {
+            return $query;
+        }
+        $needle = ArabicSearch::needle($this->q);
+        $byName = 'exists (select 1 from achievement_achiever aa join achievers ar on ar.id = aa.achiever_id where aa.achievement_id = achievements.id and '.ArabicSearch::matches('ar.name').')';
+
+        return $query->reorder()
+            ->orderByRaw('case when '.$byName.' then 0 when '.ArabicSearch::matches('achievements.title').' then 1 else 2 end', [$needle, $needle, $needle, $needle])
+            ->orderBy('achieved_at', $this->sort === 'old' ? 'asc' : 'desc')->orderBy('achievements.id');
+    }
+
     public function render(): View
     {
-        $results = $this->query()->paginate(min(max($this->perPage, 1), 32));
+        $results = $this->ranked($this->query())->paginate(min(max($this->perPage, 1), 32));
 
         return view('livewire.site.achievements-index', [
             'results' => $results,

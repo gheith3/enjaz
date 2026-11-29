@@ -1,0 +1,66 @@
+/* عام — للكمبيوتر فقط. ملف مولَّد: عدّل «من الهاتف.txt» و«كمبيوتر.css» ثم شغّل «نقل من الهاتف.py». */
+
+
+/* ===== تنسيق الكمبيوتر (فوق المنقول) ===== */
+/* عام — للكمبيوتر فقط (كل الصفحات) */
+
+/* (٢٩ نوفمبر) كلمات الرؤساء والوزراء: الاسم يظهر بسلاسة كاملًا — بلا قصّ نقاط الحروف تحت السطر وبلا التقطّع في أول لحظة
+   (كان كل جزء من الاسم في صندوق مقصوص يصعد منه؛ صار يظهر بتلاشٍ ناعم) */
+.ww .ww-w { overflow: visible !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }
+.ww.is-in .ww-w > span { animation-name: xww-word !important; animation-duration: .9s !important; }
+@keyframes xww-word { from { opacity: 0; transform: translateY(.3em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .ww.is-in .ww-w > span { animation: none !important; opacity: 1 !important; } }
+
+/* الكلمة كاملة: معيّنات الفقرات (والمعيّن المضيء) ظاهرة كاملة بلا قصّ عند الحافة */
+.ww .ww-full > div { padding-right: 16px; margin-right: -16px; padding-left: 4px; margin-left: -4px; }
+.ww .ww-p::before { right: 3px !important; }
+
+/* (٢٩ نوفمبر) كلمات الوزراء في صفحات المؤسسات: الصندوق أقصر ومتناسب — نافذة الصورة أصغر والحشوة أقل والنص في المنتصف */
+.op-page section.ww .ww-in { padding: 30px 56px 30px !important; align-items: center !important; }
+.op-page section.ww .ww-window, .op-page section.ww .ww-tilt { width: 240px !important; }
+.op-page section.ww .ww-copy { padding-top: 0 !important; align-self: center !important; }
+
+/* (٢٩ نوفمبر) «عن المؤسسة» في الوزارات الأربع (الثقافة والرياضة والشباب، الإعلام، الصحة، التراث والسياحة):
+   الإنفوجرافيك عريض يمينًا وأجزاؤه في عمودين، وبطاقة المؤسسة ضيقة ومدمجة يسارًا (العنوان بجانب القيمة)، والعمودان بارتفاع واحد */
+.op-page #op-about .op-about-grid:has(.x-mi) { grid-template-columns: minmax(0, 1fr) 372px !important; gap: 22px !important; align-items: stretch !important; }
+.op-page #op-about .op-about-grid:has(.x-mi) > .op-text { width: auto !important; max-width: none !important; display: flex; flex-direction: column; justify-content: center; padding: 22px 24px !important; box-sizing: border-box; }
+.op-page #op-about .op-about-grid:has(.x-mi) > .op-card { width: auto !important; align-self: stretch; padding: 18px 20px !important; box-sizing: border-box; }
+.op-page #op-about .op-about-grid:has(.x-mi) > .op-card dl > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding: 9px 0 !important; }
+.op-page #op-about .op-about-grid:has(.x-mi) > .op-card dt { font-size: 11.5px !important; margin: 0 !important; }
+.op-page #op-about .op-about-grid:has(.x-mi) > .op-card dd { font-size: 14px !important; line-height: 1.55 !important; margin: 0 !important; }
+.op-page #op-about .op-about-grid:has(.x-mi) > .op-card dd small { display: block; margin-top: 1px; }
+
+/* الثقافة والرياضة والشباب: القطاعات والخدمات يمينًا، و«الأمس ← اليوم» يسارًا */
+.op-page #op-about .x-mi.x-ess { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 22px; row-gap: 14px; align-items: start; }
+.op-page #op-about .x-ess > .x-es-top { grid-column: 1 / -1; }
+.op-page #op-about .x-ess > .x-es-tri { grid-column: 1; grid-row: 2; margin: 0 !important; }
+.op-page #op-about .x-ess > .x-es-do { grid-column: 1; grid-row: 3; margin: 0 !important; }
+.op-page #op-about .x-ess > .x-es-jr { grid-column: 2; grid-row: 2 / span 2; margin: 0 !important; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+
+/* الإعلام: الشاشة يمينًا والمهام يسارًا، ثم محطات البث، ثم شريط «عاجل» */
+.op-page #op-about .x-mi.x-tv { display: grid !important; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 18px; row-gap: 14px; align-items: stretch; }
+.op-page #op-about .x-tv > .scr { grid-column: 1; grid-row: 1; margin: 0 !important; display: flex; flex-direction: column; justify-content: center; }
+.op-page #op-about .x-tv > .ch { grid-column: 2; grid-row: 1; margin: 0 !important; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.op-page #op-about .x-tv > .chn, .op-page #op-about .x-tv > .tk { grid-column: 1 / -1; margin: 0 !important; }
+
+/* الصحة: الشاشة يمينًا والرؤية والرسالة والشعار يسارًا، والقيم بعرض البطاقة */
+.op-page #op-about .x-mi.x-ecg { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; row-gap: 14px; align-items: stretch; }
+.op-page #op-about .x-ecg > .mon { grid-column: 1; grid-row: 1; margin: 0 !important; display: flex; flex-direction: column; justify-content: center; }
+.op-page #op-about .x-ecg > .vt { grid-column: 2; grid-row: 1; margin: 0 !important; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.op-page #op-about .x-ecg > .vl { grid-column: 1 / -1; margin: 0 !important; }
+
+/* التراث والسياحة: الرحلة في الوسط بعرض مريح */
+.op-page #op-about .x-mi.x-mh { max-width: 600px; margin-inline: auto !important; width: 100%; }
+/* المحتوى أكبر ليملأ العمود العريض */
+.op-page #op-about .op-about-grid:has(.x-mi) .x-mi { zoom: 1.22; }
+.op-page #op-about .op-about-grid:has(.x-mi) .x-mi.x-mh { zoom: 1.12; }
+
+/* «من تعاقبوا على قيادتها» قسمًا مستقلًا (عام/كمبيوتر.js): عنوانه في رأس القسم، فلا نكرره داخل الإطار */
+.op-page .xd-heads-sec > .op-heads > h3 { display: none !important; }
+.op-page .xd-heads-sec > .op-heads { display: block !important; margin-top: 16px; }
+
+/* (٣٠ نوفمبر) كلمة الرئيس/المسؤول في الجامعات والجوائز: الصندوق أقصر ومتناسب كما في الوزارات */
+section.ww .ww-in { padding: 30px 56px 30px !important; align-items: center !important; }
+section.ww .ww-window, section.ww .ww-tilt { width: 240px !important; }
+section.ww .ww-copy { padding-top: 0 !important; align-self: center !important; }
+

@@ -49,7 +49,7 @@
     { y: 1995, s: 'رابع العالم للناشئين', n: 'منتخب عُمان للناشئين', f: 'كرة القدم', img: L + 'u17-1995-wide.webp', p: '50% 40%', u: 'https://injazat.om/achievers/mohammed-amer-al-kathiri' },
     { y: 1995, s: 'الكرة الذهبية للعالم', n: 'محمد بن عامر الكثيري', f: 'كرة القدم', img: L + 'kathiri-wide.webp', p: '50% 25%', u: 'https://injazat.om/achievers/mohammed-amer-al-kathiri' },
     { y: 2009, s: 'أول لقب خليجي لعُمان', n: 'منتخب عُمان', f: 'كرة القدم', img: L + 'gulf-cup-2009-wide.webp', p: '55% 35%', u: 'https://injazat.om/achievements/aly-alhbsy-03' },
-    { y: 2010, s: 'أمام السلطان قابوس', n: 'مصطفى بارامي', f: 'الابتكار', img: L + 'barami-wide.webp', p: '50% 30%', u: 'https://injazat.om/achievers/mustafa-barami' },
+    { y: 2010, s: 'عرض «سعف» أمام السلطان قابوس', n: 'مصطفى بارامي', f: 'الابتكار', img: L + 'barami-wide.webp', p: '50% 30%', u: 'https://injazat.om/achievers/mustafa-barami' },
     { y: 2019, s: 'على قمة إيفرست', n: 'نظيرة الحارثية', f: 'تسلق الجبال', img: L + 'nadhira-wide.webp', p: '45% 40%', u: '' },
     { y: 2019, s: 'مان بوكر العالمية', n: 'د. جوخة الحارثية', f: 'الأدب', img: L + 'jokha-booker-wide.webp', p: '50% 22%', u: 'https://injazat.om/achievements/man-booker-2019' },
     { y: 2021, tag: 'أول ميدالية بارالمبية لعُمان', s: 'برونزية البارالمبياد - طوكيو', n: 'محمد بن جميل المشايخي', f: 'ألعاب القوى', img: L + 'mashaikhi-wide.jpg', p: '50% 0%', u: 'https://injazat.om/achievers/mohammed-almashaikhi' },

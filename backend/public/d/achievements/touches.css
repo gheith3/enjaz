@@ -1,0 +1,5 @@
+/* الإنجازات — للكمبيوتر فقط (يُحمَّل بشرط العرض ١١٠٠ فأكثر) */
+
+/* (٢٩ نوفمبر) خانة البحث في القسم: بلا الإطار الذهبي المربّع حولها عند الضغط؛ تبقى حافتها الذهبية الناعمة على شكلها المستدير */
+.ah2-search:focus-within, .ap-search:focus-within { box-shadow: none !important; }
+.ah2-search input:focus, .ap-search input:focus { outline: none !important; box-shadow: 0 0 0 3px rgba(230, 201, 138, .35), 0 14px 30px -14px rgba(0, 0, 0, .6) !important; }

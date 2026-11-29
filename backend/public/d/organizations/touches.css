@@ -1,0 +1,351 @@
+/* المؤسسات — للكمبيوتر فقط. ملف مولَّد: عدّل «من الهاتف.txt» و«كمبيوتر.css» ثم شغّل «نقل من الهاتف.py». */
+/* ← من الهاتف: المؤسسات/touches.css 6–248 */
+
+/* ---- ١) كل ٤ في سطر ---- */
+.od-cards { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+.od-cards .oc { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; min-height: 0; margin: 0; padding: 6px 5px 9px; border-radius: 12px; text-align: center; }
+.od-cards .oc-logo { width: 100%; height: auto; aspect-ratio: 1; margin: 0; padding: 6px; border-radius: 9px; }
+.od-cards .oc-logo img { width: 100% !important; height: 100% !important; object-fit: contain; }
+.od-cards .oc-t { display: block; min-width: 0; padding: 0; }
+.od-cards .oc-t b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 10.5px; line-height: 1.55; }
+.od-cards .oc-t small, .od-cards .oc-go { display: none !important; }
+.od-cards .oc-plus { font-size: 15px; }
+
+/* ---- ٢) المميزة: كل ٣ في سطر ---- */
+.od-spot-wrap { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+.od-spot-wrap > .od-spot { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; min-height: 0; margin: 0 !important; padding: 10px 7px 12px;
+  border-radius: 16px; text-align: center; }
+.od-spot-wrap .od-spot-logo { width: 62px; height: 62px; margin: 0; padding: 6px; border-radius: 14px; }
+.od-spot-wrap .od-spot-logo img { width: 100%; height: 100%; object-fit: contain; }
+.od-spot-wrap .od-spot-t { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 0; }
+.od-spot-wrap .od-spot-t small { font-size: 8.5px; line-height: 1.5; }
+.od-spot-wrap .od-spot-t b { font-size: 12px; line-height: 1.5; }
+.od-spot-wrap .od-spot-line, .od-spot-wrap .od-spot-areas { display: none !important; }
+.od-spot-wrap .od-spot em { margin-top: auto; padding: 4px 10px; font-size: 10px; }
+
+/* بطاقة تنتظر الإضافة من لوحة التحكم (المعاينة فقط) */
+.od-spot.x-soon { justify-content: center; border: 1.5px dashed #D9BE84; background: repeating-linear-gradient(135deg, #FFFDF8 0 8px, #FAF3E3 8px 16px); color: #8A6A2E; box-shadow: none; }
+.od-spot.x-soon .x-soon-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1.5px dashed #C6A15A; font-size: 22px; font-weight: 900; }
+.od-spot.x-soon b { color: #063135; font-size: 12px; line-height: 1.5; }
+.od-spot.x-soon small { font-size: 9px; line-height: 1.6; }
+
+/* ===== صفحة المؤسسات: الخيارات الثلاثة (‎?x-oopt=1..3) ===== */
+.x-oopt #od-list { display: none !important; }
+.xo-orgs { display: grid; gap: 14px; padding-top: 18px !important; padding-bottom: 30px !important; }
+.xo-q { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px; border-radius: 999px; background: #fff; border: 1px solid #E8DFC9; box-shadow: 0 8px 18px -14px rgba(6, 49, 53, .5); color: #8A6A2E; }
+.xo-q svg { width: 18px; height: 18px; flex: none; }
+.xo-q input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 14px; color: #063135; }
+.xo-feat { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 20px; text-decoration: none; color: #fff; overflow: hidden;
+  background: radial-gradient(120% 90% at 100% 0%, #12666C, #0A4448 50%, #062629); box-shadow: 0 16px 30px -18px rgba(6, 38, 41, .9); }
+.xo-feat .lg { flex: none; display: grid; place-items: center; width: 72px; height: 72px; padding: 8px; border-radius: 16px; background: #fff; box-sizing: border-box; }
+.xo-feat .lg img { width: 100%; height: 100%; object-fit: contain; }
+.xo-feat .t { display: grid; gap: 2px; min-width: 0; }
+.xo-feat small { color: #E6C177; font-size: 10.5px; font-weight: 800; }
+.xo-feat b { font-size: 15px; font-weight: 900; line-height: 1.4; }
+.xo-feat em { color: rgba(255, 255, 255, .78); font-size: 11px; font-style: normal; line-height: 1.6; }
+.xo-feat .go { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #F4DFAE, #C6A15A); color: #063135; font-style: normal; font-weight: 900; }
+.xo-more { justify-self: center; display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 16px; border-radius: 999px; text-decoration: none; color: var(--c); border: 1px solid var(--c); font-size: 12px; font-weight: 800; background: #fff; }
+.xo-more b { font-weight: 900; }
+[hidden].xo-grp, .xo-orgs [hidden] { display: none !important; }
+
+/* ١) الدليل: قائمة أنيقة مقسّمة بالقطاعات */
+.xo1 .xo-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.xo1 .xo-seg button { padding: 6px 12px; border: 1px solid #E8DFC9; border-radius: 999px; background: #fff; color: #24494B; font: inherit; font-size: 12px; font-weight: 800; }
+.xo1 .xo-seg button.on { background: #063135; border-color: #063135; color: #F4DFAE; }
+.xo1 .xo-grp { padding: 14px 14px 12px; border-radius: 20px; background: #fff; border: 1px solid #ECE3CF; box-shadow: 0 10px 22px -18px rgba(6, 49, 53, .5); display: grid; }
+.xo1 .xo-grp h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--c); color: #063135; font-size: 16px; font-weight: 900; }
+.xo1 .xo-grp h3 i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--c); color: #fff; font-style: normal; }
+.xo1 .xo-grp h3 i svg { width: 18px; height: 18px; }
+.xo1 .xo-grp h3 b { margin-inline-start: auto; padding: 1px 10px; border-radius: 999px; background: #F3EEE2; color: var(--c); font-size: 12px; }
+.xo1 ul { margin: 0; padding: 0; list-style: none; }
+.xo1 li + li { border-top: 1px solid #F1EADB; }
+.xo1 li a { display: flex; align-items: center; gap: 12px; padding: 9px 2px; text-decoration: none; }
+.xo1 .lg { flex: none; display: grid; place-items: center; width: 50px; height: 50px; padding: 5px; border-radius: 12px; background: #fff; border: 1px solid #ECE3CF; box-sizing: border-box; }
+.xo1 .lg img { width: 100%; height: 100%; object-fit: contain; }
+.xo1 .t { display: grid; min-width: 0; flex: 1; }
+.xo1 .t b { color: #063135; font-size: 14px; font-weight: 800; line-height: 1.45; }
+.xo1 .t small { color: #8A9A9B; font-size: 11px; }
+.xo1 li .go { flex: none; color: var(--c); font-size: 20px; font-style: normal; font-weight: 700; }
+
+/* ٢) جدار الشعارات */
+.xo2 .xo-sec5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.xo2 .xo-sec5 a { display: grid; justify-items: center; gap: 2px; padding: 9px 2px 7px; border-radius: 14px; background: #fff; border: 1px solid #ECE3CF; text-decoration: none; box-shadow: inset 0 -3px 0 var(--c); }
+.xo2 .xo-sec5 i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; font-style: normal; }
+.xo2 .xo-sec5 i svg { width: 15px; height: 15px; }
+.xo2 .xo-sec5 b { color: #063135; font-size: 16px; font-weight: 900; line-height: 1.2; }
+.xo2 .xo-sec5 small { color: #6B7A7B; font-size: 9.5px; font-weight: 800; }
+.xo2 .xo-grp { display: grid; scroll-margin-top: 80px; }
+.xo2 .xo-grp h3 { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 10px; color: #063135; font-size: 18px; font-weight: 900; }
+.xo2 .xo-grp h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--c)); order: 2; }
+.xo2 .xo-grp h3 b { order: 3; color: var(--c); font-size: 13px; }
+.xo2 .xo-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.xo2 .xo-wall a { display: grid; gap: 8px; padding: 10px 10px 12px; border-radius: 16px; background: #fff; border: 1px solid #ECE3CF; text-decoration: none; text-align: center; box-shadow: 0 10px 20px -18px rgba(6, 49, 53, .6); border-top: 3px solid var(--c); }
+.xo2 .xo-wall .lg { display: grid; place-items: center; aspect-ratio: 1.618; padding: 8px; border-radius: 10px; background: #FBF8F1; box-sizing: border-box; }
+.xo2 .xo-wall .lg img { width: 100%; height: 100%; object-fit: contain; }
+.xo2 .xo-wall b { color: #063135; font-size: 12.5px; font-weight: 800; line-height: 1.45; }
+
+/* ٣) القطاعات: بطاقة لكل قطاع تنفتح على مؤسساته */
+.xo3 .xo-acc { display: grid; gap: 10px; }
+.xo3 .xo-grp { border-radius: 20px; background: #fff; border: 1px solid #ECE3CF; overflow: hidden; box-shadow: 0 10px 22px -18px rgba(6, 49, 53, .55); }
+.xo3 .hd { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border: 0; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #062326)); color: #fff; font: inherit; text-align: start; cursor: pointer; }
+.xo3 .hd > i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, .16); font-style: normal; }
+.xo3 .hd > i svg { width: 22px; height: 22px; }
+.xo3 .hd > span:first-of-type { display: grid; flex: 1; min-width: 0; }
+.xo3 .hd b { font-size: 16px; font-weight: 900; } .xo3 .hd small { color: rgba(255, 255, 255, .8); font-size: 11.5px; }
+.xo3 .stk { display: flex; flex-direction: row-reverse; }
+.xo3 .stk img { width: 30px; height: 30px; margin-inline-start: -10px; padding: 3px; border-radius: 50%; background: #fff; object-fit: contain; box-sizing: border-box; box-shadow: 0 0 0 2px rgba(255, 255, 255, .6); }
+.xo3 .hd em { font-style: normal; font-size: 18px; transition: transform .3s ease; }
+.xo3 .open .hd em { transform: rotate(180deg); }
+.xo3 .bd { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.65, 0, .35, 1); }
+.xo3 .open .bd { grid-template-rows: 1fr; }
+.xo3 .bd > .in { overflow: hidden; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 12px; }
+.xo3 .open .bd > .in { padding: 12px; }
+.xo3 .bd .in > a:not(.xo-more) { display: grid; gap: 6px; text-decoration: none; text-align: center; }
+.xo3 .bd .lg { display: grid; place-items: center; aspect-ratio: 1; padding: 8px; border-radius: 14px; background: #FBF8F1; border: 1px solid #ECE3CF; box-sizing: border-box; }
+.xo3 .bd .lg img { width: 100%; height: 100%; object-fit: contain; }
+.xo3 .bd .in > a b { color: #063135; font-size: 11px; font-weight: 800; line-height: 1.4; }
+.xo3 .bd .xo-more { grid-column: 1 / -1; }
+
+/* شعارات الخيارات: داخل مربعها دائمًا بلا تمدد، والشعارات المرسومة (العسكرية) كما هي */
+.xo-orgs .lg { position: relative; overflow: hidden; }
+.xo-orgs .lg > img { position: absolute !important; inset: 7px; width: calc(100% - 14px) !important; height: calc(100% - 14px) !important; object-fit: contain; }
+.xo-orgs .lg > svg, .xo-orgs .lg > span, .xo-orgs .lg > i { width: 78%; height: 78%; }
+.xo-orgs .lg svg { max-width: 100%; max-height: 100%; }
+
+/* ===== المعتمد (٢٧ نوفمبر): القطاعات قوائم منسدلة، والشريط الملوّن مكان شريط الأرقام ===== */
+.od-head .od-ledger.x-off { display: none !important; }
+.od-head .xo-sec5 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 14px 0 4px; }
+.od-head .xo-sec5 a { display: grid; justify-items: center; gap: 2px; padding: 10px 2px 8px; border-radius: 14px; background: #fff; border: 1px solid #ECE3CF; text-decoration: none; box-shadow: inset 0 -3px 0 var(--c), 0 8px 16px -14px rgba(6, 49, 53, .6);
+  animation: xoTile .55s cubic-bezier(.16, 1, .3, 1) both; }
+.od-head .xo-sec5 a:nth-child(2) { animation-delay: .08s; } .od-head .xo-sec5 a:nth-child(3) { animation-delay: .16s; } .od-head .xo-sec5 a:nth-child(4) { animation-delay: .24s; }
+@keyframes xoTile { from { opacity: 0; transform: translateY(10px); } }
+.od-head .xo-sec5 i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; font-style: normal; }
+.od-head .xo-sec5 i svg { width: 16px; height: 16px; }
+.od-head .xo-sec5 b { color: #063135; font-size: 18px; font-weight: 900; line-height: 1.2; }
+.od-head .xo-sec5 small { color: #6B7A7B; font-size: 10.5px; font-weight: 800; }
+.od-head .xo-sec5 a:active { transform: scale(.96); }
+.xo3 .xo-grp { scroll-margin-top: 80px; }
+/* السهم يتحرك في كل قائمة */
+.xo3 .hd em { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, .16); animation: xoNudge 1.6s ease-in-out infinite; }
+.xo3 .xo-grp:nth-child(2) .hd em { animation-delay: .2s; } .xo3 .xo-grp:nth-child(3) .hd em { animation-delay: .4s; } .xo3 .xo-grp:nth-child(4) .hd em { animation-delay: .6s; }
+@keyframes xoNudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 4px; } }
+.xo3 .open .hd em { animation: none; transform: rotate(180deg); }
+/* ٤ في كل سطر، وتظهر واحدة بعد الأخرى عند الفتح */
+.xo3 .bd > .in { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px 6px !important; }
+.xo3 .bd .in > a:not(.xo-more) { opacity: 0; transform: translateY(12px) scale(.92); transition: opacity .35s ease, transform .45s cubic-bezier(.34, 1.4, .64, 1); }
+.xo3 .open .bd .in > a:not(.xo-more) { opacity: 1; transform: none; transition-delay: calc(.15s + var(--j, 0) * .05s); }
+.xo3 .bd .lg { border-radius: 12px; padding: 6px; }
+.xo3 .bd .in > a b { font-size: 10px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ===== المؤسسات المميّزة (٢٧ نوفمبر): عنوان بخلفية ذهبية بارزة، وبطاقات بشعارات على ألواح بإطار ذهبي يدور ===== */
+.xo-ft { display: grid; gap: 10px; }
+.xo-ft h3 { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; padding: 12px 16px; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(135deg, #F7E6BC 0%, #E6C177 35%, #C6A15A 65%, #9C7A36 100%); color: #3B2A0C; font-size: 18px; font-weight: 900;
+  box-shadow: 0 14px 26px -16px rgba(142, 106, 44, .9), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.xo-ft h3::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%) -120% 0 / 220% 100% no-repeat; animation: xoShine 4s ease-in-out infinite; }
+@keyframes xoShine { 0%, 60% { background-position: -120% 0; } 100% { background-position: 220% 0; } }
+.xo-ft h3 i { font-style: normal; font-size: 13px; color: #6E521F; }
+.xo-ft-in { display: grid; gap: 8px; }
+.xo-fc { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 10px; border-radius: 18px; text-decoration: none; color: #fff; overflow: hidden;
+  background: radial-gradient(120% 120% at 100% 0%, #12666C, #0A4448 55%, #062629); box-shadow: 0 14px 26px -18px rgba(6, 38, 41, .9);
+  animation: xoFc .6s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--i) * .12s); }
+@keyframes xoFc { from { opacity: 0; transform: translateY(12px); } }
+.xo-fc .pl { position: relative; flex: none; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 18px; padding: 3px; box-sizing: border-box; isolation: isolate; }
+.xo-fc .pl.w { width: 104px; }
+.xo-fc .pl::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: conic-gradient(from var(--a, 0deg), #F4DFAE, #C6A15A, #8E6A2C, #F4DFAE, #E6C177, #F4DFAE); animation: xoRing 5s linear infinite; }
+.xo-fc .pl::after { content: ""; position: absolute; inset: 3px; z-index: -1; border-radius: 15px; background: #fff; }
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes xoRing { to { --a: 360deg; } }
+.xo-fc .pl img { width: calc(100% - 14px); height: calc(100% - 14px); object-fit: contain; animation: xoFloat 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .4s); }
+@keyframes xoFloat { 50% { transform: translateY(-3px); } }
+.xo-fc .t { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.xo-fc b { font-size: 14.5px; font-weight: 900; line-height: 1.4; }
+.xo-fc em { color: rgba(255, 255, 255, .78); font-size: 10.5px; font-style: normal; line-height: 1.6; }
+.xo-fc .go { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #F4DFAE, #C6A15A); color: #063135; font-style: normal; font-weight: 900; }
+.xo-fc .soon { flex: none; padding: 2px 8px; border-radius: 999px; background: rgba(244, 223, 174, .16); color: #F4DFAE; font-size: 9.5px; font-weight: 800; }
+/* عناوين القوائم في سطر واحد */
+.xo3 .hd b { white-space: nowrap; font-size: 15px !important; }
+.xo3 .hd > span:first-of-type { overflow: hidden; }
+.xo3 .stk img { width: 26px !important; height: 26px !important; margin-inline-start: -9px !important; }
+.xo3 .stk img:nth-child(n+4) { display: none; }
+.xo3 .hd { gap: 10px !important; padding: 12px !important; }
+
+/* المؤسسات المميّزة في سطر واحد: ثلاث بطاقات عمودية تدخل كأوراق تُفرد ثم تستقر */
+.xo-ft-in { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; perspective: 800px; }
+.xo-fc { flex-direction: column !important; justify-content: flex-start; gap: 8px !important; padding: 10px 8px 10px !important; text-align: center;
+  animation: xoDeal .9s cubic-bezier(.34, 1.4, .5, 1) both !important; animation-delay: calc(.15s + var(--i) * .18s) !important; }
+.xo-fc:nth-child(1) { --r: 10deg; --x: 40px; } .xo-fc:nth-child(2) { --r: 0deg; --x: 0px; } .xo-fc:nth-child(3) { --r: -10deg; --x: -40px; }
+@keyframes xoDeal { 0% { opacity: 0; transform: translate(var(--x), 40px) rotate(var(--r)) scale(.7); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.xo-fc .pl, .xo-fc .pl.w { width: 100% !important; height: auto !important; aspect-ratio: 1.3; }
+.xo-fc .pl img { width: calc(100% - 16px) !important; height: calc(100% - 16px) !important; }
+.xo-fc .t { gap: 3px !important; }
+.xo-fc b { font-size: 11.5px !important; line-height: 1.4 !important; min-height: 2.8em; display: grid; align-items: center; }
+.xo-fc em { font-size: 9px !important; line-height: 1.5 !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.xo-fc .go { width: 24px !important; height: 24px !important; margin-top: auto; font-size: 12px; }
+.xo-fc .soon { margin-top: auto; }
+.xo-fc::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(255, 246, 220, .18) 50%, transparent 65%) -120% 0 / 220% 100% no-repeat;
+  animation: xoShine 5s ease-in-out infinite; animation-delay: calc(1.2s + var(--i) * .5s); }
+
+/* المؤسسات الحكومية مفتوحة دائمًا: بلا سهم */
+.xo3 .xo-grp.pin .hd { cursor: default; } .xo3 .xo-grp.pin .hd em { display: none; }
+
+/* رأس صفحة المؤسسات: بلا «ديوان المؤسسات» */
+.od-head .od-eyebrow { display: none !important; }
+
+/* ===== لمسات ختامية لصفحة المؤسسات (٢٧ نوفمبر) ===== */
+.xo-res { margin: -4px 4px 0; color: #8A6A2E; font-size: 12px; font-weight: 800; }
+.xo-res.none { color: #B5413B; }
+/* نقش النجمة العُمانية الخافت على رؤوس القطاعات، ولمعة عند الفتح */
+.xo3 .hd { position: relative; overflow: hidden; isolation: isolate; }
+.xo3 .hd::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .12;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Crect x='11' y='11' width='18' height='18'/%3E%3Crect x='11' y='11' width='18' height='18' transform='rotate(45 20 20)'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 40px 40px; }
+.xo3 .hd::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .25) 50%, transparent 65%) -120% 0 / 220% 100% no-repeat; }
+.xo3 .open .hd::after { animation: xoShine 1.2s ease-out; }
+.xo3 .bd .in > a:not(.xo-more):active .lg { transform: scale(.94); }
+.xo3 .bd .lg { transition: transform .2s ease, box-shadow .3s ease; box-shadow: 0 6px 12px -10px rgba(6, 49, 53, .5); }
+.xo-star { position: absolute; top: 3px; left: 3px; z-index: 2; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; font-style: normal; font-size: 9px; color: #063135;
+  background: linear-gradient(135deg, #F4DFAE, #C6A15A); box-shadow: 0 2px 6px -2px rgba(0, 0, 0, .4); }
+/* الدعوة الختامية */
+.xo-cta { display: flex; align-items: center; gap: 12px; margin-top: 6px; padding: 14px; border-radius: 18px; text-decoration: none; color: #063135;
+  background: #FBF8F1; border: 1.5px dashed #C6A15A; }
+.xo-cta .ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #F4DFAE, #C6A15A); font-size: 20px; font-weight: 900; color: #063135; animation: xoPulse 2.2s ease-in-out infinite; }
+@keyframes xoPulse { 50% { box-shadow: 0 0 0 7px rgba(198, 161, 90, .18); } }
+.xo-cta .t { display: grid; flex: 1; min-width: 0; }
+.xo-cta b { font-size: 13.5px; font-weight: 900; } .xo-cta small { color: #6B7A7B; font-size: 11px; }
+.xo-cta > i { font-style: normal; color: #8E6A2C; font-weight: 900; }
+
+/* (٢٧ نوفمبر) بلا نقش في خلفيات رؤوس القطاعات، وبلا نجمة «مميّزة» داخل القوائم */
+.xo3 .hd::before { display: none !important; } .xo-star { display: none !important; }
+/* (٢٨ نوفمبر) بطاقات القطاعات: الأسماء تبدأ من الأعلى في كل البطاقات */
+.xo-acc .xo-grp .in { align-items: start !important; }
+
+.xo3 .xo-grp:is([data-k="gov"], [data-k="pvt"], [data-k="mil"]) .bd .lg {
+  width: 100%;
+  aspect-ratio: 1;
+  align-self: start;
+  background: white;
+}
+
+/* ===== تنسيق الكمبيوتر (فوق المنقول) ===== */
+/* المؤسسات — مقاسات الكمبيوتر فوق التصميم المعتمد في الهاتف */
+/* المؤسسات المميّزة: ثلاث بطاقات عرضية، الشعار أقل ارتفاعًا والنص أوضح */
+.xo-ft .xo-fc .pl { aspect-ratio: 2.1 / 1 !important; }
+.xo-ft .xo-fc .pl img { object-fit: contain !important; padding: 10px 18px; box-sizing: border-box; }
+.xo-ft .xo-fc .t b { font-size: 17px !important; line-height: 1.5 !important; }
+.xo-ft .xo-fc .t em { font-size: 12.5px !important; line-height: 1.6 !important; }
+.xo-ft .xo-fc .go { width: 32px !important; height: 32px !important; font-size: 15px !important; }
+/* القطاعات (القوائم المنسدلة) والبحث: أكبر قليلًا */
+.xo-acc { zoom: 1.12; }
+.xo-q { zoom: 1.1; }
+.xo-ft .xo-fc { height: auto !important; min-height: 0 !important; }
+.xo-ft .xo-fc .pl { height: 150px !important; aspect-ratio: auto !important; overflow: hidden !important; display: grid !important; place-items: center !important; }
+.xo-ft .xo-fc .pl img { width: auto !important; height: auto !important; max-width: 100% !important; max-height: 100% !important; position: static !important; }
+/* داخل كل قطاع: ست مؤسسات في السطر */
+main section.xo-grp div.in, .xo3 section.xo-grp div.in { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 12px !important; }
+.xo-grp .in > a b, .xo-grp .in > div b { font-size: 12px !important; line-height: 1.5 !important; }
+.xo-ft .xo-fc .pl img { transform: none !important; object-fit: contain !important; scale: none !important; }
+
+/* (٢٩ نوفمبر) المؤسسات المميّزة: الاسم فقط (بلا الوصف) بخط أكبر، والبطاقة أقصر */
+.xo-ft .xo-fc .t em { display: none !important; }
+.xo-ft .xo-fc .t b { font-size: 21px !important; line-height: 1.5 !important; }
+.xo-ft .xo-fc .t { padding-top: 12px !important; padding-bottom: 14px !important; gap: 6px !important; }
+.xo-ft .xo-fc .pl { height: 140px !important; }
+.xo-ft .xo-fc .pl { height: 124px !important; }
+.xo-ft a.xo-fc .pl img, .xo-ft div.xo-fc .pl img { height: 108px !important; width: auto !important; max-width: 92% !important; max-height: none !important; object-fit: contain !important; padding: 0 !important; }
+.xo-ft .xo-fc { gap: 4px !important; padding-bottom: 12px !important; }
+.xo-ft .xo-fc .t b { min-height: 0 !important; }
+.xo-ft a.xo-fc[href$="/organizations/mcsy"] .pl img { height: 112px !important; max-width: 96% !important; }
+
+/* (٢٩ نوفمبر) القطاعات (الحكومية، العسكري، الخاص، الرياضية): كل اثنين في سطر بعرض المؤسسات المميّزة؛ المفتوح ينسدل في عموده */
+.xo-orgs .xo-acc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 16px 18px !important; align-items: start !important; width: auto !important; max-width: none !important; }
+.xo-orgs .xo-acc > .xo-grp { margin: 0 !important; min-width: 0; }
+/* خط فاصل بين المؤسسات المميّزة والقطاعات: خط ذهبي وفي وسطه معيّن */
+.xo-orgs .xo-ft { position: relative; padding-bottom: 34px !important; margin-bottom: 30px !important; }
+.xo-orgs .xo-ft::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, #C6A15A 30%, #C6A15A 70%, transparent); }
+.xo-orgs .xo-ft::before { content: ""; position: absolute; left: 50%; bottom: -6px; width: 11px; height: 11px; margin-left: -6px; transform: rotate(45deg); background: #C6A15A; box-shadow: 0 0 0 5px #FBF7EE; z-index: 1; }
+
+/* (٢٩ نوفمبر) القطاعات مربعات في سطر واحد؛ المفتوح تظهر مؤسساته في لوحة عائمة تحت السطر، فلا يتحرك أي قسم آخر */
+.xo-orgs .xo-acc { position: relative; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 18px !important; align-items: stretch !important; }
+.xo-orgs .xo-acc > .xo-grp { position: static !important; aspect-ratio: 1; border-radius: 22px !important; overflow: visible !important; }
+.xo-orgs .xo-acc > .xo-grp > .hd { position: relative; height: 100% !important; width: 100%; box-sizing: border-box; flex-direction: column !important; justify-content: center !important; align-items: center !important;
+  gap: 12px !important; padding: 22px 16px !important; text-align: center !important; border-radius: 22px !important; }
+.xo-orgs .xo-acc > .xo-grp > .hd > i { width: 64px !important; height: 64px !important; border-radius: 18px !important; margin: 0 !important; }
+.xo-orgs .xo-acc > .xo-grp > .hd > i svg { width: 30px !important; height: 30px !important; }
+.xo-orgs .xo-acc > .xo-grp > .hd > span:not(.stk) { display: grid !important; justify-items: center; gap: 2px; flex: none !important; }
+.xo-orgs .xo-acc > .xo-grp > .hd b { font-size: 21px !important; line-height: 1.4 !important; }
+.xo-orgs .xo-acc > .xo-grp > .hd small { font-size: 13.5px !important; }
+.xo-orgs .xo-acc > .xo-grp > .hd > .stk { margin: 0 !important; order: 0; }
+.xo-orgs .xo-acc > .xo-grp > .hd > em { position: absolute !important; top: 14px; left: 14px; margin: 0 !important; }
+/* السهم يشير من المربع المفتوح إلى لوحته */
+.xo-orgs .xo-acc > .xo-grp.open > .hd::after { content: ""; position: absolute; left: 50%; bottom: -21px; width: 18px; height: 18px; margin-left: -9px; transform: rotate(45deg); background: #fff;
+  border-top: 3px solid var(--c); border-left: 3px solid var(--c); z-index: 31; }
+.xo-orgs .xo-acc > .xo-grp > .bd { position: absolute !important; left: 0; right: 0; top: calc(100% + 18px); z-index: 30; margin: 0 !important; border-radius: 20px; background: #fff;
+  box-shadow: 0 26px 50px -24px rgba(6, 49, 53, .55); pointer-events: none; }
+.xo-orgs .xo-acc > .xo-grp.open > .bd { border-top: 3px solid var(--c); pointer-events: auto; }
+.xo-orgs .xo-acc > .xo-grp > .bd > .in { padding-inline: 18px !important; }
+.xo-orgs .xo-acc > .xo-grp.open > .bd > .in { padding-block: 18px !important; }
+.xo-orgs .xo-acc > .xo-grp.open > .hd::after { inset: auto auto -21px calc(50% - 9px) !important; margin: 0 !important; display: block !important; opacity: 1 !important; border-radius: 3px 0 0 0; }
+/* مسافة ثابتة تحت القسم حتى لا تغطي اللوحة التذييل كثيرًا (ثابتة: لا تتغير عند الفتح) */
+.xo-orgs { padding-bottom: 150px !important; }
+
+/* (٢٩ نوفمبر) اللوحة تحت المربعات داخل الصفحة (لا تطفو): المربعات لا تتحرك، وما تحتها («أضف مؤسسة» والتذييل) ينزل ولا يُغطّى.
+   القطاع يُفكّ في الشبكة (display: contents): المربعات في السطر الأول، واللوحات كلها في السطر الثاني بعرض الشبكة */
+.xo-orgs .xo-acc > .xo-grp { display: contents !important; }
+.xo-orgs .xo-acc > .xo-grp > .hd { aspect-ratio: 1; grid-row: 1; box-shadow: 0 10px 22px -18px rgba(6, 49, 53, .55); }
+.xo-orgs .xo-acc > .xo-grp > .bd { position: relative !important; inset: auto !important; top: auto !important; grid-row: 2; grid-column: 1 / -1; z-index: auto; box-shadow: none; background: none; }
+.xo-orgs .xo-acc > .xo-grp.open > .bd { background: #fff; box-shadow: 0 18px 36px -26px rgba(6, 49, 53, .5); }
+.xo-orgs .xo-acc > .xo-grp:not(.open) > .bd { border: 0 !important; }
+.xo-orgs .xo-acc > .xo-grp.open > .hd::after { display: none !important; }
+.xo-orgs .xo-acc > .xo-grp.open > .hd { outline: 3px solid color-mix(in srgb, var(--c) 35%, transparent); outline-offset: 3px; }
+/* الشعارات أصغر: تسعة في السطر */
+.xo-orgs .xo-acc .bd .in { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)) !important; gap: 14px 12px !important; }
+.xo-orgs .xo-acc .bd .in a .lg { width: 84px !important; height: 84px !important; margin-inline: auto; border-radius: 16px !important; }
+.xo-orgs .xo-acc .bd .in a .lg img { width: 100% !important; height: 100% !important; object-fit: contain !important; padding: 8px !important; box-sizing: border-box; }
+.xo-orgs .xo-acc .bd .in a b { font-size: 12.5px !important; line-height: 1.5 !important; }
+.xo-orgs { padding-bottom: 0 !important; }
+
+/* (٢٩ نوفمبر) شعارات القائمة المنسدلة في وسط مربعها، والاسم تحتها في الوسط */
+.xo-orgs .xo-acc .bd .in a { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; text-align: center !important; gap: 8px; }
+.xo-orgs .xo-acc .bd .in a .lg { display: grid !important; place-items: center !important; margin: 0 !important; }
+.xo-orgs .xo-acc .bd .in a .lg img { margin: 0 auto !important; object-position: center !important; }
+/* سهم الفتح: أسفل يسار المربع، يتحرك (ينبض لأسفل) */
+.xo-orgs .xo-acc > .xo-grp > .hd > em { top: auto !important; bottom: 16px !important; left: 16px !important; right: auto !important; animation: xdBob 1.6s ease-in-out infinite; }
+.xo-orgs .xo-acc > .xo-grp.open > .hd > em { animation: none; }
+@keyframes xdBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
+@media (prefers-reduced-motion: reduce) { .xo-orgs .xo-acc > .xo-grp > .hd > em { animation: none; } }
+
+/* (٢٩ نوفمبر) شعار كل مؤسسة في وسط مربعه (كان تصميم الهاتف يزيحه لليسار بهامش سالب) */
+.xo-orgs .xo-acc .bd .in a .lg { position: relative !important; }
+.xo-orgs .xo-acc .bd .in a .lg img { position: absolute !important; inset: 6px !important; width: calc(100% - 12px) !important; height: calc(100% - 12px) !important; margin: 0 !important; padding: 2px !important; object-fit: contain !important; object-position: center !important; translate: none !important; transform: none !important; }
+
+/* (٢٩ نوفمبر) رأس الصفحة: رسالتان بخط يدي جلالة السلطان يسارًا (الثانية تحت الأولى)، والعنوان والأعداد يمينًا */
+.od-head { grid-template-areas: "t l" "s l2" !important; row-gap: 16px !important; align-items: stretch !important; }
+.od-head > .xo-sec5 { grid-area: s !important; }
+.od-head > .od-letter { grid-area: l !important; align-self: start; }
+.od-head > .od-letter.xd-letter2 { grid-area: l2 !important; align-self: stretch; }
+.od-head > .od-letter .od-letter-t small { font-size: 19px !important; white-space: nowrap; }
+/* الأعداد: شريط واحد متصل بفواصل، الأيقونة بجانب الرقم، وتحته خط يبيّن نصيب كل قطاع */
+.od-head > .xo-sec5 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0 !important; position: relative; align-self: stretch;
+  padding: 16px 6px 26px !important; border-radius: 20px !important; background: #fff !important; border: 1px solid #EADFC6 !important; box-shadow: 0 14px 30px -24px rgba(6, 49, 53, .5) !important; }
+.od-head > .xo-sec5 > a { position: relative; display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; grid-template-rows: auto auto; column-gap: 10px; row-gap: 0; align-items: center;
+  justify-items: start; padding: 2px 14px !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; text-align: right !important; min-height: 0 !important; }
+.od-head > .xo-sec5 > a + a::before { content: ""; position: absolute; right: 0; top: 8%; bottom: 8%; width: 1px; background: linear-gradient(transparent, #E2D3B0, transparent); }
+.od-head > .xo-sec5 > a::after { display: none !important; }
+.od-head > .xo-sec5 > a > i { grid-row: 1 / span 2; width: 46px !important; height: 46px !important; margin: 0 !important; border-radius: 14px !important; }
+.od-head > .xo-sec5 > a > i svg { width: 22px !important; height: 22px !important; }
+.od-head > .xo-sec5 > a > b { font-size: 30px !important; line-height: 1.1 !important; margin: 0 !important; }
+.od-head > .xo-sec5 > a > small { font-size: 13.5px !important; margin: 0 !important; }
+.od-head > .xo-sec5::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 10px; height: 6px; border-radius: 6px; background: var(--xd-bar, #E8DFC9); }
+
+/* (٣٠ نوفمبر) أسماء المؤسسات في القائمة المنسدلة: خط واحد ثابت، في الوسط تمامًا، سطران كحد أقصى بارتفاع ثابت فتصطف الأسماء */
+.xo-orgs .xo-acc .bd .in a b { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; width: 100% !important; box-sizing: border-box;
+  min-height: calc(2 * 1.55em); padding: 0 2px !important; margin: 0 !important; text-align: center !important; font-size: 13.5px !important; line-height: 1.55 !important;
+  font-weight: 800 !important; color: #10363A !important; letter-spacing: 0 !important; }
+/* الرسالتان بارتفاع واحد ومتوازنتان، ومسافة بين الثانية وحافة الإطار السفلية */
+.od-head { padding-bottom: 30px !important; row-gap: 18px !important; }
+.od-head > .od-letter, .od-head > .od-letter.xd-letter2 { height: 116px !important; box-sizing: border-box; align-self: center !important; margin: 0 !important; }
+.xo-orgs .xo-acc .bd .in a b { -webkit-line-clamp: 3 !important; font-size: 13px !important; }
+/* (٣٠ نوفمبر) الشعار في وسط خانته (تصميم الهاتف يثبّته يمينًا بـ align-self: start) فيقع الاسم تحته تمامًا، والأسماء أصغر */
+.xo-orgs .xo-acc .bd .in a .lg { align-self: center !important; }
+.xo-orgs .xo-acc .bd .in a b { font-size: 11.5px !important; line-height: 1.6 !important; font-weight: 700 !important; }
+

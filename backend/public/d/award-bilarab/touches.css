@@ -1,0 +1,736 @@
+/* جائزة بلعرب — للكمبيوتر فقط. ملف مولَّد: عدّل «من الهاتف.txt» و«كمبيوتر.css» ثم شغّل «نقل من الهاتف.py». */
+/* ← من الهاتف: جائزة بلعرب/touches.css 165–223 */
+/* ===== تنسيق عرضي بدل الطولي (٢٨ نوفمبر): أهداف الجائزة ٢×٢، المزايا (رؤية ٢٠٤٠ / موقع جديد / سابقة عربية)، من يحق له المشاركة ===== */
+/* أهداف الجائزة: شبكة ٢×٢ مدمجة */
+#c-about .ax-goals { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; }
+#c-about .ax-goals > li { position: relative; display: grid !important; grid-template-columns: 30px 1fr; align-items: center; column-gap: 7px; row-gap: 4px; min-height: 0 !important; margin: 0 !important; padding: 10px 10px 11px !important; border-radius: 14px !important; text-align: right; }
+#c-about .ax-goals .ax-gi { grid-column: 1; grid-row: 1; width: 30px !important; height: 30px !important; margin: 0 !important; border-radius: 9px !important; }
+#c-about .ax-goals .ax-gi svg { width: 16px !important; height: 16px !important; }
+#c-about .ax-goals .ax-gn { position: absolute !important; top: 6px !important; left: 9px !important; right: auto !important; margin: 0 !important; font-size: 10px !important; opacity: .55; }
+#c-about .ax-goals b { grid-column: 2; grid-row: 1; margin: 0 !important; font-size: 13px !important; line-height: 1.3 !important; }
+#c-about .ax-goals p { grid-column: 1 / -1; grid-row: 2; margin: 0 !important; font-size: 11px !important; line-height: 1.65 !important; }
+
+/* المزايا: رؤية ٢٠٤٠ وموقع جديد جنبًا إلى جنب، وسابقة عربية بعرض كامل أفقيًا */
+#c-about .ax-feats { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin-top: 14px !important; padding: 0 !important; }
+#c-about .ax-feats > li { display: grid !important; grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 4px; min-height: 0 !important; margin: 0 !important; padding: 12px 10px !important; border-radius: 14px !important; text-align: center !important; }
+#c-about .ax-feats .ax-fi { width: 46px !important; height: 46px !important; margin: 0 0 2px !important; }
+#c-about .ax-feats .ax-fi img, #c-about .ax-feats .ax-fi svg { max-width: 100%; max-height: 100%; }
+#c-about .ax-feats b { margin: 0 !important; font-size: 13px !important; line-height: 1.3 !important; }
+#c-about .ax-feats small { margin: 0 !important; font-size: 10.5px !important; line-height: 1.6 !important; }
+#c-about .ax-feats > li.ax-nft { grid-column: 1 / -1; grid-template-columns: 50px 1fr; justify-items: stretch; align-items: center; column-gap: 12px; row-gap: 2px; text-align: right !important; }
+#c-about .ax-feats > li.ax-nft .ax-fi { grid-row: 1 / span 2; width: 50px !important; height: 50px !important; margin: 0 !important; }
+#c-about .ax-feats > li.ax-nft b, #c-about .ax-feats > li.ax-nft small { grid-column: 2; }
+
+/* من يحق له المشاركة: الشروط شبكة ٢×٢ + بطاقة أخيرة، والملخص صف واحد */
+#c-who .px-main h3 { font-size: 22px !important; line-height: 1.35 !important; margin-bottom: 4px !important; }
+#c-who .px-lead { font-size: 12px !important; line-height: 1.7 !important; margin-bottom: 10px !important; }
+#c-who .px-stamp { transform: scale(.72); transform-origin: top left; }
+#c-who .px-list { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; }
+#c-who .px-list > li { position: relative; display: grid !important; grid-template-columns: 1fr; justify-items: start; gap: 5px; min-height: 0 !important; margin: 0 !important; padding: 10px !important; border: 0 !important; border-radius: 14px; background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px rgba(198, 161, 90, .28); text-align: right; }
+#c-who .px-list > li::before, #c-who .px-list > li::after { display: none !important; }
+#c-who .px-list > li:last-child { grid-column: 1 / -1; }
+#c-who .px-ic { width: 30px !important; height: 30px !important; margin: 0 !important; }
+#c-who .px-ic svg { width: 15px !important; height: 15px !important; }
+#c-who .px-tx { display: grid; gap: 2px; }
+#c-who .px-tx b { font-size: 11px !important; line-height: 1.3 !important; }
+#c-who .px-tx > span { font-size: 12.5px !important; line-height: 1.5 !important; font-weight: 800; }
+#c-who .px-ok { position: absolute !important; top: 10px !important; left: 10px !important; right: auto !important; width: 18px !important; height: 18px !important; margin: 0 !important; }
+#c-who .px-ok svg { width: 11px !important; height: 11px !important; }
+#c-who .px-stub { display: grid !important; grid-template-columns: auto 1fr 1fr; align-items: center; gap: 10px; margin-top: 10px !important; padding: 12px !important; }
+#c-who .px-stub .px-mark { width: 40px !important; height: auto !important; margin: 0 !important; position: static !important; }
+#c-who .px-big, #c-who .px-team { display: grid; justify-items: center; gap: 0; margin: 0 !important; padding: 0 !important; text-align: center; }
+#c-who .px-big b, #c-who .px-team b { font-size: 24px !important; line-height: 1.1 !important; }
+#c-who .px-big span, #c-who .px-team span { font-size: 10px !important; line-height: 1.4 !important; }
+#c-who .px-open { grid-column: 1 / -1; margin: 0 !important; font-size: 11px !important; line-height: 1.65 !important; text-align: center; }
+#c-who .px-code { display: none !important; }
+/* بطاقة الشرط: الأيقونة بجانب النص لا فوقه */
+#c-who .px-list > li { grid-template-columns: 26px 1fr !important; align-items: start; column-gap: 7px; padding: 10px 10px 10px 28px !important; }
+#c-who .px-ic { width: 26px !important; height: 26px !important; grid-column: 1; grid-row: 1; }
+#c-who .px-tx { grid-column: 2; grid-row: 1; }
+#c-who .px-ok { top: 9px !important; left: 8px !important; }
+/* نص الشرط بعرض البطاقة كاملًا تحت العنوان */
+#c-who .px-tx { display: contents !important; }
+#c-who .px-tx b { grid-column: 2; grid-row: 1; align-self: center; }
+#c-who .px-tx > span { grid-column: 1 / -1; grid-row: 2; }
+
+
+/* ← من الهاتف: جائزة بلعرب/touches.css 233–443 */
+/* ===== الدورات: الفائزون ثلاثة في السطر، والتفاصيل في صفحة كاملة ===== */
+#c-cycles .cz-panel > .cz-wins { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; margin: 0 0 16px !important; padding: 0 !important; }
+#c-cycles .cz-panel > .cz-wins > .cz-w { display: flex !important; flex-direction: column; gap: 0 !important; min-width: 0; margin: 0 !important; padding: 0 !important; overflow: hidden; border-radius: 14px !important; background: #fff; box-shadow: 0 10px 18px -14px rgba(60, 40, 10, .7), inset 0 0 0 1px rgba(198, 161, 90, .25); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#c-cycles .cz-panel > .cz-wins > .cz-w:active { transform: scale(.97); }
+#c-cycles .cz-panel > .cz-wins .cz-media { width: 100% !important; margin: 0 !important; }
+#c-cycles .cz-panel > .cz-wins .cz-img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; pointer-events: none; }
+#c-cycles .cz-panel > .cz-wins .cz-img img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; }
+#c-cycles .cz-panel > .cz-wins .cz-thumbs, #c-cycles .cz-panel > .cz-wins .cz-why, #c-cycles .cz-panel > .cz-wins .cz-more, #c-cycles .cz-panel > .cz-wins .cz-credit { display: none !important; }
+#c-cycles .cz-panel > .cz-wins .cz-body { display: grid !important; justify-items: center; gap: 3px; margin: 0 !important; padding: 7px 6px 9px !important; text-align: center; }
+#c-cycles .cz-panel > .cz-wins .cz-medal { margin: -18px 0 0 !important; position: relative; z-index: 1; font-size: 9px !important; padding: 2px 7px !important; white-space: nowrap; }
+#c-cycles .cz-panel > .cz-wins .cz-medal b { font-size: 10px !important; }
+#c-cycles .cz-panel > .cz-wins .cz-body h4 { margin: 0 !important; font-size: 11.5px !important; line-height: 1.35 !important; }
+#c-cycles .cz-panel > .cz-wins .cz-team { display: grid; gap: 0; margin: 0 !important; padding: 0 !important; list-style: none; }
+#c-cycles .cz-panel > .cz-wins .cz-team li { margin: 0 !important; padding: 0 !important; font-size: 9px !important; line-height: 1.5 !important; }
+#c-cycles .cz-panel > .cz-wins .cz-team li::before { display: none !important; }
+#c-cycles .cz-panel > .cz-wins .cz-body::after { content: "التفاصيل ←"; margin-top: 2px; color: #8E6A2C; font-size: 9.5px; font-weight: 800; }
+
+/* بطاقة الفائز الصغيرة: الوسام بالرقم فقط في المنتصف */
+#c-cycles .cz-panel > .cz-wins .cz-medal { font-size: 0 !important; padding: 0 !important; margin: -16px auto 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; }
+#c-cycles .cz-panel > .cz-wins .cz-medal b { margin: 0 !important; width: 30px !important; height: 30px !important; font-size: 12px !important; }
+
+/* ===== الدورات: بطاقة بلا أسماء + «عرض المشروع» الإنفوجرافيكي ===== */
+#c-cycles .cz-panel > .cz-wins .cz-team { display: none !important; }
+#c-cycles .cz-panel > .cz-wins .cz-body { padding-bottom: 10px !important; }
+
+.x-pv { --mc: #E6C177; --md: #8E6A2C; position: fixed; inset: 0; z-index: 9999; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; direction: rtl; text-align: right; background: rgba(251, 247, 238, 0); visibility: hidden; color: #2F2414; }
+.x-pv.m-s { --mc: #DCDCDC; --md: #7C7C7C; } .x-pv.m-b { --mc: #E2A57A; --md: #8A4B2C; }
+.x-pv.on { visibility: visible; }
+.x-pv.go { background: #FBF7EE; transition: background .45s ease; }
+.x-pv .pv-bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; background: rgba(251, 247, 238, .94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgba(198, 161, 90, .3); opacity: 0; transform: translateY(-100%); transition: opacity .35s ease .3s, transform .45s ease .3s; }
+.x-pv.go .pv-bar { opacity: 1; transform: none; }
+.x-pv .pv-back { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #2F2414; color: #F4DFAE; font-size: 18px; line-height: 1; }
+.x-pv .pv-bar span { color: #6E521F; font-size: 12px; font-weight: 800; line-height: 1.4; }
+
+/* الصورة تنفتح من البطاقة */
+.x-pv .pv-hero { position: relative; height: 62vw; max-height: 330px; overflow: hidden; background: #2F2414; transition: clip-path .6s cubic-bezier(.65, 0, .25, 1); clip-path: inset(0 0 0 0 round 0); }
+.x-pv .pv-im { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .26s ease; }
+.x-pv.in .pv-im { animation: xPvKen 9s ease-out forwards; }
+.x-pv .pv-im.sw { opacity: 0; }
+@keyframes xPvKen { from { transform: scale(1.0); } to { transform: scale(1.08); } }
+.x-pv .pv-sh { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20, 14, 4, .85), rgba(20, 14, 4, .2) 50%, transparent 70%); opacity: 0; transition: opacity .6s ease .2s; }
+.x-pv.in .pv-sh { opacity: 1; }
+.x-pv .pv-ht { position: absolute; right: 14px; left: 14px; bottom: 30px; display: flex; align-items: center; gap: 12px; color: #fff; }
+.x-pv .pv-ht small { display: block; color: var(--mc); font-size: 11px; font-weight: 800; opacity: 0; transform: translateY(8px); transition: all .5s ease .35s; }
+.x-pv .pv-ht h3 { margin: 0; color: #fff; font-size: 21px; font-weight: 900; line-height: 1.35; text-shadow: 0 2px 10px rgba(0, 0, 0, .5); opacity: 0; transform: translateY(10px); transition: all .55s ease .45s; }
+.x-pv.in .pv-ht small, .x-pv.in .pv-ht h3 { opacity: 1; transform: none; }
+.x-pv .pv-medal { position: relative; flex: none; display: grid; place-items: center; width: 56px; height: 56px; transform: scale(0) rotate(-90deg); transition: transform .7s cubic-bezier(.3, 1.6, .5, 1) .1s; }
+.x-pv.in .pv-medal { transform: none; }
+.x-pv .pv-medal svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.x-pv .pv-medal .tr { fill: rgba(20, 14, 4, .45); stroke: rgba(255, 255, 255, .25); stroke-width: 3; }
+.x-pv .pv-medal .rg { fill: none; stroke: var(--mc); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s ease .5s; }
+.x-pv.in .pv-medal .rg { stroke-dashoffset: 0; }
+.x-pv .pv-medal b { position: relative; color: var(--mc); font-size: 24px; font-weight: 900; line-height: 1; }
+.x-pv .pv-cap { position: absolute; right: 14px; left: 14px; bottom: 8px; margin: 0; color: rgba(255, 255, 255, .78); font-size: 10.5px; line-height: 1.5; opacity: 0; transition: opacity .5s ease .7s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.x-pv.in .pv-cap { opacity: 1; }
+
+/* المصغرات */
+.x-pv .pv-th { display: flex; gap: 8px; padding: 12px 16px 0; overflow-x: auto; scrollbar-width: none; }
+.x-pv .pv-th button { flex: none; width: 64px; height: 46px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; opacity: 0; transform: translateY(10px); transition: opacity .4s ease calc(.6s + var(--i) * .08s), transform .4s ease calc(.6s + var(--i) * .08s), box-shadow .3s ease; box-shadow: 0 0 0 2px transparent; }
+.x-pv.in .pv-th button { opacity: .6; transform: none; }
+.x-pv.in .pv-th button.on { opacity: 1; box-shadow: 0 0 0 2px var(--md); }
+.x-pv .pv-th img { width: 100%; height: 100%; object-fit: cover; }
+
+/* بطاقات الأرقام */
+.x-pv .pv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 16px 0; }
+.x-pv .pv-stats > div { display: grid; justify-items: center; gap: 3px; padding: 11px 6px; border-radius: 14px; background: #fff; box-shadow: 0 10px 18px -14px rgba(60, 40, 10, .7), inset 0 0 0 1px rgba(198, 161, 90, .25); text-align: center; opacity: 0; transform: translateY(16px) scale(.96); transition: all .5s cubic-bezier(.2, .8, .2, 1) calc(.7s + var(--i) * .12s); }
+.x-pv.in .pv-stats > div { opacity: 1; transform: none; }
+.x-pv .pv-stats i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #F4ECDC; color: var(--md); }
+.x-pv .pv-stats svg { width: 16px; height: 16px; }
+.x-pv .pv-stats b { color: #2F2414; font-size: 12px; font-weight: 900; line-height: 1.35; }
+.x-pv .pv-stats b.pv-cnt { font-size: 20px; line-height: 1.1; color: var(--md); }
+.x-pv .pv-stats span { color: #8B7B5E; font-size: 10px; font-weight: 700; line-height: 1.4; }
+
+/* الأقسام */
+.x-pv .pv-sec { margin: 18px 16px 0; }
+.x-pv .pv-sec h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: #2F2414; font-size: 15px; font-weight: 900; }
+.x-pv .pv-sec h4::after { content: ""; flex: 1; height: 1px; background: linear-gradient(270deg, rgba(198, 161, 90, .6), transparent); transform: scaleX(0); transform-origin: right; transition: transform .8s ease .1s; }
+.x-pv .pv-sec.vis h4::after { transform: none; }
+.x-pv .pv-team ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.x-pv .pv-team li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 10px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px rgba(198, 161, 90, .22); opacity: 0; transform: translateX(-18px); transition: all .5s ease calc(.15s + var(--i) * .12s); }
+.x-pv .pv-team.vis li { opacity: 1; transform: none; }
+.x-pv .pv-team li i { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--mc), var(--md)); color: #fff; font-size: 15px; font-style: normal; font-weight: 900; }
+.x-pv .pv-team li span { font-size: 13px; font-weight: 800; }
+.x-pv .pv-why ol { position: relative; margin: 0; padding: 0 0 0 0; list-style: none; }
+.x-pv .pv-why ol::before { content: ""; position: absolute; top: 12px; bottom: 12px; right: 13px; width: 2px; background: linear-gradient(180deg, var(--mc), var(--md)); transform: scaleY(0); transform-origin: top; transition: transform 1.4s ease .2s; }
+.x-pv .pv-why.vis ol::before { transform: none; }
+.x-pv .pv-why li { position: relative; display: flex; align-items: flex-start; gap: 10px; margin: 0 0 10px; padding: 0; opacity: 0; transform: translateY(10px); transition: all .5s ease calc(.3s + var(--i) * .25s); }
+.x-pv .pv-why.vis li { opacity: 1; transform: none; }
+.x-pv .pv-why li i { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #2F2414; color: var(--mc); font-size: 12px; font-style: normal; font-weight: 900; box-shadow: 0 0 0 3px #FBF7EE; }
+.x-pv .pv-why li p { flex: 1; margin: 0; padding: 9px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(198, 161, 90, .22); font-size: 12.5px; line-height: 1.8; }
+.x-pv .pv-why li:first-child p { background: #2F2414; color: #F7EAD0; box-shadow: none; }
+.x-pv .pv-src { margin: 16px 16px calc(26px + env(safe-area-inset-bottom)); color: #8B7B5E; font-size: 11px; }
+.x-pv .pv-src a { color: #8E6A2C; }
+@media (prefers-reduced-motion: reduce) { .x-pv *, .x-pv { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; } }
+
+/* إغلاق «عرض المشروع» بانزلاق ناعم */
+.x-pv.out { opacity: 0; transform: translateY(18px); transition: opacity .3s ease, transform .3s ease; }
+/* بعد الإغلاق لا يبقى شيء من العرض ظاهرًا */
+.x-pv:not(.on) > * { display: none !important; }
+
+/* ===== أهداف الجائزة: مبسطة وواضحة بحركة ===== */
+#c-about .ax-goals.x-gl > li { overflow: hidden; background: #fff !important; border: 0 !important; box-shadow: 0 12px 20px -16px rgba(60, 40, 10, .6), inset 0 0 0 1px rgba(198, 161, 90, .22) !important;
+  opacity: 0 !important; transform: translateY(22px) scale(.96) !important; transition: opacity .6s ease var(--d), transform .7s cubic-bezier(.2, .9, .25, 1.1) var(--d), box-shadow .5s ease, background .5s ease !important; animation: none !important; }
+#c-about .ax-goals.x-gl.x-in > li { opacity: 1 !important; transform: none !important; }
+/* الرقم كبيرًا خفيفًا في الزاوية */
+#c-about .ax-goals.x-gl .ax-gn { top: auto !important; bottom: -8px !important; left: 6px !important; font-size: 34px !important; font-weight: 900; line-height: 1; color: rgba(198, 161, 90, .14) !important; opacity: 1 !important; transition: color .5s ease; }
+#c-about .ax-goals.x-gl .ax-gi { background: linear-gradient(135deg, #F4DFAE, #C6A15A) !important; color: #2F2414 !important; box-shadow: none !important; transform: scale(.4) rotate(-20deg); transition: transform .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) + .25s), background .5s ease, color .5s ease; }
+#c-about .ax-goals.x-gl.x-in .ax-gi { transform: none; }
+/* الأيقونة تُرسم */
+#c-about .ax-goals.x-gl .ax-gi svg :is(path, circle) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease calc(var(--d) + .45s); }
+#c-about .ax-goals.x-gl.x-in .ax-gi svg :is(path, circle) { stroke-dashoffset: 0; }
+#c-about .ax-goals.x-gl b { color: #2F2414 !important; transition: color .5s ease; }
+#c-about .ax-goals.x-gl p { color: #6B5D45 !important; position: relative; z-index: 1; }
+/* خط ذهبي سفلي + الضوء المتنقل */
+#c-about .ax-goals.x-gl > li::after { content: ""; position: absolute; right: 0; bottom: 0; height: 3px; width: 0; background: linear-gradient(270deg, #E6C177, #8E6A2C); transition: width 2.4s linear; }
+#c-about .ax-goals.x-gl > li.x-on { background: #2F2414 !important; box-shadow: 0 16px 24px -16px rgba(47, 36, 20, .9) !important; transform: translateY(-3px) !important; }
+#c-about .ax-goals.x-gl > li.x-on::after { width: 100%; }
+#c-about .ax-goals.x-gl > li.x-on b { color: #F4DFAE !important; }
+#c-about .ax-goals.x-gl > li.x-on p { color: rgba(255, 246, 226, .82) !important; }
+#c-about .ax-goals.x-gl > li.x-on .ax-gn { color: rgba(230, 193, 119, .22) !important; }
+#c-about .ax-goals.x-gl > li.x-on .ax-gi { animation: xGlPulse 1.2s ease; }
+@keyframes xGlPulse { 40% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(230, 193, 119, .25); } }
+@media (prefers-reduced-motion: reduce) {
+  #c-about .ax-goals.x-gl > li, #c-about .ax-goals.x-gl .ax-gi, #c-about .ax-goals.x-gl .ax-gi svg :is(path, circle) { transition: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
+}
+#c-about .ax-goals.x-gl .ax-gn { bottom: 6px !important; left: 8px !important; font-size: 24px !important; color: rgba(198, 161, 90, .2) !important; }
+
+/* ===== «عن الجائزة»: عرض الصور مستطيل عرضي، الصورة بنسبتها كاملة (١٦:٩) والنص كاملًا ===== */
+#c-about .ax-fig { max-width: 100%; }
+#c-about .ax-arch { display: flex !important; flex-direction: column; width: 100% !important; max-width: 100% !important; box-sizing: border-box; margin: 0 !important; border-radius: 18px !important; clip-path: none !important; -webkit-mask: none !important; mask: none !important; overflow: hidden; }
+#c-about .ax-arch::before, #c-about .ax-arch::after { border-radius: 18px !important; clip-path: none !important; }
+#c-about .ax-ttl { position: relative !important; inset: auto !important; order: 0; height: auto !important; min-height: 0 !important; padding: 12px 14px 10px !important; clip-path: none !important; }
+#c-about .ax-ttl-in { position: static !important; display: grid; gap: 2px; text-align: right; }
+#c-about .ax-ttl small { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; font-size: 10.5px !important; line-height: 1.6 !important; }
+#c-about .ax-ttl b { white-space: normal !important; font-size: 19px !important; line-height: 1.35 !important; }
+#c-about .ax-stage { position: relative !important; order: 1; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; inset: auto !important; }
+#c-about .ax-stage img { width: 100% !important; height: 100% !important; object-fit: cover; }
+#c-about .ax-capbar { position: relative !important; inset: auto !important; order: 2; display: flex !important; align-items: flex-start; gap: 10px; padding: 9px 14px 11px !important; }
+#c-about .ax-cap { flex: 1; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; font-size: 11.5px !important; line-height: 1.65 !important; }
+#c-about .ax-cnt { flex: none; }
+
+/* ===== المستطيلات العرضية: الأهداف وما يميّز الجائزة ===== */
+#c-about .x-shd { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; margin: 0 !important; padding: 0 !important; }
+.x-sh { --a: #E6C177; --bg1: #3A2C17; --bg2: #1C140A; --tx: #FFF6E2; --mut: rgba(255, 246, 226, .78); position: relative; margin: 6px 0 4px; border-radius: 18px; overflow: hidden; color: var(--tx); text-align: right;
+  background: radial-gradient(80% 90% at 100% 0%, rgba(230, 193, 119, .18), transparent 60%), linear-gradient(160deg, var(--bg1), var(--bg2)); box-shadow: 0 18px 30px -22px rgba(30, 20, 5, .9), inset 0 0 0 1px rgba(230, 193, 119, .2); }
+.x-sh.t-teal { --a: #F1D18B; --bg1: #0F7078; --bg2: #06363A; margin-top: 18px; }
+.x-sh .sh-hd { padding: 12px 16px 0; }
+.x-sh .sh-hd span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: var(--a); font-size: 11px; font-weight: 800; }
+.x-sh .sh-stage { position: relative; min-height: 150px; transition: height .4s ease; }
+.x-sh .sh-s { position: absolute; inset: 0 0 auto; box-sizing: border-box; padding: 16px 16px 12px; pointer-events: none; }
+.x-sh .sh-big { position: absolute; left: 10px; top: 4px; color: transparent; -webkit-text-stroke: 1px rgba(230, 193, 119, .2); font-size: 72px; font-weight: 900; line-height: 1; opacity: 0; transform: translateX(-20px); transition: all .8s ease; }
+.x-sh .sh-top { position: relative; display: flex; align-items: center; gap: 12px; }
+.x-sh .sh-med { position: relative; flex: none; display: grid; place-items: center; width: 54px; height: 54px; opacity: 0; transform: scale(.5) rotate(-60deg); transition: all .6s cubic-bezier(.3, 1.5, .5, 1); }
+.x-sh .sh-med > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.x-sh .sh-med .tr { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .14); stroke-width: 2; }
+.x-sh .sh-med .rg { fill: none; stroke: var(--a); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.x-sh.run .sh-s.on .rg { animation: xShRing var(--dur) linear forwards; }
+@keyframes xShRing { to { stroke-dashoffset: 0; } }
+.x-sh .sh-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #F4DFAE, #C6A15A); color: #2F2414; overflow: hidden; }
+.x-sh .sh-ic svg { width: 19px; height: 19px; }
+.x-sh .sh-ic img { width: 30px; height: 30px; object-fit: contain; }
+.x-sh .sh-ic .ax-shield { display: contents; }
+.x-sh .sh-t small { display: block; color: var(--a); font-size: 10.5px; font-weight: 800; letter-spacing: .5px; }
+.x-sh .sh-t b { display: block; color: var(--tx); font-size: 18px; font-weight: 900; line-height: 1.35; }
+.x-sh .sh-t small, .x-sh .sh-t b { opacity: 0; transform: translateY(12px); transition: all .55s cubic-bezier(.2, .8, .2, 1); }
+.x-sh .sh-s > p { position: relative; margin: 10px 0 0; color: var(--mut); font-size: 12.5px; line-height: 1.85; opacity: 0; transform: translateY(10px); transition: all .6s ease; }
+.x-sh .sh-s.on { pointer-events: auto; }
+.x-sh .sh-s.on .sh-med { opacity: 1; transform: none; transition-delay: .05s; }
+.x-sh .sh-s.on .sh-big { opacity: 1; transform: none; transition-delay: .1s; }
+.x-sh .sh-s.on .sh-t small { opacity: 1; transform: none; transition-delay: .15s; }
+.x-sh .sh-s.on .sh-t b { opacity: 1; transform: none; transition-delay: .25s; }
+.x-sh .sh-s.on > p { opacity: 1; transform: none; transition-delay: .4s; }
+.x-sh .sh-s:not(.on) * { transition-duration: .25s !important; transition-delay: 0s !important; }
+/* ضوء يعبر عند كل انتقال */
+.x-sh .sh-light { position: absolute; z-index: 2; top: -20%; bottom: -20%; width: 70px; right: -90px; background: linear-gradient(90deg, transparent, rgba(255, 236, 190, .16), transparent); transform: skewX(-18deg); pointer-events: none; }
+.x-sh.flash .sh-light { animation: xShLight .9s ease; }
+@keyframes xShLight { to { right: calc(100% + 90px); } }
+/* شريط المقاطع */
+.x-sh .sh-nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 4px 14px 13px; }
+.x-sh .sh-nav button { display: grid; gap: 5px; margin: 0; padding: 0; border: 0; background: none; color: rgba(255, 246, 226, .5); font: inherit; text-align: right; cursor: pointer; }
+.x-sh .sh-nav i { position: relative; display: block; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.x-sh .sh-nav i b { position: absolute; inset: 0 0 0 auto; width: 0; border-radius: inherit; background: var(--a); }
+.x-sh .sh-nav button.done i b { width: 100%; }
+.x-sh.run .sh-nav button.on i b { animation: xShBar var(--dur) linear forwards; }
+@keyframes xShBar { to { width: 100%; } }
+.x-sh .sh-nav span { font-size: 9.5px; font-weight: 800; line-height: 1.35; transition: color .3s ease; }
+.x-sh .sh-nav button.on span { color: var(--a); }
+@media (prefers-reduced-motion: reduce) { .x-sh * { transition-duration: .01s !important; animation-duration: .01s !important; } }
+.x-sh .sh-big { display: none !important; }
+.x-sh .sh-ic svg { color: #2F2414 !important; stroke: #2F2414 !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
+.x-sh .sh-ic svg * { stroke: #2F2414 !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+.x-sh .sh-ic svg { position: static !important; transform: none !important; }
+
+
+/* ← من الهاتف: جائزة بلعرب/touches.css 478–563 */
+/* ===== منشور إكسبو: أبسط ===== */
+#c-more .mx-expo.x-ex { overflow: hidden; padding: 0 !important; border-radius: 20px !important; }
+#c-more .x-ex .mx-ex-media { position: relative; margin: 0 !important; padding: 0 !important; aspect-ratio: 16 / 10; border-radius: 0 !important; overflow: hidden; clip-path: none !important; }
+#c-more .x-ex .mx-ex-media > .cz-img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; border-radius: 0 !important; clip-path: none !important; }
+#c-more .x-ex .mx-ex-media > .cz-img img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; clip-path: none !important; }
+#c-more .x-ex .mx-ex-inset { display: none !important; }
+#c-more .x-ex .mx-ex-tag { top: 12px !important; right: 12px !important; left: auto !important; bottom: auto !important; z-index: 2; }
+#c-more .x-ex .x-ex-ov { position: absolute; inset: auto 0 0; z-index: 1; display: grid; justify-items: start; gap: 6px; padding: 40px 14px 12px; background: linear-gradient(0deg, rgba(20, 14, 4, .88), rgba(20, 14, 4, .4) 65%, transparent); pointer-events: none; text-align: right; }
+#c-more .x-ex .x-ex-ov .mx-chip { margin: 0 !important; }
+#c-more .x-ex .x-ex-ov h3 { margin: 0 !important; color: #fff !important; font-size: 18px !important; line-height: 1.4 !important; text-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
+#c-more .x-ex .mx-ex-body { padding: 14px 14px 12px !important; }
+#c-more .x-ex .mx-ex-body > p:not(.mx-note):not(.mx-credit) { margin: 0 0 12px !important; font-size: 12.5px !important; line-height: 1.85 !important; }
+#c-more .x-ex .mx-route { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 0 !important; margin: 0 0 12px !important; padding: 10px 4px !important; border-radius: 14px; background: #2F2414; list-style: none; }
+#c-more .x-ex .mx-route li { display: grid !important; justify-items: center; gap: 2px; margin: 0 !important; padding: 0 4px !important; min-height: 0 !important; border: 0 !important; border-left: 1px solid rgba(230, 193, 119, .2) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; text-align: center; }
+#c-more .x-ex .mx-route li:last-child { border-left: 0 !important; }
+#c-more .x-ex .mx-route li::before, #c-more .x-ex .mx-route li::after { display: none !important; }
+#c-more .x-ex .mx-route b { color: #E6C177 !important; font-size: 13px !important; line-height: 1.3 !important; white-space: nowrap; }
+#c-more .x-ex .mx-route span { color: rgba(255, 246, 226, .75) !important; font-size: 9px !important; line-height: 1.35 !important; }
+#c-more .x-ex .mx-team { margin: 0 0 8px !important; padding: 0 !important; background: none !important; border: 0 !important; }
+#c-more .x-ex .mx-team-h { display: block; margin-bottom: 6px; color: #8E6A2C; font-size: 11px; font-weight: 800; }
+#c-more .x-ex .mx-team ul { display: flex !important; flex-wrap: wrap; gap: 5px; margin: 0 !important; padding: 0 !important; list-style: none; }
+#c-more .x-ex .mx-team li { margin: 0 !important; padding: 3px 10px !important; border-radius: 999px; background: #F4ECDC !important; font-size: 11px !important; font-weight: 800; line-height: 1.6 !important; }
+#c-more .x-ex .mx-team li::before { display: none !important; }
+#c-more .x-ex .mx-note { margin: 0 0 6px !important; padding: 8px 10px !important; font-size: 11px !important; line-height: 1.7 !important; }
+#c-more .x-ex .mx-credit { margin: 0 !important; font-size: 9.5px !important; }
+.x-bwc .bw-n { font-size: 15.5px; white-space: nowrap; }
+#c-more .x-ex .mx-ex-body { margin-top: 0 !important; padding-top: 12px !important; }
+#c-more .x-ex .mx-ex-body > :first-child { margin-top: 0 !important; }
+#c-more .mx-expo.x-ex { gap: 0 !important; row-gap: 0 !important; }
+
+/* ===== «ما يميّز الجائزة»: لوحة فيروزية بالمزايا الثلاث معًا ===== */
+.x-ft { position: relative; margin: 18px 0 4px; padding: 12px; border-radius: 20px; overflow: hidden; contain: paint; direction: rtl; text-align: right;
+  background: radial-gradient(90% 70% at 100% 0%, rgba(241, 209, 139, .2), transparent 60%), linear-gradient(160deg, #0F7078, #06363A); box-shadow: 0 18px 30px -22px rgba(5, 40, 45, .9); }
+.x-ft .ft-hd { margin: 0 2px 10px; }
+.x-ft .ft-hd span { display: inline-block; padding: 3px 11px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #F1D18B; font-size: 11px; font-weight: 800; }
+.x-ft .ft-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.x-ft .ft-t { position: relative; overflow: hidden; min-height: 118px; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(241, 209, 139, .2);
+  display: flex; flex-direction: column; justify-content: flex-end; opacity: 0; transform: translateY(18px); transition: opacity .6s ease calc(var(--i) * .15s), transform .7s cubic-bezier(.2, .9, .25, 1.1) calc(var(--i) * .15s); }
+.x-ft.in .ft-t { opacity: 1; transform: none; }
+.x-ft .ft-t.c { grid-column: 1 / -1; min-height: 104px; padding-left: 112px; justify-content: center; }
+/* الصور كبيرة في الخلفية */
+.x-ft .ft-art { position: absolute; z-index: 0; top: -6px; left: -10px; width: 96px; height: 96px; display: grid; place-items: center; opacity: .9; animation: xFtFloat 6s ease-in-out infinite; animation-delay: calc(var(--i) * -2s); pointer-events: none; }
+.x-ft .ft-art img, .x-ft .ft-art svg { width: 100%; height: 100%; object-fit: contain; }
+.x-ft .ft-t.a .ft-art { filter: drop-shadow(0 0 12px rgba(241, 209, 139, .35)); }
+.x-ft .ft-t.b .ft-art { width: 104px; height: 104px; top: -10px; left: -14px; }
+.x-ft .ft-t.c .ft-art { top: 50%; left: 12px; width: 88px; height: 88px; margin-top: -44px; }
+.x-ft .ft-t.c .ft-art .ax-shield { display: grid; place-items: center; width: 74px; height: 84px; clip-path: polygon(50% 0, 100% 20%, 100% 70%, 50% 100%, 0 70%, 0 20%); background: linear-gradient(135deg, #F4DFAE, #C6A15A 55%, #8E6A2C); }
+.x-ft .ft-t.c .ft-art .ax-shield img { width: 46px; height: 46px; }
+.x-ft .ft-nft { position: absolute; z-index: 2; bottom: 2px; left: 50%; transform: translateX(-50%); padding: 1px 7px; border-radius: 6px; background: #06363A; color: #F1D18B; font-size: 9px; font-style: normal; font-weight: 900; letter-spacing: 1px; box-shadow: 0 0 0 1px rgba(241, 209, 139, .5); }
+.x-ft .ft-t.c::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .16) 45%, rgba(160, 255, 240, .12) 50%, transparent 60%); background-size: 250% 100%; animation: xFtHolo 4s ease-in-out infinite; pointer-events: none; }
+@keyframes xFtFloat { 50% { transform: translateY(-5px) rotate(-2deg); } }
+@keyframes xFtHolo { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.x-ft .ft-tx { position: relative; z-index: 1; display: grid; gap: 3px; }
+.x-ft .ft-t.a .ft-tx, .x-ft .ft-t.b .ft-tx { padding-top: 64px; }
+.x-ft .ft-tx b { color: #FFF6E2; font-size: 14px; font-weight: 900; line-height: 1.35; }
+.x-ft .ft-tx small { color: rgba(255, 246, 226, .8); font-size: 11px; line-height: 1.65; }
+.x-ft .ft-t.c .ft-tx b { color: #F1D18B; font-size: 15px; }
+
+/* ===== «هل تنطبق عليك الشروط؟»: قائمة مدمجة بعلامات صح ===== */
+#c-who .px-list.x-pl { display: block !important; margin: 0 !important; padding: 4px 12px !important; border-radius: 16px; background: rgba(255, 255, 255, .75); box-shadow: inset 0 0 0 1px rgba(198, 161, 90, .28); }
+#c-who .px-list.x-pl > li { display: flex !important; align-items: center; gap: 10px; min-height: 0 !important; margin: 0 !important; padding: 9px 0 !important; border: 0 !important; border-bottom: 1px dashed rgba(198, 161, 90, .35) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  opacity: 0; transform: translateX(-14px); transition: opacity .45s ease calc(var(--k) * .12s), transform .45s ease calc(var(--k) * .12s); }
+#c-who .px-list.x-pl.in > li { opacity: 1; transform: none; }
+#c-who .px-list.x-pl > li:last-child { border-bottom: 0 !important; }
+#c-who .px-list.x-pl .px-ic { flex: none; width: 30px !important; height: 30px !important; }
+#c-who .px-list.x-pl .px-tx { display: grid !important; gap: 1px; flex: 1; min-width: 0; }
+#c-who .px-list.x-pl .px-tx b { grid-column: auto; grid-row: auto; font-size: 10px !important; line-height: 1.3 !important; }
+#c-who .px-list.x-pl .px-tx > span { grid-column: auto; grid-row: auto; font-size: 12.5px !important; line-height: 1.5 !important; font-weight: 800; }
+#c-who .px-list.x-pl .px-ok { position: static !important; flex: none; width: 22px !important; height: 22px !important; transform: scale(0); transition: transform .45s cubic-bezier(.3, 1.7, .5, 1) calc(.3s + var(--k) * .12s); }
+#c-who .px-list.x-pl.in .px-ok { transform: none; }
+#c-who .px-list.x-pl .px-tx { grid-template-columns: 74px 1fr !important; align-items: center; column-gap: 8px; }
+#c-who .px-list.x-pl .px-tx b { display: flex !important; align-items: center; gap: 4px; white-space: nowrap; font-size: 10.5px !important; }
+#c-who .px-list.x-pl .px-tx > span { font-size: 12px !important; line-height: 1.45 !important; }
+#c-who .px-list.x-pl > li { padding: 8px 0 !important; gap: 8px; }
+#c-who .px-list.x-pl .px-ic { width: 26px !important; height: 26px !important; }
+
+
+/* ← من الهاتف: جائزة بلعرب/touches.css 589–670 */
+/* ===== «بمباركة سامية» و«تاريخ الإطلاق»: لوحة موشن بعد البنر ===== */
+.x-bd { position: relative; display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center; gap: 12px; margin: 14px 16px 6px; padding: 16px 14px; border-radius: 20px; overflow: hidden; contain: paint; direction: rtl; text-align: right;
+  background: radial-gradient(60% 90% at 100% 0%, rgba(230, 193, 119, .22), transparent 60%), radial-gradient(60% 90% at 0% 100%, rgba(17, 133, 140, .25), transparent 60%), linear-gradient(160deg, #3A2C17, #1C140A); box-shadow: 0 18px 30px -22px rgba(30, 20, 5, .9), inset 0 0 0 1px rgba(230, 193, 119, .25); }
+.x-bd::after { content: ""; position: absolute; top: 0; bottom: 0; width: 60px; right: -80px; background: linear-gradient(90deg, transparent, rgba(255, 236, 190, .14), transparent); transform: skewX(-18deg); }
+.x-bd.landed::after { animation: xBdSweep 1.2s ease; }
+@keyframes xBdSweep { to { right: calc(100% + 80px); } }
+.x-bd .bd-h { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.x-bd .bd-div { align-self: stretch; background: linear-gradient(180deg, transparent, rgba(230, 193, 119, .5), transparent); transform: scaleY(0); transition: transform .8s ease .3s; }
+.x-bd.in .bd-div { transform: none; }
+.x-bd .bd-tx { display: grid; gap: 2px; }
+.x-bd .bd-tx b { color: #F4DFAE; font-size: 13.5px; font-weight: 900; line-height: 1.3; }
+.x-bd .bd-tx small { color: rgba(255, 246, 226, .78); font-size: 10.5px; line-height: 1.5; }
+.x-bd .bd-tx > * { opacity: 0; transform: translateY(8px); transition: all .6s ease; }
+.x-bd.in .bd-a .bd-tx > * { opacity: 1; transform: none; transition-delay: .9s; }
+.x-bd.in .bd-a .bd-tx small { transition-delay: 1.05s; }
+.x-bd.landed .bd-b .bd-tx > * { opacity: 1; transform: none; }
+.x-bd.landed .bd-b .bd-tx small { transition-delay: .15s; }
+/* الشعار: أشعة تدور + حلقة تُرسم */
+.x-bd .bd-em { position: relative; display: grid; place-items: center; width: 78px; height: 78px; }
+.x-bd .bd-rays { position: absolute; inset: -14px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(244, 223, 174, .22) 0 6deg, transparent 6deg 18deg); -webkit-mask: radial-gradient(closest-side, transparent 45%, #000 60%, transparent 100%); mask: radial-gradient(closest-side, transparent 45%, #000 60%, transparent 100%); opacity: 0; transition: opacity 1s ease .4s; animation: xBwSpin 24s linear infinite; }
+.x-bd.in .bd-rays { opacity: 1; }
+.x-bd .bd-em svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.x-bd .bd-em circle { fill: rgba(255, 255, 255, .05); stroke: #E6C177; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s ease .3s; }
+.x-bd.in .bd-em circle { stroke-dashoffset: 0; }
+.x-bd .bd-em img { position: relative; width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .4)); transform: scale(.3); opacity: 0; transition: transform .8s cubic-bezier(.3, 1.6, .5, 1) .5s, opacity .5s ease .5s; }
+.x-bd.in .bd-em img { transform: none; opacity: 1; }
+/* التقويم: أوراق تتقلب حتى ١٥ */
+.x-bd .bd-cal { position: relative; display: grid; justify-items: center; width: 66px; padding: 0 0 6px; border-radius: 12px; background: #FBF7EE; box-shadow: 0 10px 18px -10px rgba(0, 0, 0, .7); overflow: visible; transform: translateY(14px) rotate(-6deg); opacity: 0; transition: transform .7s cubic-bezier(.3, 1.5, .5, 1) .2s, opacity .5s ease .2s; perspective: 300px; }
+.x-bd.in .bd-cal { transform: none; opacity: 1; }
+.x-bd .bd-rg { position: absolute; top: -5px; left: 14px; right: 14px; height: 9px; background: radial-gradient(circle, #8E6A2C 2.5px, transparent 3px) 0 0 / 12px 9px repeat-x; }
+.x-bd .bd-m { align-self: stretch; padding: 5px 0 3px; border-radius: 12px 12px 0 0; background: linear-gradient(135deg, #C6A15A, #8E6A2C); color: #fff; font-size: 11px; font-weight: 900; text-align: center; }
+.x-bd .bd-d { display: grid; place-items: center; height: 38px; }
+.x-bd .bd-d b { display: block; color: #2F2414; font-size: 30px; font-weight: 900; line-height: 1; transform-origin: 50% 0; }
+.x-bd .bd-d b.fl { animation: xBdFlip .22s ease-out; }
+@keyframes xBdFlip { from { transform: rotateX(-80deg); opacity: .3; } }
+.x-bd .bd-y { color: #8E6A2C; font-size: 10.5px; font-weight: 900; }
+.x-bd .bd-st { position: absolute; inset: -9px; border-radius: 16px; border: 2px solid #E6C177; opacity: 0; transform: scale(1.4); }
+.x-bd.landed .bd-st { animation: xBdStamp .6s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+@keyframes xBdStamp { 60% { opacity: 1; transform: scale(.96); } to { opacity: .8; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .x-bd *, .x-bwc * { transition-duration: .01s !important; animation-duration: .01s !important; transition-delay: 0s !important; } }
+.x-bd .bd-em circle { fill: rgba(251, 247, 238, .96); }
+.x-bd .bd-em img { width: 50px; height: 50px; filter: drop-shadow(0 2px 3px rgba(80, 55, 15, .35)); }
+.x-bd .bd-m { padding: 9px 0 4px; font-size: 11.5px; line-height: 1.2; }
+.x-bd .bd-rg { top: -4px; }
+.x-bd .bd-m { justify-self: stretch; width: 100%; box-sizing: border-box; }
+
+/* ===== «هل تنطبق عليك الشروط؟»: دائرة الختم وأسهم تنطلق إلى الشروط ===== */
+#c-who .px-main h3 { white-space: nowrap; font-size: 21px !important; margin-top: 4px !important; }
+#c-who .px-lead { display: none !important; }
+#c-who .px-list > li.x-gone { display: none !important; }
+#c-who .x-rad { position: relative; display: grid; grid-template-columns: 104px 1fr; align-items: center; column-gap: 34px; margin-top: 12px; }
+#c-who .x-rad .rd-c { position: relative; z-index: 1; display: grid; place-items: center; }
+#c-who .x-rad .px-stamp { position: relative !important; inset: auto !important; top: auto !important; left: auto !important; right: auto !important; width: 104px !important; height: 104px !important; margin: 0 !important; transform: scale(.6) rotate(-25deg) !important; opacity: 0; transition: transform .8s cubic-bezier(.3, 1.5, .5, 1), opacity .5s ease; }
+#c-who .x-rad.in .px-stamp { transform: none !important; opacity: 1; }
+#c-who .x-rad .px-stamp > svg { width: 100% !important; height: 100% !important; }
+#c-who .x-rad .rd-a { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#c-who .x-rad .rd-a path:not([fill]) { fill: none; stroke: #C6A15A; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s ease calc(.5s + var(--k) * .2s); }
+#c-who .x-rad.in .rd-a path:not([fill]) { stroke-dashoffset: 0; }
+#c-who .x-rad marker path { opacity: 1; }
+#c-who .x-rad .px-list.x-pl { padding: 2px 10px !important; }
+#c-who .x-rad .px-list.x-pl > li { padding: 9px 0 !important; }
+#c-who .x-rad .px-list.x-pl .px-tx { grid-template-columns: 1fr !important; }
+#c-who .x-rad .px-list.x-pl .px-ic { display: none !important; }
+#c-who .x-rad .px-list.x-pl .px-tx > span { font-size: 12px !important; }
+#c-who .x-rad .px-list.x-pl > li { transition-delay: calc(.7s + var(--k) * .2s) !important; }
+
+/* الإطار البني: بلاطتان مرتبتان */
+#c-who .px-stub .px-mark, #c-who .px-stub .px-big, #c-who .px-stub .px-team, #c-who .px-stub .px-code { display: none !important; }
+#c-who .px-stub { display: block !important; padding: 16px 14px 14px !important; }
+#c-who .x-st { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+#c-who .x-st > div { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 12px 8px; border-radius: 14px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(230, 193, 119, .25); text-align: center; }
+#c-who .x-st b { color: #E6C177; font-size: 28px; font-weight: 900; line-height: 1.1; }
+#c-who .x-st span { color: #FFF6E2; font-size: 11.5px; font-weight: 800; line-height: 1.4; }
+#c-who .x-st small { color: rgba(255, 246, 226, .7); font-size: 10px; line-height: 1.55; }
+#c-who .px-stub .px-open { margin: 0 !important; font-size: 11px !important; }
+
+
+/* ← من الهاتف: جائزة بلعرب/touches.css 689–751 */
+/* ===== «ما بعد الدورتين»: مسيرة تصعد + تذكرة إلى أوساكا + مخطط المعرض ===== */
+#c-more .mx-lead { font-size: 14px !important; line-height: 1.9 !important; margin-bottom: 14px !important; }
+/* ١) السلّم */
+.x-stairs { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; gap: 5px; margin: 0 0 22px; padding: 0; direction: rtl; }
+.x-stairs li { display: flex; flex-direction: column; justify-content: flex-end; margin: 0; padding: 0; min-width: 0; }
+.x-stairs .sx { display: grid; gap: 1px; padding: 0 3px 6px; text-align: right; opacity: 0; transform: translateY(10px); transition: all .5s ease calc(.4s + var(--i) * .22s); }
+.x-stairs b { color: #8E6A2C; font-size: 11px; font-weight: 900; line-height: 1.3; }
+.x-stairs span { color: #2F2414; font-size: 11px; font-weight: 900; line-height: 1.35; }
+.x-stairs small { color: #8B7B5E; font-size: 9.5px; line-height: 1.45; }
+.x-stairs .step { display: block; height: calc(26px + var(--i) * 20px); border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, #EFE3C6, #E2D2AC); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6), 0 8px 14px -10px rgba(80, 55, 15, .7); transform: scaleY(0); transform-origin: bottom; transition: transform .6s cubic-bezier(.2, .9, .25, 1.1) calc(var(--i) * .22s); }
+.x-stairs li.hl .step { background: linear-gradient(180deg, #E6C177, #B88A3C); }
+.x-stairs li.hl b { color: #B07C1E; }
+.x-stairs.in .step { transform: none; }
+.x-stairs.in .sx { opacity: 1; transform: none; }
+.x-stairs li:last-child .step { position: relative; }
+.x-stairs li:last-child .step::after { content: "↗"; position: absolute; top: 4px; left: 6px; color: #fff; font-size: 13px; font-weight: 900; }
+
+/* ٢) التذكرة */
+#c-more .mx-expo.x-tk { position: relative; overflow: visible !important; background: #FFFDF8 !important; box-shadow: 0 20px 34px -24px rgba(60, 40, 10, .8), inset 0 0 0 1px rgba(198, 161, 90, .3) !important; }
+#c-more .x-tk .x-tk-hd { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 12px 14px 10px; border-radius: 20px 20px 0 0; background: linear-gradient(135deg, #2F2414, #4A3820); color: #FFF6E2; direction: rtl; }
+#c-more .x-tk .tk-p { display: grid; justify-items: center; gap: 0; line-height: 1.2; }
+#c-more .x-tk .tk-p small { color: rgba(255, 246, 226, .55); font-size: 9px; }
+#c-more .x-tk .tk-p b { color: #E6C177; font-size: 20px; font-weight: 900; letter-spacing: 1px; font-family: system-ui, sans-serif; }
+#c-more .x-tk .tk-p span { font-size: 10px; font-weight: 800; }
+#c-more .x-tk .x-tk-hd svg { width: 100%; height: 46px; overflow: visible; }
+#c-more .x-tk .tk-arc { fill: none; stroke: rgba(230, 193, 119, .7); stroke-width: 1.4; stroke-dasharray: .02 .025; vector-effect: non-scaling-stroke; }
+#c-more .x-tk .mx-ex-media { border-radius: 0 !important; }
+/* التثقيب بين التذكرة وكعبها */
+#c-more .x-tk .mx-route { position: relative; margin-top: 18px !important; border-radius: 12px !important; }
+#c-more .x-tk .mx-route::before { content: "" !important; display: block !important; position: absolute; top: -11px; left: -14px; right: -14px; height: 0; border-top: 2px dashed rgba(198, 161, 90, .55); }
+#c-more .x-tk .mx-ex-body { position: relative; }
+
+/* ٣) مخطط المعرض */
+#c-more .mx-ihya.x-ih .mx-ih-blocks { display: none !important; }
+#c-more .mx-ihya.x-ih .mx-ih-side > p { font-size: 12.5px !important; line-height: 1.85 !important; margin-bottom: 12px !important; }
+#c-more .x-plan { position: relative; display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 !important; margin: 6px 0 22px !important; padding: 0 !important; border: 2.5px solid #E6C177; border-radius: 6px; list-style: none;
+  background: linear-gradient(rgba(230, 193, 119, .07) 1px, transparent 1px) 0 0 / 100% 14px, linear-gradient(90deg, rgba(230, 193, 119, .07) 1px, transparent 1px) 0 0 / 14px 100%; }
+#c-more .x-plan > li { position: relative; display: grid !important; justify-items: center; align-content: center; gap: 3px; min-height: 112px !important; margin: 0 !important; padding: 12px 8px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; text-align: center; opacity: 0; transition: opacity .5s ease; }
+#c-more .x-plan > li:nth-child(1) { transition-delay: .2s; } #c-more .x-plan > li:nth-child(2) { transition-delay: .5s; } #c-more .x-plan > li:nth-child(3) { transition-delay: 1.1s; } #c-more .x-plan > li:nth-child(4) { transition-delay: .8s; }
+#c-more .x-plan.in > li { opacity: 1; }
+#c-more .x-plan > li:nth-child(odd) { border-left: 1.5px solid rgba(230, 193, 119, .6) !important; }
+#c-more .x-plan > li:nth-child(-n+2) { border-bottom: 1.5px solid rgba(230, 193, 119, .6) !important; }
+#c-more .x-plan > li::after { content: ""; position: absolute; background: #2A1F10; }
+#c-more .x-plan > li:nth-child(1)::after { left: -2px; top: 40%; width: 3px; height: 22px; }
+#c-more .x-plan > li:nth-child(2)::after { bottom: -2px; left: 38%; width: 22px; height: 3px; }
+#c-more .x-plan > li:nth-child(3)::after { left: -2px; top: 40%; width: 3px; height: 22px; }
+#c-more .x-plan > li:nth-child(4)::after { display: none; }
+#c-more .x-plan .mx-ic { width: 34px !important; height: 34px !important; margin: 0 !important; }
+#c-more .x-plan b { font-size: 12.5px !important; line-height: 1.35 !important; margin: 0 !important; }
+#c-more .x-plan small { font-size: 10px !important; line-height: 1.55 !important; }
+#c-more .x-plan .rm-n { position: absolute; top: 6px; right: 8px; color: rgba(230, 193, 119, .6); font-size: 10px; font-style: normal; font-weight: 900; }
+#c-more .x-plan .pl-walk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#c-more .x-plan .pl-path { fill: none; stroke: #E6C177; stroke-width: 1.3; stroke-dasharray: .012 .014; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity .8s ease 1.4s; }
+#c-more .x-plan.in .pl-path { opacity: .9; }
+#c-more .x-plan .pl-dot { fill: #F4DFAE; opacity: 0; transition: opacity .5s ease 1.8s; }
+#c-more .x-plan.in .pl-dot { opacity: 1; }
+#c-more .x-plan .pl-door { position: absolute; bottom: -19px; right: 25%; transform: translateX(50%); padding: 1px 8px; border-radius: 999px; background: #E6C177; color: #2F2414; font-size: 9.5px; font-weight: 900; }
+#c-more .x-shd { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; margin: 0 !important; padding: 0 !important; }
+
+
+/* ← من الهاتف: جائزة بلعرب/touches.css 767–812 */
+/* ===== مخطط المعرض: المسار خارج الجدران لا يمر على الكلام، والغرف تُضاء تباعًا ===== */
+#c-more .x-plan { margin: 16px 10px 30px !important; }
+#c-more .x-plan .pl-path { stroke-width: 1.5; }
+#c-more .x-plan .pl-dot { r: 2.6; filter: drop-shadow(0 0 3px #F4DFAE); }
+#c-more .x-plan > li { transition: opacity .5s ease, background .6s ease !important; }
+#c-more .x-plan > li.lit { background: radial-gradient(70% 70% at 50% 45%, rgba(230, 193, 119, .2), transparent 75%) !important; }
+#c-more .x-plan > li.lit .mx-ic { box-shadow: 0 0 0 4px rgba(230, 193, 119, .25), 0 0 18px rgba(230, 193, 119, .5) !important; }
+#c-more .x-plan .pl-door { bottom: -24px; }
+
+/* ===== تذكرة أوساكا: كعب بطاقة صعود + ختم + قائمة ركاب ===== */
+#c-more .x-tk2 .x-stub { position: relative; display: grid; grid-template-columns: 1fr 30px; gap: 10px; margin: 20px 0 14px; padding: 12px 12px 12px 10px; border-radius: 14px; background: linear-gradient(135deg, #2F2414, #4A3820); box-shadow: inset 0 0 0 1px rgba(230, 193, 119, .3); }
+#c-more .x-tk2 .x-stub::before { content: ""; position: absolute; top: -11px; left: -14px; right: -14px; border-top: 2px dashed rgba(198, 161, 90, .55); }
+#c-more .x-tk2 .x-stub .mx-route { grid-template-columns: 1fr 1fr !important; gap: 0 !important; margin: 0 !important; padding: 0 !important; background: none !important; border-radius: 0 !important; }
+#c-more .x-tk2 .x-stub .mx-route::before { display: none !important; }
+#c-more .x-tk2 .x-stub .mx-route li { justify-items: start !important; padding: 7px 8px !important; border-left: 0 !important; text-align: right !important; }
+#c-more .x-tk2 .x-stub .mx-route li:nth-child(odd) { border-left: 1px dashed rgba(230, 193, 119, .25) !important; }
+#c-more .x-tk2 .x-stub .mx-route li:nth-child(-n+2) { border-bottom: 1px dashed rgba(230, 193, 119, .25) !important; }
+#c-more .x-tk2 .x-stub .mx-route span { order: -1; color: rgba(230, 193, 119, .65) !important; font-size: 9px !important; font-weight: 800; letter-spacing: .3px; }
+#c-more .x-tk2 .x-stub .mx-route b { color: #FFF6E2 !important; font-size: 16px !important; }
+#c-more .x-tk2 .x-bc { align-self: stretch; border-radius: 3px; background: repeating-linear-gradient(180deg, #F4DFAE 0 2px, transparent 2px 4px, #F4DFAE 4px 5px, transparent 5px 8px, #F4DFAE 8px 11px, transparent 11px 13px); opacity: .85; }
+/* ختم الجواز */
+#c-more .x-tk2 .x-stamp { position: absolute; left: 34px; bottom: -26px; width: 92px; height: 92px; display: grid; place-items: center; color: #C0463D; pointer-events: none; opacity: 0; transform: scale(2.2) rotate(-40deg); }
+#c-more .x-tk2.st-in .x-stamp { animation: xStamp .55s cubic-bezier(.3, 1.4, .5, 1) .4s forwards; }
+@keyframes xStamp { 70% { opacity: .95; transform: scale(.92) rotate(-14deg); } to { opacity: .88; transform: scale(1) rotate(-14deg); } }
+#c-more .x-tk2 .x-stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#c-more .x-tk2 .x-stamp circle { fill: rgba(255, 250, 240, .06); stroke: currentColor; stroke-width: 2; }
+#c-more .x-tk2 .x-stamp circle + circle { fill: none; stroke-width: 1.2; stroke-dasharray: 3 2; }
+#c-more .x-tk2 .x-stamp text { fill: currentColor; font-size: 9.5px; font-weight: 900; }
+#c-more .x-tk2 .x-stamp b { position: relative; color: currentColor; font-size: 16px; font-weight: 900; transform: rotate(0deg); }
+/* قائمة الركاب */
+#c-more .x-tk2 .mx-team { margin: 4px 0 10px !important; }
+#c-more .x-tk2 .mx-team ul { display: grid !important; gap: 6px !important; }
+#c-more .x-tk2 .mx-team li { display: flex !important; align-items: center; gap: 9px; padding: 6px 8px !important; border-radius: 12px !important; background: #F7F0E1 !important; font-size: 12.5px !important; }
+#c-more .x-tk2 .mx-team li i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #E6C177, #8E6A2C); color: #fff; font-size: 13px; font-style: normal; font-weight: 900; }
+#c-more .x-tk2 .x-stamp { left: 6px; bottom: -84px; width: 84px; height: 84px; z-index: 2; }
+#c-more .x-tk2 .x-stamp text { font-size: 8.5px; letter-spacing: 0; }
+#c-more .x-tk2 .mx-team-h { padding-left: 96px; }
+#c-more .x-tk2 .mx-team { min-height: 0; }
+#c-more .x-tk2 .mx-team ul { margin-left: 0 !important; }
+
+
+/* ← من الهاتف: جائزة بلعرب/touches.css 827–888 */
+/* ===== بطاقتا الدورتين: عنوان، وصف، ومسار التحكيم ← التتويج ← التنفيذ ===== */
+#c-cycles .cz-head { padding: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; }
+#c-cycles .x-shd { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; margin: 0 !important; padding: 0 !important; }
+#c-cycles .x-ci { margin: 14px 0 6px; padding: 18px 16px 16px; border-radius: 20px; background: #FFFDF8; box-shadow: 0 16px 28px -22px rgba(60, 40, 10, .8), inset 0 0 0 1px rgba(198, 161, 90, .28); text-align: right; }
+#c-cycles .x-ci .ci-t { margin: 0; color: #2F2414; font-size: 19px; font-weight: 900; line-height: 1.4; }
+#c-cycles .x-ci .ci-sw { display: block; width: 0; height: 3px; margin: 7px 0 10px; border-radius: 3px; background: linear-gradient(270deg, #E6C177, #8E6A2C, transparent); transition: width 1s ease .2s; }
+#c-cycles .x-ci.in .ci-sw { width: 90px; }
+#c-cycles .x-ci .ci-b { margin: 0 0 16px; color: #5E5038; font-size: 12.5px; line-height: 1.9; }
+#c-cycles .x-ci .ci-f { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
+#c-cycles .x-ci .ci-f::before { content: ""; position: absolute; top: 21px; right: 16%; left: 16%; height: 0; border-top: 2px dashed rgba(198, 161, 90, .6); transform: scaleX(0); transform-origin: right; transition: transform 1.2s ease .3s; }
+#c-cycles .x-ci.in .ci-f::before { transform: none; }
+#c-cycles .x-ci .ci-f li { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; margin: 0; padding: 0; text-align: center; opacity: 0; transform: translateY(10px); transition: all .5s ease calc(.3s + var(--i) * .35s); }
+#c-cycles .x-ci.in .ci-f li { opacity: 1; transform: none; }
+#c-cycles .x-ci .ci-f li::before { display: none; }
+#c-cycles .x-ci .ci-ic { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 4px; border-radius: 50%; background: linear-gradient(135deg, #F4DFAE, #C6A15A); color: #2F2414; box-shadow: 0 0 0 4px #FFFDF8, 0 8px 14px -8px rgba(120, 85, 25, .8); }
+#c-cycles .x-ci .ci-ic svg { width: 20px; height: 20px; }
+#c-cycles .x-ci .ci-f li:last-child .ci-ic { background: linear-gradient(135deg, #2F2414, #5A4423); color: #F4DFAE; }
+#c-cycles .x-ci .ci-f small { color: #8E6A2C; font-size: 10px; font-weight: 800; }
+#c-cycles .x-ci .ci-f b { color: #2F2414; font-size: 11.5px; font-weight: 900; line-height: 1.45; }
+.x-bwc .bw-dust i { background: radial-gradient(circle, #FFF8E0 0 35%, rgba(244, 223, 174, .75) 55%, transparent 72%); box-shadow: 0 0 6px rgba(244, 223, 174, .7); }
+@keyframes xDust { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 12% { opacity: 1; } 75% { opacity: .7; } 100% { opacity: 0; transform: translate(var(--dx), -240px) scale(1); } }
+#c-word .x-bwc .bw-dust i { animation: xDust var(--d) linear var(--dl) infinite !important; }
+
+/* ===== «عن الجائزة»: معادلة الجائزة (بدل المجسّم) ===== */
+#c-about .ax-txt h3 { margin-bottom: 4px !important; }
+.x-eq { margin: 12px 0 16px; text-align: center; direction: rtl; }
+.x-eq .eq-top { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 12px; color: #8E6A2C; font-size: 12px; font-weight: 800; }
+.x-eq .eq-top i { color: #C6A15A; font-style: normal; }
+.x-eq .eq-in { display: grid; grid-template-columns: 1fr 14px 1fr 14px 1fr; align-items: stretch; }
+.x-eq .eq-t { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 12px 6px 11px; border-radius: 16px; background: #fff; box-shadow: 0 12px 20px -16px rgba(60, 40, 10, .7), inset 0 0 0 1px rgba(198, 161, 90, .28);
+  opacity: 0; transform: translateY(-14px); transition: opacity .5s ease calc(var(--i) * .2s), transform .6s cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * .2s); }
+.x-eq.in .eq-t { opacity: 1; transform: none; }
+.x-eq .eq-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #F4DFAE, #C6A15A); color: #2F2414; }
+.x-eq .eq-ic svg { width: 19px; height: 19px; }
+.x-eq .eq-t b { color: #2F2414; font-size: 12.5px; font-weight: 900; line-height: 1.3; }
+.x-eq .eq-t small { color: #6B5D45; font-size: 10px; line-height: 1.5; }
+.x-eq .eq-op { align-self: center; color: #C6A15A; font-size: 20px; font-style: normal; font-weight: 900; line-height: 1; transform: scale(0); transition: transform .4s cubic-bezier(.3, 1.8, .5, 1) calc(.5s + var(--i) * .2s); }
+.x-eq.in .eq-op { transform: none; }
+.x-eq .eq-eq { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 8px 0; }
+.x-eq .eq-eq i { flex: 1; max-width: 110px; height: 1.5px; background: linear-gradient(90deg, transparent, #C6A15A); transform: scaleX(0); transition: transform .6s ease 1s; }
+.x-eq .eq-eq i:last-child { background: linear-gradient(270deg, transparent, #C6A15A); }
+.x-eq.in .eq-eq i { transform: none; }
+.x-eq .eq-eq b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #2F2414; color: #E6C177; font-size: 20px; font-weight: 900; line-height: 1; transform: scale(0) rotate(-90deg); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1) 1s; }
+.x-eq.in .eq-eq b { transform: none; }
+.x-eq .eq-out { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; text-align: right; background: linear-gradient(135deg, #3A2C17, #1C140A); box-shadow: 0 16px 26px -18px rgba(30, 20, 5, .9), inset 0 0 0 1px rgba(230, 193, 119, .3);
+  opacity: 0; transform: scale(.94); transition: opacity .6s ease 1.25s, transform .7s cubic-bezier(.3, 1.4, .5, 1) 1.25s; }
+.x-eq.in .eq-out { opacity: 1; transform: none; }
+.x-eq .eq-out::after { content: ""; position: absolute; top: 0; bottom: 0; width: 60px; left: -80px; background: linear-gradient(90deg, transparent, rgba(255, 236, 190, .18), transparent); transform: skewX(-18deg); animation: xEqShine 4s ease-in-out 2.2s infinite; }
+@keyframes xEqShine { 0%, 60% { left: -80px; } 100% { left: calc(100% + 80px); } }
+.x-eq .eq-out .eq-ic { flex: none; width: 46px; height: 46px; }
+.x-eq .eq-out .eq-ic svg { width: 23px; height: 23px; }
+.x-eq .eq-out b { display: block; color: #F4DFAE; font-size: 15px; font-weight: 900; line-height: 1.4; }
+.x-eq .eq-out small { display: block; color: rgba(255, 246, 226, .82); font-size: 11.5px; line-height: 1.6; }
+.x-eq .eq-ft { margin: 12px 0 0; color: #6B5D45; font-size: 11.5px; line-height: 1.7; opacity: 0; transition: opacity .6s ease 1.7s; }
+.x-eq.in .eq-ft { opacity: 1; }
+
+
+/* ← من الهاتف: جائزة بلعرب/touches.css 907–954 */
+/* ===== صور المشاريع: بطاقات متراصّة ===== */
+#c-about .ax-arch.x-gone { display: none !important; }
+.x-dk { margin: 6px 0 14px; direction: rtl; }
+.x-dk .dk-st { position: relative; height: 0; padding-bottom: calc(62.5% + 26px); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.x-dk .dk-c { position: absolute; left: 6px; right: 6px; top: 0; margin: 0; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: #2F2414; border: 5px solid #fff; box-shadow: 0 16px 26px -18px rgba(40, 28, 10, .9); transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .4s ease; }
+.x-dk .dk-c img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.x-dk .dk-c.fly { transform: translateX(-125%) rotate(-14deg) !important; transition: transform .42s cubic-bezier(.5, 0, .75, .4); }
+.x-dk .dk-c figcaption { position: absolute; inset: auto 0 0; display: grid; gap: 1px; padding: 30px 12px 9px; background: linear-gradient(0deg, rgba(20, 14, 4, .88), transparent); color: #fff; text-align: right; opacity: 0; transition: opacity .4s ease .2s; }
+.x-dk .dk-c.top figcaption { opacity: 1; }
+.x-dk .dk-c.top img { animation: xDkKen 4s ease-out forwards; }
+@keyframes xDkKen { from { transform: scale(1.06); } to { transform: scale(1); } }
+.x-dk figcaption small { color: #E6C177; font-size: 10px; font-weight: 800; }
+.x-dk figcaption b { font-size: 16px; font-weight: 900; line-height: 1.35; }
+.x-dk figcaption span { color: rgba(255, 255, 255, .82); font-size: 10.5px; line-height: 1.5; }
+.x-dk .dk-nav { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.x-dk .dk-nav span { padding: 4px 11px; border-radius: 999px; background: #F4ECDC; color: #8B7B5E; font-size: 11px; font-weight: 800; transition: background .4s ease, color .4s ease; }
+.x-dk .dk-nav span.on { background: #2F2414; color: #F4DFAE; }
+.x-dk .dk-n { margin-right: auto; color: #8E6A2C; font-size: 11px; font-style: normal; font-weight: 900; }
+
+/* ===== العناوين الفرعية: تنسيق موحّد بشارة من الشعار وخط ذهبي يُرسم ===== */
+.x-ft.x-noh { margin-top: 8px !important; }
+.x-ft.x-noh .ft-hd { display: none !important; }
+#main .x-hd { position: relative; display: flex !important; align-items: center; gap: 9px; margin: 26px 0 14px !important; padding: 0 !important; border: 0 !important; background: none !important; text-align: right; }
+#main .x-hd::before, #main .x-hd::after { display: none !important; content: none !important; }
+#main .x-hd > span { position: relative; display: grid !important; gap: 0; margin: 0 !important; padding: 0 !important; background: none !important; color: #2F2414 !important; font-size: 18px !important; font-weight: 900 !important; line-height: 1.3 !important; white-space: nowrap; }
+#main .x-hd > span::before, #main .x-hd > span::after { display: none !important; }
+#main .x-hd > span em { color: #8E6A2C; font-size: 11.5px; font-style: normal; font-weight: 800; line-height: 1.5; }
+#main .x-hd > small { display: none !important; }
+#main .x-hd .x-hm { flex: none; width: 30px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath d='M1 19a6 6 0 0 1 12 0z' fill='%23C6A15A'/%3E%3Crect x='14.5' y='5' width='3.5' height='14' rx='.5' fill='%23C6A15A'/%3E%3Cpath d='M20 19l4.5-9 4.5 9z' fill='%238E6A2C'/%3E%3C/svg%3E") center / contain no-repeat; transform: scale(.4) translateY(6px); opacity: 0; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .4s ease; }
+#main .x-hd.x-hv .x-hm { transform: none; opacity: 1; }
+#main .x-hd .x-hl { position: relative; flex: 1; height: 1.5px; margin-top: 2px; background: linear-gradient(270deg, #C6A15A, rgba(198, 161, 90, .15)); transform: scaleX(0); transform-origin: right; transition: transform .9s cubic-bezier(.4, 0, .2, 1) .2s; }
+#main .x-hd .x-hl::after { content: ""; position: absolute; left: -3px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; background: #C6A15A; transform: rotate(45deg); }
+#main .x-hd.x-hv .x-hl { transform: none; }
+/* العناوين الرئيسية للأقسام: خط ذهبي يلمع */
+#main .c-head { position: relative; }
+#main .c-head::after { background: linear-gradient(270deg, #C6A15A, #F4DFAE 40%, #C6A15A 60%, rgba(198, 161, 90, .2)) 0 0 / 250% 100% !important; animation: xHeadLine 5s ease-in-out infinite; }
+@keyframes xHeadLine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+.x-ft.x-noh { margin-top: 0 !important; } #main .x-h-ft { margin-bottom: 12px !important; }
+.x-ft.x-noh { margin-top: -24px !important; }
+/* المسافة بين كل عنوان فرعي وصندوقه = ١٤ بكسل كما في «أهداف الجائزة» */
+.x-ft.x-noh { margin-top: -32px !important; }
+#c-cycles .x-hd { margin-bottom: -8px !important; }
+
+/* ===== تنسيق الكمبيوتر (فوق المنقول) ===== */
+/* ===== كلمة سموّه: الخلفية وحركة الشعار من الهاتف، وتنسيق العرض كما هو ===== */
+#c-word .w-stage { isolation: isolate; }
+#c-word .xw-dust { position: absolute; left: 9%; right: 9%; top: 19%; bottom: 32%; z-index: 2; overflow: hidden; pointer-events: none; border-radius: 999px 999px 0 0; }
+#c-word .xw-dust i { position: absolute; bottom: -10px; background: #F4DFAE; opacity: 0; animation: xwMark var(--d) linear var(--dl) infinite; }
+#c-word .xw-dust i.ar { width: var(--s); height: calc(var(--s) / 2); border-radius: 999px 999px 0 0; }
+#c-word .xw-dust i.br { width: calc(var(--s) * .38); height: calc(var(--s) * 1.3); border-radius: 1px; }
+#c-word .xw-dust i.tr { width: var(--s); height: calc(var(--s) * .9); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+#c-word .xw-dust i.bk { width: calc(var(--s) * .85); height: calc(var(--s) * .85); border-radius: 0 0 0 calc(var(--s) * .5); }
+@keyframes xwMark { 0% { opacity: 0; transform: translate(0, 0) rotate(0deg); } 15% { opacity: .22; } 80% { opacity: .22; } 100% { opacity: 0; transform: translate(var(--dx), -220px) rotate(var(--r)); } }
+/* الشعار الصغير يدور على حافة القوس */
+#c-word .xw-key { position: absolute; top: 0; left: 0; z-index: 3; display: grid; place-items: center; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #FFFDF8;
+  box-shadow: 0 0 0 2px #C6A15A, 0 6px 12px -6px rgba(80, 55, 15, .7); offset-rotate: 0deg; animation: xwOrbit 10s ease-in-out infinite alternate; animation-play-state: paused; pointer-events: none; }
+#c-word .w-stage.xw-in .xw-key { animation-play-state: running; }
+#c-word .xw-key::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px dashed rgba(198, 161, 90, .7); animation: xwSpin 9s linear infinite; }
+#c-word .xw-key img { width: 21px; height: 21px; object-fit: contain; }
+@keyframes xwOrbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes xwSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #c-word .xw-key { animation: none; offset-distance: 50%; } }
+
+/* ===== «عن الجائزة»: المعادلة بدل الفقرة (الفقرة تبقى لقارئات الشاشة) ===== */
+#c-about .ax-txt > p.x-off { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
+
+/* ===== جناح أوساكا (التذكرة) بتنسيق عرضي: الصورة يسارًا بطول البطاقة، والتذكرة وتفاصيلها يمينًا ===== */
+#c-more .mx-expo.x-tk { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) !important; grid-template-rows: auto 1fr !important; align-items: stretch; overflow: hidden; }
+#c-more .mx-expo.x-tk > .x-tk-hd { grid-column: 1; grid-row: 1; }
+#c-more .mx-expo.x-tk > .mx-ex-body { grid-column: 1; grid-row: 2; }
+#c-more .mx-expo.x-tk > .mx-ex-media { grid-column: 2; grid-row: 1 / span 2; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; inset: auto !important; height: auto !important; min-height: 100%; }
+#c-more .mx-expo.x-tk > .mx-ex-media img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+#c-more .mx-expo.x-tk > .mx-ex-media { overflow: hidden; justify-self: stretch; }
+#c-more .mx-expo.x-tk > .mx-ex-media > .cz-img { display: block; width: 100% !important; height: 100% !important; }
+#c-more .mx-expo.x-tk > .mx-ex-media > .x-ex-ov { width: auto !important; left: 0 !important; right: 0 !important; }
+
+/* ===== (٢٩ نوفمبر · ملاحظات بلعرب) ===== */
+/* «معلم حقيقي على أرض عُمان» مقابل مربع الأرقام على نفس الخط: سطر الإطلاق فوق المعادلة، والعمودان يلتقيان من الأسفل */
+#c-about .x-eq { display: flex !important; flex-direction: column; }
+#c-about .x-eq .eq-ft { order: -1; margin: 0 0 10px !important; }
+#c-about .x-eq .eq-out { min-height: 78px; box-sizing: border-box; margin-bottom: 0 !important; }
+
+/* «أهداف الجائزة» و«ما يميّز الجائزة» في سطر واحد (touches.js يجمعهما)، والتفاصيل أكبر */
+#c-about .xd-gf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 26px; align-items: start; margin: 0 0 34px; }
+#c-about .xd-gf > * { min-width: 0; margin-top: 0 !important; }
+#c-about .xd-gf .ax-block { margin: 0 !important; }
+#c-about .xd-gf .x-sh { zoom: 1.12; }
+#c-about .xd-gf { align-items: stretch !important; }
+#c-about .xd-gf > .ax-block, #c-about .xd-gf > .xd-gf-ft { display: flex !important; flex-direction: column; }
+#c-about .xd-gf > .ax-block > h4, #c-about .xd-gf > .xd-gf-ft > h4 { flex: none; margin: 0 0 14px !important; }
+#c-about .xd-gf .x-sh, #c-about .xd-gf .x-ft { flex: 1 1 auto; margin: 0 !important; }
+#c-about .xd-gf .x-sh { display: flex !important; flex-direction: column; }
+#c-about .xd-gf .x-sh .sh-stage { flex: 1 1 auto; height: auto !important; min-height: 190px; }
+#c-about .xd-gf .x-sh .sh-s { height: auto !important; }
+#c-about .xd-gf .x-ft { zoom: 1.05; }
+
+/* الدورتان: الوصف والتحكيم بخط أكبر */
+#c-cycles .x-ci .ci-b { font-size: 16.5px !important; line-height: 1.9 !important; }
+#c-cycles .x-ci .ci-f small { font-size: 13px !important; }
+#c-cycles .x-ci .ci-f b { font-size: 15px !important; line-height: 1.5 !important; }
+
+/* الفائزون (الدورتان): رقم المركز وتفاصيل البطاقة أكبر */
+#c-cycles .cz-panel > .cz-wins > .cz-w .cz-medal b { width: 46px !important; height: 46px !important; font-size: 19px !important; line-height: 46px !important; }
+#c-cycles .cz-panel > .cz-wins > .cz-w .cz-body h4 { font-size: 17px !important; line-height: 1.6 !important; }
+#c-cycles .cz-panel > .cz-wins > .cz-w .cz-body .cz-more, #c-cycles .cz-panel > .cz-wins > .cz-w .cz-body a, #c-cycles .cz-panel > .cz-wins > .cz-w .cz-body [class*="go"] { font-size: 14.5px !important; }
+
+/* «ما بعد الدورتين»: الكلام يمينًا والرسم البياني يسارًا */
+#c-more .mx { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important; column-gap: 34px !important; align-items: center; }
+#c-more .mx > .mx-lead { grid-column: 1 !important; grid-row: 1 !important; max-width: none !important; margin: 0 !important; font-size: 19px !important; line-height: 2 !important; }
+#c-more .mx > .x-stairs { grid-column: 2 !important; grid-row: 1 !important; margin: 0 !important; }
+#c-more .mx > article { grid-column: 1 / -1 !important; }
+
+/* صفحة الفائز (الدورتان): نافذة في الوسط بعمودين — الصورة يسارًا بطول النافذة والتفاصيل يمينًا — بلا تمرير،
+   و✕ للإغلاق، والضغط خارجها يغلقها (الخلفية المعتمة طبقة حقيقية تحت النافذة: touches.js) */
+.x-pv { inset: 50% auto auto 50% !important; width: min(1080px, 92vw) !important; height: auto !important; max-height: 88vh !important; overflow: hidden !important;
+  display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto auto auto auto 1fr auto; column-gap: 0;
+  border-radius: 26px; background: #FBF7EE !important; transform: translate(-50%, -50%) !important; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); }
+.x-pv.out { transform: translate(-50%, calc(-50% + 18px)) !important; }
+.x-pv > .pv-bar { grid-column: 1; grid-row: 1; position: static !important; padding: 14px 22px 6px !important; background: none !important; box-shadow: none !important; }
+.x-pv > .pv-hero { grid-column: 2; grid-row: 1 / -1; height: auto !important; min-height: 100%; border-radius: 0 !important; }
+.x-pv > .pv-hero .pv-im { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+.x-pv > .pv-stats { grid-column: 1; grid-row: 2; margin: 4px 22px 0 !important; gap: 8px !important; }
+.x-pv > .pv-stats > div { padding: 8px 6px !important; min-height: 0 !important; }
+.x-pv > .pv-team { grid-column: 1; grid-row: 3; margin: 12px 22px 0 !important; }
+.x-pv > .pv-why { grid-column: 1; grid-row: 4; margin: 10px 22px 0 !important; }
+.x-pv > .pv-src { grid-column: 1; grid-row: 6; margin: 8px 22px 16px !important; }
+.x-pv > .pv-sec h4 { margin-bottom: 6px !important; }
+.x-pv .pv-team li { padding-top: 6px !important; padding-bottom: 6px !important; min-height: 0 !important; }
+.x-pv .pv-why li p { font-size: 14px !important; line-height: 1.7 !important; }
+/* ✕ بدل سهم الرجوع */
+.x-pv .pv-back { font-size: 0 !important; }
+.x-pv .pv-back::before { content: "✕"; font-size: 17px; line-height: 1; }
+/* الخلفية المعتمة: الضغط عليها يغلق النافذة */
+.xd-pv-bd { position: fixed; inset: 0; z-index: 9998; background: rgba(30, 20, 8, .55); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; cursor: pointer; }
+.xd-pv-bd.on { opacity: 1; visibility: visible; }
+#c-about .xd-gf .x-ft.x-noh { margin-top: 0 !important; position: relative; top: 0 !important; }
+/* «معلم حقيقي»: بلا تحريك أو تصغير عند الظهور (يبقى التلاشي) فيبقى على خط مربع الأرقام دائمًا */
+#c-about .x-eq, #c-about .x-eq .eq-out, #c-about .ax-fig, #c-about .ax-stat { transform: none !important; translate: none !important; scale: none !important; }
+
+/* (٢٩ نوفمبر) كلمة سموّه: الخلفية الخضراء فوق رأسه والإطار أوسع يضم جسمه؛ الشعار يتحرك ذهابًا وإيابًا داخل الإطار الغامق خلفه،
+   وأجزاء من الشعار تتطاير خلف ظهره من الأسفل إلى الأعلى وتختفي (شفافية ١٠٪) */
+#c-word .w-stage::before, #c-word .w-stage::after { left: -14px !important; right: -14px !important; top: -40px !important; bottom: 0 !important; border-radius: 999px 999px 0 0 !important; }
+#c-word .w-stage::before { background: radial-gradient(70% 45% at 50% 26%, rgba(255, 236, 190, .28), transparent 72%), linear-gradient(180deg, #0B4E54, #06353A 62%, #042A2E) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(233, 207, 150, .55), inset 0 0 0 9px rgba(4, 42, 46, .9), inset 0 0 0 10px rgba(233, 207, 150, .25), 0 24px 46px -26px rgba(4, 42, 46, .8) !important; }
+#c-word .w-stage > svg.w-img { position: relative; z-index: 2; }
+#c-word .xw-dust { left: -14px !important; right: -14px !important; top: -40px !important; bottom: 0 !important; z-index: 1 !important; border-radius: 999px 999px 0 0 !important; }
+#c-word .xw-dust i { background: #F4DFAE !important; animation-name: xwRise !important; }
+@keyframes xwRise { 0% { opacity: 0; transform: translate(0, 0) rotate(0deg); } 18% { opacity: .1; } 75% { opacity: .1; } 100% { opacity: 0; transform: translate(var(--dx), -380px) rotate(var(--r)); } }
+#c-word .xw-key { z-index: 1 !important; width: 40px !important; height: 40px !important; margin: -20px 0 0 -20px !important; animation-duration: 12s !important; }
+#c-word .xw-key img { width: 25px !important; height: 25px !important; }
+#c-word .w-line { z-index: 3; }
+/* الموقع يوقف كل الحركات داخل الكلمة ([data-bf] .c-word * { animation: none !important }): نعيد حركة الشعار والأجزاء صراحةً */
+#c-word .w-stage .xw-key { animation: xwOrbit 12s ease-in-out infinite alternate !important; animation-play-state: paused !important; }
+#c-word .w-stage.xw-in .xw-key { animation-play-state: running !important; }
+#c-word .w-stage .xw-key::after { animation: xwSpin 9s linear infinite !important; }
+#c-word .w-stage .xw-dust i { animation: xwRise var(--d) linear var(--dl) infinite !important; }
+@media (prefers-reduced-motion: reduce) { #c-word .w-stage .xw-key, #c-word .w-stage .xw-key::after, #c-word .w-stage .xw-dust i { animation: none !important; } #c-word .w-stage .xw-key { offset-distance: 50%; } }
+/* القوس أعلى من الصورة بـ٤٠ بكسل: مسافة فوقه حتى لا يقصّه حدّ القسم */
+#c-word .w-stage { margin-top: 52px !important; }
+/* (٣٠ نوفمبر) الشعار يدور حول الإطار من الخارج بحركة ناعمة منتظمة (بلا الحلقة المنقّطة الدوّارة) */
+#c-word .w-stage { clip-path: inset(-60% -40% 0) !important; margin-top: 84px !important; }
+#c-word .w-stage .xw-key { z-index: 4 !important; animation: xwOrbit 16s cubic-bezier(.45, 0, .55, 1) infinite alternate !important; animation-play-state: paused !important;
+  box-shadow: 0 0 0 2px #C6A15A, 0 0 0 6px rgba(198, 161, 90, .18), 0 8px 16px -8px rgba(80, 55, 15, .7) !important; }
+#c-word .w-stage.xw-in .xw-key { animation-play-state: running !important; }
+#c-word .w-stage .xw-key::after { display: none !important; animation: none !important; }
+#c-word .w-stage .xw-key { margin: 0 !important; offset-anchor: 50% 50% !important; }  /* مركز الشعار على المسار نفسه */
+
