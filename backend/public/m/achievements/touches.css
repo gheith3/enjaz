@@ -55,3 +55,33 @@
   .ach.t-show { transition: none !important; }
   .ach-img.t-loading { filter: none !important; opacity: 1 !important; animation: none !important; }
 }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — مستطيل البحث: عند الضغط عليه لا يظهر المربع الذهبي حوله؛ يبقى بشكله البيضاوي بحدّ ذهبي رفيع ووهج ناعم */
+@media (max-width: 760px) {
+  .ah2-search input[type="search"], .ah2-search input[type="search"]:focus, .ah2-search input[type="search"]:focus-visible {
+    -webkit-appearance: none; appearance: none; outline: none !important; -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 0 12px rgba(246, 227, 180, .35) !important; border-color: rgba(217, 178, 98, .9) !important; animation: none !important;
+  }
+  .ah2-search, .ah2-search:focus-within { outline: none !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
+}
+
+/* ٣٠ نوفمبر ٢٠٢٦ — «الرياضة»: شعارات الاتحادات كانت تظهر بتموّج (كل شعار يصعد بتأخير مختلف). الآن تظهر اللوحة كاملة بشعاراتها
+   دفعة واحدة بتلاشٍ هادئ، بلا حركة لكل شعار */
+@media (max-width: 760px) {
+  .fed-panel .fed, .fed-panel.open .fed, .fed-panel.x-panel .fed { animation: none !important; transform: none !important; opacity: 1 !important; transition: none !important; }
+  .fed-panel.open .fed-inner { animation: x-fed-calm .3s ease-out both !important; }
+  .fed-panel .fed img { transform: none !important; transition: none !important; }
+}
+@keyframes x-fed-calm { from { opacity: 0; } to { opacity: 1; } }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — عند الرجوع إلى القائمة (touches.js يضيف ‎html.x-back لثانيتين): كل شيء في مكانه فورًا، بلا حركات دخول */
+@media (max-width: 760px) {
+  html.x-back :is(.ah2-tile, .ah2-title, .ah2-sub, .ah2-search, .ach, [data-results] > *, .honor-card, .res-count, .fed-panel .fed-inner),
+  html.x-back :is(.ah2-tile, .ach, .honor-card) img { animation: none !important; transition: none !important; opacity: 1 !important; filter: none !important; }
+  html.x-back .ach, html.x-back [data-results] > * { transform: none !important; }
+}
+/* (٣٠ نوفمبر) ولأن هذا الملف يُحمَّل مع الصفحة نفسها (قبل touches.js): بطاقات الإنجازات على الهاتف ثابتة دائمًا، بلا حركة صعود
+   تُعاد عند كل رجوع إلى القائمة أو تبديل قسم، فلا يومض المكان قبل ظهور الصور */
+@media (max-width: 760px) {
+  [data-results].x-swap > *, [data-results] > .ach, .ach.t-pre, .ach.t-show { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+}

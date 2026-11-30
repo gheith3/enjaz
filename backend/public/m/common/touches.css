@@ -35,3 +35,14 @@
   :root, body { font-variation-settings: "slnt" 0 !important; font-synthesis: weight !important; font-style: normal; }
   em, i, cite, address, q, blockquote, dfn, var { font-style: normal; }
 }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — البنر السفلي (الهاتف، كل الصفحات): كلمات الأقسام بخط عريض */
+@media (max-width: 760px) {
+  .footer-navigation a, .site-footer nav a, footer nav a { font-weight: 800 !important; }
+}
+
+/* ٣٠ نوفمبر ٢٠٢٦ — (الهاتف، كل الصفحات) أقسام القائمة المنسدلة (☰) بخط عريض، واسم القسم بجانب الشعار في الرأس بخط عريض دائمًا */
+@media (max-width: 760px) {
+  .menu nav a, .menu nav a *, #menu nav a { font-weight: 800 !important; }
+  .site-header .brand .crumb { font-weight: 800 !important; }
+}

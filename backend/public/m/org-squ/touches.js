@@ -51,34 +51,37 @@
   }
 })();
 
-/* ===== «محطات» رحلة عبر الزمن (٢٦ نوفمبر): صورة المحطة وسنتها، عنوانها تحتها، وشريط ثمانية محطات متعرّج بخط ذهبي.
+/* (٣٠ نوفمبر) أربع عشرة محطة بصورها وتواريخها، كما في الكمبيوتر (الصور: الجامعات/صور/squ-ms-*).
+   ===== «محطات» رحلة عبر الزمن (٢٦ نوفمبر): صورة المحطة وسنتها، عنوانها تحتها، وشريط ثمانية محطات متعرّج بخط ذهبي.
    الصور من مكتبة الجامعة نفسها (window.INJAZ_LIBRARY) بالعنوان، والفيديو بصورة يوتيوب المصغّرة ويفتح عند لمس الصورة.
    عند النقل إلى الموقع: تصبح المحطات سجلات في لوحة التحكم (السنة، العنوان، الوصف، الوسم، صورة أو فيديو). ===== */
 (function () {
   if (!matchMedia('(max-width: 760px)').matches) return;
   var ar = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+  var IMG = '/m/img/universities/squ-ms-';
   var ST = [
-    { y: 1980, tag: 'الوعد', t: 'وعدٌ من السلطان قابوس', s: 'في العيد الوطني العاشر: جامعةٌ لأبناء عُمان', ph: 'founding-committee-1981', pos: '50% 20%' },
-    { y: 1982, tag: 'التأسيس', t: 'وضع حجر الأساس', s: 'السلطان قابوس يضع حجر الأساس ويطّلع على مجسّم الجامعة', ph: 'foundation-stone' },
-    { y: 1986, tag: 'الافتتاح', t: 'افتتاح الجامعة', s: 'المرسوم السلطاني ٩/٨٦ واستقبال أول دفعة', ph: 'campus-1986', yt: 'rO0XBmxuB-Y' },
-    { y: 1990, tag: 'التخريج', t: 'تخريج الدفعة الأولى', s: 'أول خريج يُنادى باسمه: عبدالله بن راشد العاصمي', yt: '7NiRg36UIuQ' },
-    { y: 1991, tag: 'التخريج', t: 'تخريج الدفعة الثانية', s: 'الدفعة الثانية تواصل المسيرة', yt: 'VGQX4nruv0M' },
-    { y: 2002, tag: 'زيارة سامية', t: 'زيارة السلطان قابوس', s: 'السلطان قابوس في رحاب جامعته', yt: 'udFoYH8krUE' },
-    { y: 2010, tag: 'زيارة سامية', t: 'زيارة السلطان قابوس', s: 'افتتاح المركز الثقافي للجامعة', yt: 'u24I7DQA2gU' },
-    { y: 2026, tag: 'احتفال', t: 'احتفال الجامعة', s: 'برعاية صاحب السمو السيد ذي يزن بن هيثم', yt: '1zMFFBI-c0E' }
+    { y: 1980, tag: 'الوعد السامي', t: 'الإعلان عن إنشاء الجامعة', d: '١٨ نوفمبر ١٩٨٠', s: 'أعلنها السلطان قابوس في خطاب العيد الوطني العاشر: جامعةٌ لأبناء عُمان', n: '01' },
+    { y: 1982, tag: 'التأسيس', t: 'وضع حجر الأساس', d: '٢٠ نوفمبر ١٩٨٢', s: 'السلطان قابوس يضع حجر الأساس في موقع الجامعة بالخوض', n: '02', pos: '50% 35%' },
+    { y: 1986, tag: 'مجلس الجامعة', t: 'أول اجتماع لمجلس الجامعة', d: '٢ مارس ١٩٨٦', s: 'برئاسة صاحب السمو السيد فهد بن محمود آل سعيد', n: '03' },
+    { y: 1986, tag: 'الافتتاح', t: 'افتتاح الجامعة', d: '٩ نوفمبر ١٩٨٦', s: 'السلطان قابوس يقص شريط الافتتاح الرسمي، بعد استقبال أول دفعة: ٥٥٧ طالبًا وطالبة في خمس كليات', n: '04', pos: '50% 25%', yt: 'rO0XBmxuB-Y' },
+    { y: 1986, tag: 'زيارة ملكية', t: 'زيارة الأمير تشارلز والأميرة ديانا', d: '١٢ نوفمبر ١٩٨٦', s: 'الأميرة ديانا تلتقي طالبات الجامعة بعد افتتاحها بثلاثة أيام', n: '11', pos: '50% 30%' },
+    { y: 1990, tag: 'الصحة', t: 'افتتاح مستشفى جامعة السلطان قابوس', d: '٦ فبراير ١٩٩٠', s: 'السلطان قابوس يقص شريط افتتاح المستشفى الجامعي', n: '10', pos: '50% 30%' },
+    { y: 1990, tag: 'التخريج', t: 'تخريج الدفعة الأولى', d: '٣٠ أكتوبر ١٩٩٠', s: 'السلطان قابوس يسلّم الشهادات، وأول خريج يُنادى باسمه: عبدالله بن راشد العاصمي', n: '05', pos: '50% 25%', yt: '7NiRg36UIuQ' },
+    { y: 1991, tag: 'التخريج', t: 'تخريج الدفعة الثانية', d: 'أكتوبر ١٩٩١', s: 'خريجات الدفعة الثانية في صورة جماعية', n: '06', yt: 'VGQX4nruv0M' },
+    { y: 1992, tag: 'التخريج', t: 'تخريج الدفعة الثالثة', d: '١٩٩٢', s: 'السلطان قابوس يرعى حفل تخريج الدفعة الثالثة', n: '07', pos: '50% 30%' },
+    { y: 1993, tag: 'الكليات', t: 'افتتاح مبنى كلية الآداب', d: '١٦ نوفمبر ١٩٩٣', s: 'افتتاح المبنى الجديد، وقد بدأت الدراسة في الكلية منذ ١٩٨٧', n: '08' },
+    { y: 1993, tag: 'الكليات', t: 'افتتاح مبنى كلية التجارة والاقتصاد', d: '١٦ نوفمبر ١٩٩٣', s: 'تُعرف اليوم بكلية الاقتصاد والعلوم السياسية', n: '09' },
+    { y: 2002, tag: 'زيارة سامية', t: 'زيارة السلطان قابوس للجامعة', d: '٢٠٠٢', s: 'السلطان قابوس في رحاب جامعته ولقاؤه بأسرة الجامعة', n: '12', pos: '50% 30%', yt: 'udFoYH8krUE' },
+    { y: 2010, tag: 'زيارة سامية', t: 'زيارة السلطان قابوس وافتتاح المركز الثقافي', d: '١٨ ديسمبر ٢٠١٠', s: 'السلطان قابوس يزيح الستار عن لوحة افتتاح المركز الثقافي', n: '13', pos: '50% 30%', yt: 'u24I7DQA2gU' },
+    { y: 2026, tag: 'احتفال', t: 'أربعون عامًا على افتتاح الجامعة', d: '٩ نوفمبر ٢٠٢٦', s: 'الاحتفال برعاية صاحب السمو السيد ذي يزن بن هيثم آل سعيد', n: '14', yt: '1zMFFBI-c0E' }
   ];
   var tries = 0;
   (function wait() {
     var sec = document.querySelector('.u-page #u-ms'), um = sec && sec.querySelector('.um');
     if (!um) { if (tries++ < 60) setTimeout(wait, 150); return; }
     if (sec.querySelector('.x-trip')) return;
-    var lib = (window.INJAZ_LIBRARY && window.INJAZ_LIBRARY.photos) || [];
-    ST.forEach(function (s) {
-      var p = s.ph && lib.filter(function (x) { return (x.src || '').indexOf(s.ph) >= 0; })[0];
-      s.img = p ? p.src : (s.yt ? 'https://i.ytimg.com/vi/' + s.yt + '/hqdefault.jpg' : '');
-      s.th = s.yt ? 'https://i.ytimg.com/vi/' + s.yt + '/mqdefault.jpg' : s.img;
-    });
+    ST.forEach(function (s) { s.img = IMG + s.n + '.jpg'; s.th = IMG + s.n + '-t.jpg'; });
     var odo = function (y) { return '<span class="x-tr-odo" aria-label="' + ar(y) + '">' + String(y).split('').map(function () { return '<i><b>' + '٠١٢٣٤٥٦٧٨٩'.split('').map(function (d) { return '<em>' + d + '</em>'; }).join('') + '</b></i>'; }).join('') + '</span>'; };
     var box = document.createElement('div'); box.className = 'x-trip';
     box.innerHTML =
@@ -91,6 +94,9 @@
     var $ = function (s) { return box.querySelector(s); };
     var imgs = box.querySelectorAll('.x-tr-stage img'), btns = box.querySelectorAll('.x-tr-rail button');
     var cur = -1, timer = null;
+    // (٣٠ نوفمبر) ١٤ محطة: خمس في كل صف، والصفوف تتعرّج (الأول من اليمين، الثاني يعود من اليسار، والثالث من اليمين)
+    var PER = 5; $('.x-tr-rail').style.gridTemplateColumns = 'repeat(' + PER + ', minmax(0, 1fr))';
+    btns.forEach(function (b, k) { var r = Math.floor(k / PER), c = k % PER; b.style.gridRow = r + 1; b.style.gridColumn = r % 2 ? PER - c : c + 1; });
     // الخط المتعرّج يمر بمراكز الصور: الصف الأول من اليمين إلى اليسار، والثاني يعود من اليسار
     function draw() {
       var rail = $('.x-tr-rail'), r = rail.getBoundingClientRect(), pts = [].map.call(btns, function (b) { var t = b.querySelector('.th').getBoundingClientRect(); return [t.left + t.width / 2 - r.left, t.top + t.height / 2 - r.top]; });
@@ -98,7 +104,7 @@
       var d = 'M' + pts[0][0] + ' ' + pts[0][1];
       for (var i = 1; i < pts.length; i++) {
         var a = pts[i - 1], b = pts[i];
-        if (Math.abs(a[1] - b[1]) > 4) { var bend = 26; d += ' C' + (a[0] - bend) + ' ' + a[1] + ' ' + (b[0] - bend) + ' ' + b[1] + ' ' + b[0] + ' ' + b[1]; }
+        if (Math.abs(a[1] - b[1]) > 4) { var bend = a[0] < r.width / 2 ? -26 : 26; d += ' C' + (a[0] + bend) + ' ' + a[1] + ' ' + (b[0] + bend) + ' ' + b[1] + ' ' + b[0] + ' ' + b[1]; }
         else d += ' L' + b[0] + ' ' + b[1];
       }
       box.querySelectorAll('.x-tr-line path').forEach(function (p) { p.setAttribute('d', d); });
@@ -121,7 +127,7 @@
       var pl = $('.x-tr-play'); if (s.yt) { pl.href = 'https://www.youtube.com/watch?v=' + s.yt; pl.hidden = false; } else pl.hidden = true;
       var cp = $('.x-tr-copy'); cp.classList.remove('in'); void cp.offsetWidth;
       $('.x-tr-t').innerHTML = esc(s.t).split(' ').map(function (w, k) { return '<span style="--k:' + k + '">' + w + '</span>'; }).join(' ');
-      $('.x-tr-s').textContent = s.s; cp.classList.add('in');
+      $('.x-tr-s').innerHTML = '<b>' + esc(s.d) + '</b>' + esc(s.s); cp.classList.add('in');
       if (box.__seg) $('.x-tr-line .fg').style.strokeDashoffset = 1 - box.__seg[i];
     }
     function play() { clearInterval(timer); timer = setInterval(function () { go((cur + 1) % ST.length); }, 4800); }

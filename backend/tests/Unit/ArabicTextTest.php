@@ -23,5 +23,7 @@ class ArabicTextTest extends TestCase
         $this->assertSame('جايزه الادب', ArabicSearch::normalize('جائزة الأدب'));
         $this->assertSame('مسوول', ArabicSearch::normalize('مسؤول'));
         $this->assertSame('علي', ArabicSearch::normalize('عَلى'));
+        $this->assertSame('%محمد%المالكي%', ArabicSearch::needle('محمد  المالكي'));
+        $this->assertSame('%100\\%%', ArabicSearch::needle('100%'));
     }
 }

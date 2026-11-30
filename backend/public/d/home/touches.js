@@ -108,8 +108,8 @@
     };
     var lanes = '<b class="lane"></b><b class="ball"></b><b class="pins"></b>';
     var court = '<b class="court"></b><b class="tball"></b>';
-    grid.insertAdjacentHTML('afterbegin', card('xd-aisha', 'sport-aisha.jpg', 'عائشة السيبانية', 'البولنج', lanes));
-    grid.insertAdjacentHTML('beforeend', card('xd-fatma', 'sport-fatma.jpg', 'فاطمة النبهانية', 'التنس', court));
+    grid.insertAdjacentHTML('afterbegin', card('xd-aisha', 'sport-aisha-d.jpg', 'عائشة السيبانية', 'البولنج', lanes));
+    grid.insertAdjacentHTML('beforeend', card('xd-fatma', 'sport-fatma-d.jpg', 'فاطمة النبهانية', 'التنس', court));
   }
 
   function all() { strip(); timeCopy(); timeReveal(); military(); sportsAdd(); discoverAlign(); setTimeout(discoverAlign, 900); }
@@ -165,7 +165,8 @@
   function matchRibbons() {
     var grid = document.querySelector('.home-sports .sports-grid');
     if (!grid) return false;
-    var targets = [['xd-aisha', 'ali'], ['xd-fatma', 'hamed']];
+    /* (٣٠ نوفمبر) عائشة تدخل من اليمين بحركة علي، وفاطمة من اليسار بحركة محمد (وإن غاب فحركة حمد) */
+    var targets = [['xd-aisha', 'ali'], ['xd-fatma', grid.querySelector('a .sports-motion-mohammed .sports-ribbons') ? 'mohammed' : 'hamed']];
     return targets.every(function (pair) {
       var photo = grid.querySelector('.' + pair[0] + ' .sports-photo');
       var motion = 'sports-motion-' + pair[1];
@@ -238,5 +239,25 @@ function sectorClickRate(track, motion) {
   var duration = motion.effect.getTiming().duration;
   return 4 * (reference.offsetWidth / track.offsetWidth) * (duration / referenceDuration);
 }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — الرياضة (الكمبيوتر) بنفس بطاقات الهاتف: الاسم داخل الصورة أسفلها في سطر واحد (الاسم الأول بالأبيض والقبيلة بالذهبي)،
+   والمجال في إطار زجاجي فوقه، وإطار ذهبي رقيق داخل البطاقة، وسهم يتحرك بجانب «اكتشف المزيد» */
+(function () {
+  if (!matchMedia('(min-width: 1100px)').matches) return;
+  var tries = 0;
+  (function wait() {
+    var grid = document.querySelector('.home-sports .sports-grid');
+    if (!grid || grid.querySelectorAll('.xd-sp').length < 2) { if (tries++ < 80) setTimeout(wait, 150); return; }
+    grid.querySelectorAll('.sports-person').forEach(function (card) {
+      if (card.classList.contains('xm-card')) return;
+      var h = card.querySelector('.sports-caption h3'), f = card.querySelector('.sports-field');
+      if (h && !h.querySelector('.fn')) { var w = h.textContent.trim().replace(/^د\.\s*/, '').split(/\s+/); h.innerHTML = '<span class="fn">' + w[0] + '</span>' + (w.length > 1 ? ' <span class="ln">' + w[w.length - 1] + '</span>' : ''); }
+      if (f && h && f.nextElementSibling !== h) { f.classList.add('xm-field'); h.parentElement.insertBefore(f, h); }
+      card.classList.add('xm-card');
+    });
+    var b = document.querySelector('.home-sports .sports-more .btn-more');
+    if (b && !b.querySelector('.xm-arr')) { var a = document.createElement('i'); a.className = 'xm-arr'; a.setAttribute('aria-hidden', 'true'); a.textContent = '←'; b.insertBefore(a, b.querySelector('.sr-only')); }
+  })();
+})();
 
 }

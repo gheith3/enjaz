@@ -290,3 +290,17 @@
   background: rgba(255, 255, 255, .06); border: 1px solid rgba(244, 223, 174, .3); transform: none !important; }
 #u-ms .x-tr-rail button.on small { background: linear-gradient(135deg, #F4DFAE, #C9A55C); border-color: transparent; color: #063135 !important; }
 
+/* (٣٠ نوفمبر) «محطات» أربع عشرة محطة: خمس في كل صف (٥ + ٥ + ٤) بخيط ذهبي بين صور الصف، والسطر الذهبي تحت العنوان:
+   التاريخ بخط عريض ثم أهم معلومة، والصورة أطول لتوازي العمود */
+#u-ms .x-trip > .x-tr-stage { height: 440px !important; }
+#u-ms .x-trip > .x-tr-copy { zoom: 1.15 !important; min-height: 92px; }
+#u-ms .x-tr-t { font-size: 21px !important; }
+#u-ms .x-tr-s { font-size: 13px !important; line-height: 1.75 !important; color: #E6C177 !important; max-width: 470px; margin-inline-start: 0 !important; text-wrap: pretty; }
+#u-ms .x-tr-s b { display: block; margin-bottom: 1px; font-size: 13.5px; font-weight: 900; color: #F4DFAE; letter-spacing: .2px; }
+#u-ms .x-trip > .x-tr-rail { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; row-gap: 16px !important; }
+#u-ms .x-tr-rail .th { width: 52px !important; height: 52px !important; }
+#u-ms .x-tr-rail small { font-size: 12px !important; padding: 2px 10px !important; }
+#u-ms .x-tr-rail button:nth-of-type(5n)::after { content: none !important; }
+#u-ms .x-tr-rail button:not(:nth-of-type(5n)):not(:last-child)::after { content: ""; position: absolute; z-index: -1; top: 26px; right: 50%; width: 100%; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .18); }
+#u-ms .x-tr-rail button.past:not(:nth-of-type(5n)):not(:last-child)::after, #u-ms .x-tr-rail button.on:not(:nth-of-type(5n)):not(:last-child)::after { background: linear-gradient(270deg, #E6C177, rgba(230, 193, 119, .35)); }
+

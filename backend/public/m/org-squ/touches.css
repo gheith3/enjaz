@@ -128,3 +128,10 @@
 @media (max-width: 760px) {
   .u-page .uh-about { white-space: nowrap; font-size: clamp(11px, 3.45vw, 14px) !important; letter-spacing: -.1px; padding-inline: 10px !important; text-align: center; }
 }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — «محطات» بأربع عشرة محطة (كالكمبيوتر): السطر الذهبي تحت العنوان يبدأ بالتاريخ بخط عريض ثم أهم معلومة */
+@media (max-width: 760px) {
+  #u-ms .x-tr-copy { min-height: 96px; }
+  #u-ms .x-tr-s b { display: block; margin-bottom: 1px; font-size: 13px; font-weight: 900; color: #F4DFAE; }
+  #u-ms .x-tr-rail { row-gap: 12px !important; }
+}

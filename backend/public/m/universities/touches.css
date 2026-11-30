@@ -181,3 +181,8 @@
     max-width: 93.6%; max-height: 86.4%;
   }
 }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — شعارات الكليات الشفافة موسّطة داخل مساحتها (كالكمبيوتر) */
+@media (max-width: 760px) {
+  .u-group[data-g="college"] .u-grid .u-card .u-logo img { display: block; margin: auto; max-width: 90% !important; max-height: 84% !important; object-fit: contain; object-position: center; }
+}
