@@ -133,4 +133,27 @@
   })();
 })();
 
+/* ٣٠ نوفمبر ٢٠٢٦ — قسم «الكليات» (الهاتف، كالكمبيوتر): النسخ الشفافة من شعارات الكليات، موسّطة في مساحتها، وتبقى عند العرض أو التصفية */
+(function () {
+  if (!matchMedia('(max-width: 760px)').matches) return;
+  var colleges = new Set('bayan cbfs gcet gulf icem imco majan mazoon mcbs mec muscatcollege ochs ocmt odc otc scd zahra'.split(' '));
+  function update() {
+    document.querySelectorAll('.u-group[data-g="college"] a.u-card').forEach(function (card) {
+      var slug = new URL(card.href).pathname.split('/').filter(Boolean).pop();
+      var box = card.querySelector('.u-logo');
+      if (!colleges.has(slug) || !box) return;
+      var src = '/m/img/organizations/college-' + slug + (slug === 'majan' ? '.svg' : '.png');
+      var img = box.querySelector('img');
+      if (!img) { img = document.createElement('img'); img.alt = ''; box.replaceChildren(img); }
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    });
+  }
+  update();
+  var group = document.querySelector('.u-group[data-g="college"]'), queued = false;
+  new MutationObserver(function () {
+    if (queued) return; queued = true;
+    requestAnimationFrame(function () { queued = false; update(); });
+  }).observe((group && group.parentElement) || document.body, { childList: true, subtree: true });
+})();
+
 }

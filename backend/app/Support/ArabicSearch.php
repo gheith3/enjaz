@@ -37,10 +37,13 @@ class ArabicSearch
         return sprintf("regexp_replace(translate(lower(%s), '%s', '%s'), '[ًٌٍَُِّْـ]', '', 'g')", $value, self::FROM, self::TO);
     }
 
-    /** The LIKE pattern for a term, normalized and escaped: "%term%". */
+    /**
+     * The LIKE pattern for a term, normalized and escaped: "%term%". Words match in order with anything between them, so
+     * "محمد المالكي" finds "محمد عامر المالكي" and "جوخة الحارثية" finds "د. جوخة بنت محمد الحارثية".
+     */
     public static function needle(string $term): string
     {
-        return '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], self::normalize($term)).'%';
+        return '%'.str_replace(' ', '%', str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], self::normalize($term))).'%';
     }
 
     /** SQL condition "this translatable column contains the needle" (Arabic or English), for ranking results. */

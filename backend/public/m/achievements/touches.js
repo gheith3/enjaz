@@ -82,4 +82,26 @@
   document.addEventListener('livewire:navigated', pagers);
 })();
 
+/* ٣٠ نوفمبر ٢٠٢٦ — الرجوع من صفحة إنجاز أو منجز إلى «الإنجازات» / «المنجزين» بلا وميض: عند العودة (زر الرجوع، أو بعد فتح إنجاز من القائمة) لا تُعاد
+   حركات الدخول (قلب صور البنر، صعود البطاقات، ظهور العنوان)، وتُحمَّل صور البطاقات فورًا بدل التحميل الكسول. */
+(function () {
+  if (!matchMedia('(max-width: 760px)').matches) return;
+  var KEY = 'x-ach-from', root = document.documentElement;
+  function calm() {
+    root.classList.add('x-back');
+    document.querySelectorAll('[data-results] img, .honor-card img, .week-card img').forEach(function (i) { i.loading = 'eager'; i.decoding = 'sync'; });
+    clearTimeout(calm.t); calm.t = setTimeout(function () { root.classList.remove('x-back'); }, 2500);
+  }
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], from = null;
+  try { from = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
+  if ((nav && nav.type === 'back_forward') || from === location.pathname) calm();
+  // أول ست بطاقات تُحمَّل صورها فورًا دائمًا (هي أول ما يظهر في القائمة)
+  [].slice.call(document.querySelectorAll('[data-results] img'), 0, 6).forEach(function (i) { i.loading = 'eager'; });
+  addEventListener('pageshow', function (e) { if (e.persisted) calm(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (a && a.closest('[data-results], .honor-card, .ach, .week-card, .person-card')) { try { sessionStorage.setItem(KEY, location.pathname); } catch (er) {} }
+  }, true);
+})();
+
 }

@@ -252,3 +252,53 @@
   .xo-ft .xo-fc .t em { display: none !important; }
   .xo-ft a.xo-fc[href$="/organizations/mcsy"] .pl img { object-fit: contain !important; }
 }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — شعارات الاتحادات في «المؤسسات الرياضية» (الهاتف، كالكمبيوتر): النسخ الشفافة، موسّطة بمحاذاة موحدة،
+   والاسم أصغر قليلًا ويلتف كاملًا تحت إطار الشعار بعرضه نفسه */
+@media (max-width: 760px) {
+  .xo-grp[data-k="sport"] a[href$="/oman-athletics"] { --fed-art: url("/m/img/organizations/fed-oman-athletics.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-fa"] { --fed-art: url("/m/img/organizations/fed-oman-fa.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-hockey"] { --fed-art: url("/m/img/organizations/fed-oman-hockey.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-handball"] { --fed-art: url("/m/img/organizations/fed-oman-handball.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-basketball"] { --fed-art: url("/m/img/organizations/fed-oman-basketball.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-volleyball"] { --fed-art: url("/m/img/organizations/fed-oman-volleyball.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-shooting"] { --fed-art: url("/m/img/organizations/fed-oman-shooting.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-tennis"] { --fed-art: url("/m/img/organizations/fed-oman-tennis.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-swimming"] { --fed-art: url("/m/img/organizations/fed-oman-swimming.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-equestrian"] { --fed-art: url("/m/img/organizations/fed-oman-equestrian.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-school-sports"] { --fed-art: url("/m/img/organizations/fed-oman-school-sports.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-cycling"] { --fed-art: url("/m/img/organizations/fed-oman-cycling.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-table-tennis"] { --fed-art: url("/m/img/organizations/fed-oman-table-tennis.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-golf"] { --fed-art: url("/m/img/organizations/fed-oman-golf.png"); }
+  .xo-grp[data-k="sport"] a[href$="/oman-automobile"] { --fed-art: url("/m/img/organizations/fed-oman-automobile.png"); }
+  .xo-grp[data-k="sport"] a .lg img {
+    object-fit: contain;
+    object-position: center;
+  }
+  .xo-orgs .xo-acc .xo-grp[data-k="sport"] .bd .in > a:not(.xo-more) > b {
+    font-size: 90% !important;
+  }
+
+  /* ٣٠ نوفمبر ٢٠٢٦ — محاذاة اسم الاتحاد مع جانبي إطار الشعار والتفاف الاسم كاملًا تحته. */
+  .xo-orgs .xo-acc .xo-grp[data-k="sport"] .bd .in > a:not(.xo-more) > :is(.lg, b) {
+    width: 63px !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    align-self: center;
+  }
+  .xo-orgs .xo-acc .xo-grp[data-k="sport"] .bd .in > a:not(.xo-more) > b {
+    display: block !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
+
+/* ٣٠ نوفمبر ٢٠٢٦ — الاتحادات (الهاتف): مربع الشعار أكبر (٧٦ بكسل، يملأ الخانة تقريبًا)، والاسم تحته في سطرين فقط بعرض الخانة
+   (touches.js يختار حجمًا واحدًا للأسماء يتّسع به أطولها في سطرين) */
+@media (max-width: 760px) {
+  .xo-orgs .xo-acc .xo-grp[data-k="sport"] .bd .in > a:not(.xo-more) > :is(.lg, .x-lg) { width: 76px !important; height: 76px !important; }
+  .xo-orgs .xo-acc .xo-grp[data-k="sport"] .bd .in > a:not(.xo-more) > .lg img { width: 82% !important; height: 82% !important; max-width: none !important; max-height: none !important; margin: auto; }
+  .xo-orgs .xo-acc .xo-grp[data-k="sport"] .bd .in > a:not(.xo-more) > :is(b, .x-b) { width: 100% !important; line-height: 1.4 !important; max-height: 2.8em;
+    display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: normal !important; text-wrap: balance; }
+}

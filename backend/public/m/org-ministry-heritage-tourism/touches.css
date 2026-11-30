@@ -148,3 +148,188 @@
   .op-page .op-jump.x-seg a::before { display: none !important; }
   .op-page .op-jump.x-seg a:active { filter: brightness(.92); }
 }
+
+
+/* ===================== ٣٠ نوفمبر ٢٠٢٦ — بتنسيق الكمبيوتر، مكيّفًا للهاتف ===================== */
+/* «عن المؤسسة»: «رحلة من الموروث إلى التنمية» درجات صاعدة كدرجات الحصن (تصميم الكمبيوتر)، بعرض القسم تحت بطاقة المؤسسة */
+@media (max-width: 760px) {
+  /* (٣٠ نوفمبر) «عن المؤسسة» — «رحلة من الموروث إلى التنمية» بتصميم جديد: درجات صاعدة كدرجات الحصن، من صون التراث إلى الشراكات،
+     تنتهي بشريط «تنمية اقتصادية واجتماعية» */
+  .op-page #op-about .x-mi.x-mh { zoom: 1 !important; max-width: none !important; }
+  #op-about .x-mh .x-tr-hd { display: block; text-align: center; font-size: 17px !important; font-weight: 900; color: #F4DFAE !important; margin-bottom: 14px !important; letter-spacing: .3px; }
+  #op-about .x-mh .x-trl > svg { display: none !important; }
+  #op-about .x-mh .x-trl { height: auto !important; }
+  #op-about .x-mh .x-trl ol { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 8px; height: auto !important; margin: 0 !important; padding: 0 !important; }
+  #op-about .x-mh .x-trl ol li { position: relative !important; inset: auto !important; transform: none !important; width: auto !important; margin: 0 !important; display: flex !important; flex-direction: column; align-items: center; text-align: center;
+    padding: 14px 8px 12px !important; border-radius: 14px 14px 6px 6px; background: linear-gradient(180deg, #FFFDF8, #F6EEDC); box-shadow: inset 0 0 0 1px #E6D6B0, 0 10px 18px -14px rgba(120, 86, 30, .6); }
+  #op-about .x-mh .x-trl ol li:nth-child(1) { min-height: 120px; } #op-about .x-mh .x-trl ol li:nth-child(2) { min-height: 145px; }
+  #op-about .x-mh .x-trl ol li:nth-child(3) { min-height: 170px; } #op-about .x-mh .x-trl ol li:nth-child(4) { min-height: 195px; }
+  #op-about .x-mh .x-trl ol li:nth-child(5) { min-height: 220px; background: linear-gradient(180deg, #0F6B71, #063A3F); box-shadow: inset 0 0 0 1px rgba(244, 223, 174, .4), 0 12px 22px -14px rgba(6, 49, 53, .8); }
+  #op-about .x-mh .x-trl ol li::before { content: counter(list-item, arabic-indic); position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; display: grid; place-items: center;
+    border-radius: 50%; background: linear-gradient(135deg, #F4DFAE, #C6A15A); color: #063135; font-size: 12px; font-weight: 900; box-shadow: 0 0 0 3px #FFFDF8; }
+  #op-about .x-mh .x-trl ol li > i { position: static !important; display: grid !important; place-items: center; width: 40px !important; height: 40px !important; margin: auto 0 8px !important; border-radius: 12px; background: rgba(198, 161, 90, .14); color: #8A6A2E; transform: none !important; }
+  #op-about .x-mh .x-trl ol li > i svg { width: 22px !important; height: 22px !important; }
+  #op-about .x-mh .x-trl ol li > p { position: static !important; margin: 0 !important; transform: none !important; text-align: center !important; }
+  #op-about .x-mh .x-trl ol li > p b { display: block; font-size: 13.5px !important; line-height: 1.45 !important; color: #063135; }
+  #op-about .x-mh .x-trl ol li > p small { display: block; margin-top: 3px; font-size: 11px !important; line-height: 1.5 !important; color: #6B7D7E; }
+  #op-about .x-mh .x-trl ol li:nth-child(5) > i { background: rgba(244, 223, 174, .16); color: #F4DFAE; }
+  #op-about .x-mh .x-trl ol li:nth-child(5) > p b { color: #fff; } #op-about .x-mh .x-trl ol li:nth-child(5) > p small { color: rgba(255, 255, 255, .75); }
+  #op-about .x-mh .x-trl-end { display: flex !important; align-items: center; justify-content: center; gap: 10px; margin-top: 12px !important; padding: 10px 16px !important; border-radius: 12px;
+    background: linear-gradient(90deg, #C6A15A, #F4DFAE 50%, #C6A15A); color: #063135 !important; font-size: 15px !important; font-weight: 900; }
+  #op-about .x-mh .x-trl-end svg { width: 20px; height: 20px; }
+  #op-about .x-mh .x-trl ol li::before { content: counter(xmh, arabic-indic) !important; }
+  #op-about .x-mh .x-trl ol li > p { background: none !important; box-shadow: none !important; padding: 0 !important; border: 0 !important; }
+
+
+  /* الهاتف: البطاقة ثم الرحلة، كل منهما بعرض القسم، والدرجات الخمس أصغر لتتسع في سطر واحد */
+  .op-page .op-about-grid { display: flex !important; flex-direction: column !important; gap: 14px !important; }
+  .op-page .op-about-grid > * { width: 100% !important; max-width: none !important; grid-column: auto !important; align-self: stretch !important; margin-inline: 0 !important; box-sizing: border-box; }
+  .op-page .op-about-grid > .x-about-text, .op-page .op-about-grid > .x-about-text.x-mi-on { max-height: none !important; height: auto !important; overflow: visible !important; }
+  .op-page .op-about-grid > .x-about-text > .x-mi { flex: none !important; height: auto !important; min-height: 0 !important; }
+  #op-about .x-mh .x-tr-hd { font-size: 14.5px !important; margin-bottom: 18px !important; }
+  #op-about .x-mh .x-trl ol { gap: 5px !important; }
+  #op-about .x-mh .x-trl ol li { padding: 14px 3px 8px !important; border-radius: 10px 10px 5px 5px; }
+  #op-about .x-mh .x-trl ol li:nth-child(1) { min-height: 104px; } #op-about .x-mh .x-trl ol li:nth-child(2) { min-height: 120px; }
+  #op-about .x-mh .x-trl ol li:nth-child(3) { min-height: 136px; } #op-about .x-mh .x-trl ol li:nth-child(4) { min-height: 152px; }
+  #op-about .x-mh .x-trl ol li:nth-child(5) { min-height: 168px; }
+  #op-about .x-mh .x-trl ol li::before { top: -10px; width: 20px; height: 20px; font-size: 10.5px; box-shadow: 0 0 0 2px #FFFDF8; }
+  #op-about .x-mh .x-trl ol li > i { width: 30px !important; height: 30px !important; margin-bottom: 6px !important; border-radius: 9px; }
+  #op-about .x-mh .x-trl ol li > i svg { width: 17px !important; height: 17px !important; }
+  #op-about .x-mh .x-trl ol li > p b { font-size: 10.5px !important; line-height: 1.4 !important; }
+  #op-about .x-mh .x-trl ol li > p small { font-size: 8.5px !important; line-height: 1.45 !important; }
+  #op-about .x-mh .x-trl-end { font-size: 13px !important; padding: 9px 12px !important; margin-top: 10px !important; }
+}
+
+/* «المؤسسة في سطور»: «عُمان بعدسة حقيقية» (تصميم الكمبيوتر، touches.js يبنيه) بعمود واحد للهاتف */
+@media (max-width: 760px) {
+  /* ================= (٣٠ نوفمبر) «المؤسسة في سطور» — «عُمان بعدسة حقيقية» (كمبيوتر.js يبنيه) ================= */
+  #op-story .x-sto.xd-built > :not(.xd-om) { display: none !important; }
+  .op-page #op-story .op-story-box.x-sto-on:has(.xd-built) { background: #FBF6EC !important; padding: 0 !important; overflow: hidden; }
+  .xd-om { --gold: #D4A24C; --gold-l: #F3DDA6; --sea: #0B4F57; --night: #062C33; color: #0E2A2E; }
+  .xd-om section { position: relative; padding: 40px 44px; }
+  .xd-om img { display: block; }
+  .xd-om .shade { position: absolute; inset: 0; pointer-events: none; }
+  .xd-om .om-place { position: absolute; z-index: 3; top: 16px; left: 16px; padding: 4px 10px 4px 12px; border-radius: 999px; background: rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .3px; }
+  .xd-om .om-place::before { content: "⌖ "; color: var(--gold-l); }
+  .xd-om .om-h { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-size: 22px; font-weight: 900; color: var(--sea); }
+  .xd-om .om-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(212, 162, 76, .7), transparent); }
+  .xd-om .om-h span::before { content: "◆"; margin-inline-end: 10px; color: var(--gold); font-size: 13px; }
+
+  /* ١) الافتتاحية: صورة كورنيش مطرح بعرض القسم تتحرك ببطء (كين بيرنز)، عنوان مباشر، والأرقام زجاجية على الصورة */
+  .xd-om .om-hero { min-height: 480px; display: flex; flex-direction: column; justify-content: flex-end; padding: 60px 50px 30px; color: #fff; overflow: hidden; }
+  .xd-om .om-hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; animation: omKen 16s ease-out both; }
+  .xd-om .om-hero .shade { background: linear-gradient(270deg, rgba(4, 30, 35, .85) 0%, rgba(4, 30, 35, .55) 45%, rgba(4, 30, 35, .1) 75%), linear-gradient(0deg, rgba(4, 30, 35, .75), transparent 45%); }
+  .xd-om .om-copy { position: relative; z-index: 2; max-width: 600px; margin-bottom: 30px; }
+  .xd-om .om-kick { display: inline-block; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(243, 221, 166, .55); color: var(--gold-l); font-size: 12.5px; font-weight: 800; }
+  .xd-om .om-hero h3 { display: block !important; margin: 14px 0 10px; font-size: 46px; line-height: 1.3; font-weight: 900; color: #fff; text-shadow: 0 4px 20px rgba(0, 0, 0, .35); }
+  .xd-om .om-hero h3::before, .xd-om .om-hero h3::after { display: none !important; content: none !important; }
+  .xd-om .om-hero h3 em { font-style: normal; color: var(--gold-l); }
+  .xd-om .om-hero p { margin: 0; font-size: 16px; line-height: 1.9; color: rgba(255, 255, 255, .85); }
+  .xd-om .om-stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .xd-om .om-stats li { padding: 14px 16px; border-radius: 16px; background: rgba(255, 255, 255, .12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+  .xd-om .om-stats b { display: block; font-size: 28px; font-weight: 900; color: var(--gold-l); line-height: 1.15; }
+  .xd-om .om-stats span { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, .82); }
+  .xd-om .om-hero.on .om-copy > * { animation: omUp .8s cubic-bezier(.2, .8, .2, 1) both; }
+  .xd-om .om-hero.on .om-copy > :nth-child(2) { animation-delay: .12s; } .xd-om .om-hero.on .om-copy > :nth-child(3) { animation-delay: .24s; }
+  .xd-om .om-hero.on .om-stats li { animation: omUp .7s cubic-bezier(.2, .8, .2, 1) calc(.35s + var(--i) * .1s) both; }
+
+  /* ٢) الرؤية والرسالة: لوحتان مصوّرتان (جبل شمس وقلعة نزوى) والنص على الصورة، تنكشفان بمسح وتقترب الصورة عند المرور */
+  .xd-om .om-vm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .xd-om .om-vm article { position: relative; min-height: 300px; border-radius: 22px; overflow: hidden; color: #fff; box-shadow: 0 22px 40px -26px rgba(6, 49, 53, .8); }
+  .xd-om .om-vm article img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+  .xd-om .om-vm article:hover img { transform: scale(1.06); }
+  .xd-om .om-vm article .shade { background: linear-gradient(0deg, rgba(4, 30, 35, .9) 0%, rgba(4, 30, 35, .45) 55%, rgba(4, 30, 35, .05) 100%); }
+  .xd-om .om-vm .tx { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 26px 28px; }
+  .xd-om .om-vm small { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--gold); color: #2B1D06; font-size: 12px; font-weight: 900; }
+  .xd-om .om-vm h4 { margin: 12px 0 6px; font-size: 24px; line-height: 1.45; font-weight: 900; color: #fff; }
+  .xd-om .om-vm p { margin: 0; font-size: 14.5px; line-height: 1.85; color: rgba(255, 255, 255, .85); }
+  .xd-om .om-vm.on article { animation: omWipe 1s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * .2s) both; }
+
+  /* ٣) الأولويات: أربع بطاقات مصوّرة طويلة (اللبان، الخنجر، الداو، وادي شاب)، الرقم والنص على الصورة، تظهر تباعًا */
+  .xd-om .om-pr ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .xd-om .om-pr li { position: relative; height: 330px; border-radius: 20px; overflow: hidden; color: #fff; box-shadow: 0 20px 36px -24px rgba(6, 49, 53, .8); }
+  .xd-om .om-pr li img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+  .xd-om .om-pr li:hover img { transform: scale(1.08); }
+  .xd-om .om-pr li .shade { background: linear-gradient(0deg, rgba(4, 30, 35, .92) 0%, rgba(4, 30, 35, .35) 55%, transparent 80%); }
+  .xd-om .om-pr .tx { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 20px 18px; }
+  .xd-om .om-pr .n { display: block; font-size: 40px; font-weight: 900; line-height: 1; color: var(--gold-l); }
+  .xd-om .om-pr b { display: block; margin-top: 8px; font-size: 16px; line-height: 1.55; font-weight: 800; }
+  .xd-om .om-pr.on li { animation: omUp .8s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * .14s) both; }
+
+  /* ٤) من النشأة إلى اليوم: صفوف متناوبة — صورة كل محطة من عُمان (بهلاء، جبرين، رمال الشرقية، الأوبرا) والسنة بخط ذهبي كبير؛
+     خط زمني في الوسط، والمحطة الأخيرة (حين اجتمع التراث والسياحة) لوحة عريضة */
+  .xd-om .om-tl { background: #FBF6EC; }
+  .xd-om .om-rows { position: relative; display: grid; gap: 34px; }
+  .xd-om .om-rows::before { content: ""; position: absolute; left: 50%; top: 10px; bottom: 120px; width: 2px; margin-left: -1px; background: linear-gradient(180deg, transparent, #D4A24C 8%, #D4A24C 92%, transparent); }
+  .xd-om .om-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: center; }
+  .xd-om .om-row::before { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #FBF6EC; border: 3px solid #D4A24C; z-index: 2; }
+  .xd-om .om-row figure { position: relative; margin: 0; height: 260px; border-radius: 22px; overflow: hidden; box-shadow: 0 22px 40px -26px rgba(6, 49, 53, .8); }
+  .xd-om .om-row figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+  .xd-om .om-row:hover figure img { transform: scale(1.06); }
+  .xd-om .om-row:nth-child(even) figure { order: 2; }
+  .xd-om .om-row .tx { position: relative; }
+  .xd-om .om-row .yr { display: block; font-size: 64px; line-height: 1; font-weight: 900; color: transparent; -webkit-text-stroke: 2px #C9A27A; letter-spacing: 2px; }
+  .xd-om .om-row.sea .yr { -webkit-text-stroke-color: #1C8C95; }
+  .xd-om .om-row .tag { display: inline-block; margin: 10px 0 6px; padding: 2px 12px; border-radius: 999px; background: #F2DDB4; color: #6B4423; font-size: 12px; font-weight: 900; }
+  .xd-om .om-row.sea .tag { background: #CDEDEF; color: #0E5F68; }
+  .xd-om .om-row b { display: block; font-size: 24px; line-height: 1.45; font-weight: 900; color: #0E2A2E; }
+  .xd-om .om-row em { display: inline-block; margin: 8px 0 6px; padding: 1px 10px; border-radius: 6px; background: #F6EAD2; color: #8A6A2E; font-size: 12.5px; font-style: normal; font-weight: 800; }
+  .xd-om .om-row p { margin: 4px 0 0; font-size: 15px; line-height: 1.9; color: #4A5F61; }
+  /* المحطة الأخيرة: لوحة عريضة على الصورة */
+  .xd-om .om-row.m { grid-template-columns: 1fr; gap: 0; }
+  .xd-om .om-row.m::before { top: -17px; }
+  .xd-om .om-row.m figure { order: 0 !important; height: 360px; }
+  .xd-om .om-row.m figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(4, 30, 35, .9) 0%, rgba(4, 30, 35, .55) 50%, rgba(4, 30, 35, .1) 85%); }
+  .xd-om .om-row.m .tx { position: absolute; right: 44px; top: 50%; transform: translateY(-50%); max-width: 520px; color: #fff; z-index: 2; }
+  .xd-om .om-row.m .yr { -webkit-text-stroke: 0; color: #F3DDA6; font-size: 72px; }
+  .xd-om .om-row.m .tag { background: #D4A24C; color: #2B1D06; }
+  .xd-om .om-row.m b { color: #fff; font-size: 30px; } .xd-om .om-row.m p { color: rgba(255, 255, 255, .85); }
+  .xd-om .om-row.m em { background: rgba(243, 221, 166, .2); color: #F3DDA6; }
+  /* الحركة: الصورة تنكشف بمسح وتقترب، والنص يصعد */
+  .xd-om .om-tl .om-row figure, .xd-om .om-tl .om-row .tx { opacity: 0; }
+  .xd-om .om-tl.on .om-row figure { animation: omWipe 1s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * .25s) both; opacity: 1; }
+  .xd-om .om-tl.on .om-row figure img { animation: omKen 6s ease-out calc(var(--i) * .25s) both; }
+  .xd-om .om-tl.on .om-row .tx { animation: omUp .8s cubic-bezier(.2, .8, .2, 1) calc(.3s + var(--i) * .25s) both; opacity: 1; }
+  .xd-om .om-tl.on .om-row.m .tx { animation-name: omUpC; }
+  .xd-om .om-credits { margin: 0; padding: 12px 44px 18px; font-size: 10.5px; line-height: 1.7; color: #8A8A7A; }
+
+  /* الهاتف */
+  .xd-om section { padding: 22px 14px; }
+  .xd-om .om-h { font-size: 18px; margin-bottom: 14px; }
+  .xd-om .om-hero { min-height: 470px; padding: 56px 16px 18px; }
+  .xd-om .om-hero .shade { background: linear-gradient(0deg, rgba(4, 30, 35, .92) 0%, rgba(4, 30, 35, .6) 55%, rgba(4, 30, 35, .15) 100%); }
+  .xd-om .om-copy { margin-bottom: 18px; }
+  .xd-om .om-hero h3 { font-size: 29px; margin: 10px 0 8px; }
+  .xd-om .om-hero p { font-size: 13.5px; line-height: 1.85; }
+  .xd-om .om-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .xd-om .om-stats li { padding: 10px 12px; border-radius: 13px; }
+  .xd-om .om-stats b { font-size: 21px; } .xd-om .om-stats span { font-size: 11px; }
+  .xd-om .om-place { top: 10px; left: 10px; font-size: 10px; padding: 3px 8px 3px 10px; }
+  .xd-om .om-vm { grid-template-columns: 1fr; gap: 12px; }
+  .xd-om .om-vm article { min-height: 250px; border-radius: 18px; }
+  .xd-om .om-vm .tx { padding: 18px 16px; } .xd-om .om-vm h4 { font-size: 19px; } .xd-om .om-vm p { font-size: 13px; line-height: 1.8; }
+  .xd-om .om-pr ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .xd-om .om-pr li { height: 220px; border-radius: 16px; }
+  .xd-om .om-pr .tx { padding: 14px 12px; } .xd-om .om-pr .n { font-size: 30px; } .xd-om .om-pr b { font-size: 13px; line-height: 1.5; }
+  .xd-om .om-rows { gap: 22px; padding-right: 22px; }
+  .xd-om .om-rows::before { left: auto; right: 6px; bottom: 40px; margin: 0; }
+  .xd-om .om-row { grid-template-columns: 1fr; gap: 12px; }
+  .xd-om .om-row::before { left: auto; right: -22px; top: 22px; margin: 0 -2px 0 0; width: 14px; height: 14px; }
+  .xd-om .om-row:nth-child(even) figure { order: 0; }
+  .xd-om .om-row figure { height: 190px; border-radius: 16px; }
+  .xd-om .om-row .yr { font-size: 46px; -webkit-text-stroke-width: 1.5px; }
+  .xd-om .om-row b { font-size: 19px; } .xd-om .om-row p { font-size: 13.5px; line-height: 1.85; }
+  .xd-om .om-row.m::before { top: 22px; }
+  .xd-om .om-row.m figure { height: 360px; }
+  .xd-om .om-row.m figure::after { background: linear-gradient(0deg, rgba(4, 30, 35, .92) 0%, rgba(4, 30, 35, .6) 55%, rgba(4, 30, 35, .15) 100%); }
+  .xd-om .om-row.m .tx { right: 16px; left: 16px; top: auto; bottom: 16px; transform: none; max-width: none; }
+  .xd-om .om-tl.on .om-row.m .tx { animation-name: omUp; }
+  .xd-om .om-row.m .yr { font-size: 50px; } .xd-om .om-row.m b { font-size: 22px; }
+  .xd-om .om-credits { padding: 10px 14px 14px; font-size: 9.5px; }
+}
+@keyframes omUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes omKen { from { transform: scale(1.14) translate(1.5%, 1%); } to { transform: scale(1) translate(0, 0); } }
+@keyframes omWipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes omUpC { from { opacity: 0; transform: translateY(calc(-50% + 18px)); } to { opacity: 1; transform: translateY(-50%); } }
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .xd-om *, .xd-om *::before, .xd-om *::after { animation: none !important; transition: none !important; } }

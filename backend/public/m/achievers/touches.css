@@ -77,3 +77,19 @@
   .apw-g { will-change: transform; backface-visibility: hidden; }
   .apw-g img { content-visibility: visible; }
 }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — مستطيل البحث في «المنجزين»: بلا المربع الذهبي (وهج ap-search-glow) عند الضغط؛ يبقى بيضاويًا بحدّ ذهبي رفيع ووهج ناعم */
+@media (max-width: 760px) {
+  .ap-search input[type="search"], .ap-search input[type="search"]:focus, .ap-search input[type="search"]:focus-visible {
+    -webkit-appearance: none; appearance: none; outline: none !important; -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 0 12px rgba(246, 227, 180, .35) !important; border-color: rgba(217, 178, 98, .9) !important; animation: none !important;
+  }
+  .ap-search, .ap-search:focus-within { outline: none !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
+}
+
+/* ٣٠ نوفمبر ٢٠٢٦ — الرجوع من صفحة منجز (‎html.x-back من touches.js في «الإنجازات»): البنر وبطاقات «منجز الأسبوع» والصور في مكانها فورًا،
+   بلا حركات دخول تُعاد فتومض قبل ظهور الصور. بطاقات المنجزين (‎.ach) ثابتة دائمًا على الهاتف. */
+@media (max-width: 760px) {
+  html.x-back :is(.ap-title, .ap-sub, .ap-search, .ap-hero img, .apw-g img, .week-card, .week-card img, .week-cut, .week-m, .week-cta, .person-card, .person-card img),
+  html.x-back .week-card :is(q, span) { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+}

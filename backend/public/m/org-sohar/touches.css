@@ -97,3 +97,20 @@
   .u-page #u-about .x-ctr-out li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #C6A15A; box-shadow: 0 0 0 3px rgba(198, 161, 90, .2); }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) { .x-uni *, .x-ms * { animation: none !important; transition: none !important; } }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — «محطات» (الهاتف، كالكمبيوتر): التاريخ وعنوانه يمينًا، والصورة يسارًا في إطار ذهبي (touches.js) */
+@media (max-width: 760px) {
+  #u-ms .x-sf-board.xm-sf-split { min-height: 196px; box-sizing: border-box; padding: 16px 12px 18px calc(42% + 14px) !important;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: right !important; }
+  #u-ms .xm-sf-split .x-sf-yr { justify-content: flex-start; gap: 4px; zoom: .62; }
+  #u-ms .xm-sf-split .x-sf-t { font-size: 15.5px !important; margin-top: 10px !important; text-wrap: balance; }
+  #u-ms .xm-sf-split .x-sf-s { font-size: 11.5px !important; margin-bottom: 6px !important; }
+  #u-ms .xm-sf-split .x-sf-tag { margin-bottom: 8px; }
+  #u-ms .xm-sf-split .x-sf-time { position: absolute !important; left: 12px; right: 12px; bottom: 8px; width: auto !important; }
+  #u-ms .xm-sf-ph { position: absolute; left: 10px; top: 10px; bottom: 16px; width: 42%; margin: 0; overflow: hidden; border-radius: 14px; z-index: 1;
+    border: 3px solid transparent; background: linear-gradient(#052A2E, #052A2E) padding-box, linear-gradient(135deg, #F7E6BC, #C9A55C 35%, #8A6A2E 60%, #F4DFAE) border-box;
+    box-shadow: 0 0 0 1px rgba(244, 223, 174, .3), 0 14px 28px -18px rgba(0, 0, 0, .7); }
+  #u-ms .xm-sf-ph::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(244, 223, 174, .5); border-radius: 9px; pointer-events: none; }
+  #u-ms .xm-sf-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .8s ease, transform 4s ease-out; }
+  #u-ms .xm-sf-ph img.on { opacity: 1; transform: scale(1); }
+}

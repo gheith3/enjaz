@@ -246,5 +246,54 @@
   })();
 })();
 
+/* (٣٠ نوفمبر) «المؤسسة في سطور»: مكتب إعلامي حقيقي فوق صفحة الصحيفة؛ كل قطعة تأخذك إلى جزئها وتبرزه.
+   الصور من ويكيميديا كومنز (CC BY / CC BY-SA): التلفاز — متحف الاتصال، كلية سامي عوفر، هرتسليا؛ الآلة الكاتبة Olivetti Lettera 22 — متحف العلوم والتقنية، ميلانو؛
+   الراديو — Permeky؛ بكرة الفيلم — mannyisdead؛ الخشب — مصاعد الفا. */
+(function () {
+  var IMG = '/m/img/organizations/media-';   // (٣٠ نوفمبر) صور المكتب في مجلد الصور المشترك ليُنشر معها
+  var tries = 0;
+  (function wait() {
+    var np = document.querySelector('#op-story .x-np');
+    if (!np) { if (tries++ < 120) setTimeout(wait, 150); return; }
+    if (np.parentNode.querySelector('.xd-desk')) return;
+    var ico = {
+      heads: '<path d="M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4"/>',
+      mission: '<path d="M12 12v9M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
+      vision: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+      path: '<path d="M4 20h16M6 16l9-9 3 3-9 9H6v-3Z"/>'
+    };
+    var items = [
+      ['reel', 'heads', 'بكرة', 'من تعاقبوا', 'بكرة فيلم'],
+      ['radio', 'mission', 'راديو', 'الرسالة', 'راديو قديم'],
+      ['tv', 'vision', 'تلفاز', 'الرؤية', 'تلفاز قديم'],
+      ['type', 'path', 'آلة كاتبة', 'المسيرة', 'آلة كاتبة قديمة']
+    ];
+    var d = document.createElement('div');
+    d.className = 'xd-desk'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'مكتب الإعلام: اختر قطعة');
+    d.innerHTML = '<div class="xd-wall"></div><div class="xd-top"></div><span class="xd-lamp"></span>' +
+      '<div class="xd-note"><b>من مكتب الإعلام</b>منذ ١٩٧٠ — اضغط على أي قطعة على المكتب لتقرأ جزءًا من حكاية الوزارة</div>' +
+      items.map(function (it) {
+        return '<button type="button" class="xd-o xd-' + it[0] + '" data-go="' + it[1] + '"><img src="' + IMG + it[0] + '.webp" alt="' + it[4] + '" draggable="false">' +
+          (it[0] === 'tv' ? '<span class="xd-glow"></span>' : '') +
+          '<span class="xd-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ico[it[1]] + '</svg>' + it[3] + '</span></button>';
+      }).join('') + '<span class="xd-vig"></span>';
+    np.parentNode.insertBefore(d, np);
+    var target = {
+      heads: function () { return document.getElementById('op-heads'); },
+      mission: function () { return np.querySelectorAll('.ed article')[1]; },
+      vision: function () { return np.querySelectorAll('.ed article')[0]; },
+      path: function () { return np.querySelector('h3.sec') || np.querySelector('.lead'); }
+    };
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('.xd-o'); if (!b) return;
+      var t = target[b.dataset.go] && target[b.dataset.go](); if (!t) return;
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      var flash = b.dataset.go === 'path' ? (np.querySelector('.lead') || t) : t;
+      setTimeout(function () { flash.classList.remove('xd-flash'); void flash.offsetWidth; flash.classList.add('xd-flash'); }, reduce ? 0 : 450);
+    });
+  })();
+})();
+
 
 }

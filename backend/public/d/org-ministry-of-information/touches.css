@@ -430,3 +430,63 @@
 #op-story .x-np .lead > p { grid-row: 3 !important; padding-top: 6px !important; }
 #op-story .x-np .lead::before, #op-story .x-np .lead::after { align-self: stretch !important; justify-self: stretch !important; height: auto !important; min-height: 100%; }
 
+/* (٣٠ نوفمبر) «المؤسسة في سطور»: مكتب إعلامي حقيقي فوق صفحة الصحيفة (صور حقيقية من ويكيميديا كومنز، المصادر في touches.js).
+   كل قطعة تأخذك إلى جزئها: البكرة ← من تعاقبوا، الراديو ← الرسالة، التلفاز ← الرؤية، الآلة الكاتبة ← المسيرة */
+.xd-desk { position: relative; height: 340px; margin: 0 0 18px; border-radius: 18px; overflow: hidden; isolation: isolate;
+  box-shadow: 0 26px 44px -30px rgba(43, 32, 20, .7), inset 0 0 0 1px rgba(43, 32, 20, .14); }
+.xd-desk .xd-wall { position: absolute; inset: 0 0 30%; z-index: -3;
+  background: radial-gradient(34% 70% at 84% 30%, rgba(255, 214, 140, .55), transparent 70%), radial-gradient(70% 90% at 30% 0%, rgba(255, 246, 225, .5), transparent 70%),
+    linear-gradient(180deg, #e2cfa8, #cfb486); }
+.xd-desk .xd-wall::before { content: ""; position: absolute; inset: 0; opacity: .55; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* سطح المكتب: صورة خشب حقيقية، أغمق في العمق، وحافة أمامية */
+.xd-desk .xd-top { position: absolute; inset: 70% 0 0; z-index: -2; background: url("/m/img/organizations/media-wood.webp") center 40% / 100% auto, #6b3f1f; filter: brightness(.62) saturate(.85) contrast(1.05); }
+.xd-desk .xd-top::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 4, .55), transparent 40%, rgba(20, 10, 4, .35)); }
+.xd-desk .xd-top::after { content: ""; position: absolute; inset: auto 0 0; height: 16px; background: linear-gradient(180deg, rgba(255, 220, 170, .18), rgba(20, 10, 4, .65)); }
+.xd-desk .xd-lamp { position: absolute; z-index: -1; right: -6%; top: -30%; width: 46%; height: 120%; pointer-events: none;
+  background: radial-gradient(45% 45% at 50% 50%, rgba(255, 205, 120, .32), transparent 70%); animation: xdLamp 7s ease-in-out infinite; }
+@keyframes xdLamp { 0%, 100% { opacity: 1; } 48% { opacity: .9; } 50% { opacity: .78; } 52% { opacity: .94; } }
+.xd-desk .xd-vig { position: absolute; inset: 0; z-index: 3; pointer-events: none; box-shadow: inset 0 0 90px rgba(40, 24, 10, .35); }
+/* ورقة صغيرة على الجدار */
+.xd-desk .xd-note { position: absolute; top: 26px; left: 30px; z-index: 1; max-width: 230px; padding: 12px 16px 14px; transform: rotate(-2.5deg);
+  background: linear-gradient(180deg, #fbf4e2, #efe2c3); color: #2b2014; box-shadow: 0 12px 22px -14px rgba(0, 0, 0, .6); font-size: 12.5px; line-height: 1.8; }
+.xd-desk .xd-note b { display: block; font-family: "Aref Ruqaa", "Amiri", serif; font-size: 21px; line-height: 1.3; }
+.xd-desk .xd-note::before { content: ""; position: absolute; top: -9px; left: 50%; width: 64px; height: 18px; margin-left: -32px; transform: rotate(3deg);
+  background: rgba(238, 224, 188, .85); box-shadow: 0 0 0 1px rgba(160, 130, 80, .2); }
+
+/* القطع: صور حقيقية بظل تلامس على الخشب */
+.xd-desk .xd-o { position: absolute; z-index: 2; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+.xd-desk .xd-o img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 12px rgba(25, 12, 4, .45)) sepia(.12) saturate(.92); transition: filter .45s; }
+.xd-desk .xd-o::after { content: ""; position: absolute; z-index: -1; left: 6%; right: 6%; bottom: -6px; height: 18px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(15, 6, 2, .65), transparent); transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .45s; }
+.xd-desk .xd-o:hover, .xd-desk .xd-o:focus-visible { transform: translateY(-6px); outline: none; }
+.xd-desk .xd-o:hover::after, .xd-desk .xd-o:focus-visible::after { transform: translateY(6px) scale(.88); opacity: .7; }
+.xd-desk .xd-o:hover img, .xd-desk .xd-o:focus-visible img { filter: drop-shadow(0 22px 16px rgba(25, 12, 4, .4)) sepia(0) saturate(1.05) brightness(1.04); }
+.xd-desk .xd-reel { left: 4.5%; bottom: 13%; width: 118px; }
+.xd-desk .xd-radio { left: 17%; bottom: 13%; width: 150px; }
+.xd-desk .xd-tv { left: 36%; bottom: 13.5%; width: 290px; }
+.xd-desk .xd-type { left: 68%; bottom: 11%; width: 255px; }
+/* شاشة التلفاز تتوهج عند المرور */
+.xd-desk .xd-tv .xd-glow { position: absolute; left: 37%; top: 16%; width: 29%; height: 58%; border-radius: 22%; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background: radial-gradient(60% 60% at 50% 45%, rgba(190, 225, 255, .75), rgba(120, 170, 210, .25) 60%, transparent 75%); transition: opacity .35s; }
+.xd-desk .xd-tv:hover .xd-glow, .xd-desk .xd-tv:focus-visible .xd-glow { opacity: 1; animation: xdTvFlick 1.6s steps(6) infinite; }
+@keyframes xdTvFlick { 50% { opacity: .82; } }
+.xd-desk .xd-reel:hover img { animation: xdSpin 2.4s linear infinite; }
+@keyframes xdSpin { to { transform: rotate(-360deg); } }
+
+/* البطاقة الورقية تحت كل قطعة */
+.xd-desk .xd-tag { position: absolute; left: 50%; bottom: -30px; z-index: 3; display: inline-flex; align-items: center; gap: 7px; padding: 6px 15px; white-space: nowrap;
+  transform: translateX(-50%) rotate(var(--r, -2deg)); background: #f4ead3; color: #2b2014; font-size: 15px; font-weight: 900;
+  clip-path: polygon(3% 8%, 50% 0, 97% 6%, 100% 50%, 96% 94%, 50% 100%, 4% 92%, 0 50%); box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .5);
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), background .3s, color .3s; }
+.xd-desk .xd-tag svg { width: 16px; height: 16px; color: #9b2f22; }
+.xd-desk .xd-o:hover .xd-tag, .xd-desk .xd-o:focus-visible .xd-tag { transform: translateX(-50%) rotate(0) scale(1.06); background: #063135; color: #f1ddae; }
+.xd-desk .xd-o:hover .xd-tag svg, .xd-desk .xd-o:focus-visible .xd-tag svg { color: #f1ddae; }
+.xd-desk .xd-tv .xd-tag { --r: 2deg; } .xd-desk .xd-radio .xd-tag { --r: -3deg; } .xd-desk .xd-reel .xd-tag { --r: 3deg; }
+
+/* الجزء الذي وصلت إليه: يتوهج بالذهبي لحظة */
+.xd-flash { animation: xdFlash 1.8s ease-out; border-radius: 10px; }
+@keyframes xdFlash { 0%, 30% { box-shadow: 0 0 0 3px rgba(201, 163, 92, .9), 0 0 0 12px rgba(230, 201, 138, .25); background-color: rgba(241, 221, 174, .35); } 100% { box-shadow: 0 0 0 0 rgba(201, 163, 92, 0); background-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .xd-desk *, .xd-flash { animation: none !important; transition: none !important; } }
+

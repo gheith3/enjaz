@@ -213,4 +213,37 @@
   })();
 })();
 
+/* ٣٠ نوفمبر ٢٠٢٦ — (الهاتف، كالكمبيوتر) شعارات الاتحادات الشفافة: يضع الصورة المحددة في --fed-art مصدرًا للشعار (يعمل في كل المتصفحات ومنها Firefox). */
+(function () {
+  if (!matchMedia('(max-width: 760px)').matches) return;
+  var tries = 0;
+  (function wait() {
+    var links = document.querySelectorAll('.xo-grp[data-k="sport"] a');
+    if (!links.length) { if (tries++ < 80) setTimeout(wait, 120); return; }
+    links.forEach(function (a) {
+      var img = a.querySelector('.lg img'), v = getComputedStyle(a).getPropertyValue('--fed-art').trim();
+      var m = v.match(/^url\(\s*["']?(.*?)["']?\s*\)$/);
+      if (img && m && img.getAttribute('src') !== m[1]) { img.removeAttribute('srcset'); img.setAttribute('src', m[1]); }
+    });
+  })();
+})();
+
+/* ٣٠ نوفمبر ٢٠٢٦ — أسماء الاتحادات (الهاتف) في سطرين: حجم خط واحد لكل الأسماء، يصغر حتى يتّسع أطولها في سطرين */
+(function () {
+  if (!matchMedia('(max-width: 760px)').matches) return;
+  function fit() {
+    var bs = [].filter.call(document.querySelectorAll('.xo-grp[data-k="sport"] .bd .in > a:not(.xo-more) > b'), function (b) { return b.offsetParent; });
+    if (!bs.length) return false;
+    var size = 12;
+    var over = function () { return bs.some(function (b) { var lh = parseFloat(getComputedStyle(b).lineHeight); return b.scrollHeight > lh * 2.5; }); };   // سطران (مع هامش التقريب)، لا ثلاثة
+    bs.forEach(function (b) { b.style.setProperty('font-size', size + 'px', 'important'); });
+    while (size > 8 && over()) { size -= .25; bs.forEach(function (b) { b.style.setProperty('font-size', size + 'px', 'important'); }); }
+    return true;
+  }
+  // القائمة تُفتح عند الضغط: يُضبط الحجم حين تظهر الأسماء، وعند تغيّر المقاس
+  document.addEventListener('click', function () { setTimeout(fit, 60); setTimeout(fit, 450); }, true);
+  addEventListener('resize', function () { setTimeout(fit, 120); });
+  if (document.fonts) document.fonts.ready.then(fit);
+})();
+
 }

@@ -101,4 +101,32 @@
   });
 })();
 
+/* ٣٠ نوفمبر ٢٠٢٦ — «محطات» (الهاتف، كالكمبيوتر): التاريخ المتغيّر وعنوانه يمينًا، وصورة المحطة يسارًا في إطار ذهبي تتبدل مع المحطة.
+   الصور مؤقتة (أول صورة في «ذاكرة الجامعة») حتى تُحدَّد صورة لكل محطة: ضع روابطها في IMGS بالترتيب (٢٠٠١، ٢٠٠٧، ٢٠٠٨، ٢٠٢٤، ٢٠٢٥، ٢٠٢٦، ٢٠٢٦) */
+(function () {
+  if (!matchMedia('(max-width: 760px)').matches) return;
+  var IMGS = [];
+  var tries = 0;
+  (function wait() {
+    var box = document.querySelector('#u-ms .x-sf'), board = box && box.querySelector('.x-sf-board'), yb = box && box.querySelectorAll('.x-sf-years button');
+    if (!board || !yb.length) { if (tries++ < 120) setTimeout(wait, 150); return; }
+    if (board.querySelector('.xm-sf-ph')) return;
+    var heroImg = document.querySelector('#u-lib img') || document.querySelector('.u-hero img');
+    var TMP = heroImg ? (heroImg.currentSrc || heroImg.src) : '';
+    var ph = document.createElement('figure'); ph.className = 'xm-sf-ph'; ph.setAttribute('aria-hidden', 'true');
+    ph.innerHTML = '<img alt="" class="on"><img alt="">'; board.appendChild(ph); board.classList.add('xm-sf-split');
+    var im = ph.querySelectorAll('img'), shown = -1, front = 0;
+    function sync() {
+      var i = [].findIndex.call(yb, function (b) { return b.classList.contains('on'); }); if (i < 0) i = 0;
+      if (i === shown) return; shown = i;
+      var src = IMGS[i] || TMP, next = im[1 - front];
+      if (!src || im[front].getAttribute('src') === src) { if (!im[front].getAttribute('src') && src) im[front].src = src; return; }
+      next.src = src; next.classList.add('on'); im[front].classList.remove('on'); front = 1 - front;
+    }
+    im[0].src = IMGS[0] || TMP; shown = 0;
+    new MutationObserver(sync).observe(box.querySelector('.x-sf-years'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+    sync();
+  })();
+})();
+
 }
