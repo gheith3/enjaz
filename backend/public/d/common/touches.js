@@ -21,5 +21,25 @@
   })();
 })();
 
+/* (٣٠ نوفمبر) الشريط العلوي: «تواصل معنا» يصبح «تواصل» (يليه «شاركنا إنجازك» بالذهبي ثم البحث) */
+(function () {
+  var tries = 0;
+  (function wait() {
+    var a = document.querySelector('.site-header .dnav a[href$="/contact"]');
+    if (!a) { if (tries++ < 60) setTimeout(wait, 100); return; }
+    if (a.textContent.trim() === 'تواصل معنا') a.textContent = 'تواصل';
+  })();
+})();
+
+/* (٣٠ نوفمبر) الزر الذهبي: «تواصل وشاركنا إنجازك» */
+(function () {
+  var tries = 0;
+  (function wait() {
+    var b = document.querySelector('.site-header .t-share');
+    if (!b) { if (tries++ < 60) setTimeout(wait, 100); return; }
+    b.textContent = 'تواصل وشاركنا إنجازك';
+  })();
+})();
+
 
 }

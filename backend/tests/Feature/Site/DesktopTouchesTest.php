@@ -33,6 +33,18 @@ class DesktopTouchesTest extends TestCase
         }
     }
 
+    public function test_the_home_page_decides_its_logo_intro_in_the_head_with_the_logo_embedded(): void
+    {
+        Page::syncFromConfig();
+
+        $home = $this->get('/')->assertOk()->getContent();
+        $head = substr($home, 0, strpos($home, '</head>'));
+        $this->assertStringContainsString("classList.add('xd-intro')", $head);
+        $this->assertStringContainsString('url("data:image/svg+xml;base64,', $head);
+
+        $this->assertStringNotContainsString("classList.add('xd-intro')", $this->get('/about')->assertOk()->getContent());
+    }
+
     public function test_the_layout_links_the_desktop_styles_for_wide_screens_only(): void
     {
         Page::syncFromConfig();

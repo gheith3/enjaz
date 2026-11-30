@@ -33,3 +33,193 @@
 .home-partners .partners-row--military .partner.x-mil-logo { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 10px 7px !important; }
 .home-partners .partners-row--military .partner.x-mil-logo img { width: auto !important; max-width: 100% !important; height: 48px !important; object-fit: contain !important; filter: none !important; opacity: 1 !important; flex: none; }
 .home-partners .partners-row--military .partner.x-mil-logo small { display: block; max-width: 100%; color: #063135; font-size: 11.5px; font-weight: 800; line-height: 1.3; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* (٣٠ نوفمبر) الصور المتحركة أنزل نصف سم (١٩ بكسل)، ونصف سم إضافي بين الاسم تحتها و«بالأرقام» */
+.home-achievers { margin-top: 19px !important; margin-bottom: 19px !important; }
+/* «المزيد من المبدعين»: ثابت يمين سطر الاسم (لا يتبع الاسم ولا يتحرك عند الضغط)، داخل إطار الصفحة، بتصميم زر ذهبي */
+.home-achievers .x-discover { left: auto !important; right: 8px !important; top: auto !important; bottom: -8px !important; transform: none !important; }
+.home-achievers .x-discover a { gap: 10px !important; padding: 7px 8px 7px 18px; border-radius: 999px; background: #FFFDF8; border: 1.5px solid #D9BE85;
+  box-shadow: 0 10px 22px -16px rgba(120, 86, 30, .7); color: #0B4E54 !important; font-size: 15px !important; transition: background .25s ease, border-color .25s ease, box-shadow .25s ease !important; }
+.home-achievers .x-discover a span { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #F4DFAE, #C6A15A); color: #063135; font-size: 15px; }
+.home-achievers .x-discover a:hover, .home-achievers .x-discover a:active { gap: 10px !important; background: #FBF3E1; border-color: #C6A15A; box-shadow: 0 12px 26px -16px rgba(120, 86, 30, .85); transform: none !important; }
+
+/* (٣٠ نوفمبر) رحلة عبر الزمن */
+/* السنوات في وسط دوائرها (الدائرة ٥٤ أعرض من خانتها ٣٦ فكانت تميل ٩ بكسل) */
+.t-time .tt-rail > button .th { margin-inline: -9px !important; }
+/* الدوائر أنزل نصف سم (١٩ بكسل) بلا تغيير في ارتفاع المستطيل */
+.t-time .tt-rail { margin-top: 49px !important; }
+.t-time .tt-box { padding-bottom: 15px !important; }
+/* «اقرأ القصة» عند طرف الخط من اليسار */
+.t-time .tt-copy .tt-go { justify-content: flex-end !important; text-align: left !important; }
+/* ظهور الكلام بطريقة جديدة (الأرقام كما هي): العنوان ينكشف من الأسفل كلمةً كلمة، والاسم يظهر من الضباب مع لمعة ذهبية تعبره، ثم الوسوم */
+@keyframes xdRise { from { opacity: 0; transform: translateY(70%); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); } }
+@keyframes xdFocus { from { opacity: 0; filter: blur(8px); letter-spacing: .12em; } to { opacity: 1; filter: none; letter-spacing: normal; } }
+@keyframes xdSheen { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@keyframes xdPop { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .t-time .tt-copy.xd-in .tt-title .xd-w { display: inline-block; animation: xdRise .6s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 80ms) both; }
+  .t-time .tt-copy.xd-in .tt-name { animation: xdFocus .8s cubic-bezier(.2, .8, .2, 1) .25s both; position: relative; }
+  .t-time .tt-copy.xd-in .tt-name::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 35%, rgba(255, 240, 200, .55) 50%, transparent 65%) no-repeat;
+    background-size: 250% 100%; animation: xdSheen 1.1s ease-out .9s both; mix-blend-mode: soft-light; }
+  .t-time .tt-copy.xd-in .tt-chips > * { animation: xdPop .45s cubic-bezier(.3, 1.5, .5, 1) both; }
+  .t-time .tt-copy.xd-in .tt-chips > :nth-child(1) { animation-delay: .7s; } .t-time .tt-copy.xd-in .tt-chips > :nth-child(2) { animation-delay: .82s; }
+  .t-time .tt-copy.xd-in .tt-go { animation: xdPop .45s ease .95s both; }
+}
+
+/* (٣٠ نوفمبر) الرياضة: العنوان أبيض واضح، والخلفية أفتح قليلًا */
+.home-sports h2 { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+.home-sports { background: radial-gradient(80% 50% at 85% 0, rgba(241, 214, 152, .18), transparent 70%), linear-gradient(165deg, #16838C 0%, #0B5A61 100%) !important; }
+
+/* (٣٠ نوفمبر) عائشة السيفي: تظهر الصورة كاملة، وبعدها بثانية تبدأ حركة الخطوط (الصورة تظهر في ١٫٣٥ ثانية) */
+@media (prefers-reduced-motion: no-preference) {
+  .aisha-feature.is-visible .aisha-orbit { animation-delay: 2.35s !important; }
+  .aisha-feature.is-visible .aisha-orbit-back { animation-delay: 2.35s !important; }
+  .aisha-feature.is-visible .aisha-green-back { animation-delay: 2.5s !important; }
+  .aisha-feature.is-visible .aisha-orbit-front, .aisha-feature.is-visible .aisha-green-front { animation-delay: 2.95s !important; }
+}
+
+/* (٣٠ نوفمبر) الأدب: التدرّج الداكن أسفل الصور أغمق بنسبة ١٠٪ */
+.home-culture .person::after { background: linear-gradient(180deg, transparent 40%, rgba(110, 77, 30, .45) 72%, rgba(56, 39, 13, .95) 100%) !important; }
+
+/* (٣٠ نوفمبر) عائشة السيفي: رسم الخطوط أسرع (بعد ظهور الصورة بثانية كما هو) */
+@media (prefers-reduced-motion: no-preference) {
+  .aisha-feature.is-visible .aisha-orbit-back { animation-duration: .45s !important; }
+  .aisha-feature.is-visible .aisha-green-back { animation-duration: .3s !important; animation-delay: 2.45s !important; }
+  .aisha-feature.is-visible .aisha-orbit-front, .aisha-feature.is-visible .aisha-green-front { animation-duration: .95s !important; animation-delay: 2.6s !important; }
+}
+/* (٣٠ نوفمبر) «المزيد من المبدعين»: يسارًا، ومستطيله أصغر */
+.home-achievers .x-discover { left: 8px !important; right: auto !important; }
+.home-achievers .x-discover a { gap: 7px !important; padding: 4px 5px 4px 13px !important; font-size: 13.5px !important; border-width: 1px !important; }
+.home-achievers .x-discover a span { width: 22px !important; height: 22px !important; font-size: 12px !important; }
+
+/* (٣٠ نوفمبر) «المزيد من المبدعين»: زر ذهبي صغير */
+.home-achievers .x-discover a { gap: 5px !important; padding: 3px 4px 3px 10px !important; font-size: 12px !important; border: 0 !important; color: #3E2A0C !important;
+  background: linear-gradient(135deg, #F7E3B0, #D4AE63 55%, #B98A3A) !important; box-shadow: 0 6px 14px -8px rgba(120, 86, 30, .8) !important; }
+.home-achievers .x-discover a span { width: 18px !important; height: 18px !important; font-size: 10px !important; background: rgba(255, 255, 255, .55) !important; color: #3E2A0C !important; }
+.home-achievers .x-discover a:hover { background: linear-gradient(135deg, #FBEBC4, #DDB86E 55%, #C29545) !important; }
+/* (٣٠ نوفمبر) عائشة السيفي: الخطوط تنطلق مباشرة مع ظهور الصورة (بلا انتظار)، وبسرعة الرسم الأصلية */
+@media (prefers-reduced-motion: no-preference) {
+  .aisha-feature.is-visible .aisha-orbit, .aisha-feature.is-visible .aisha-orbit-back { animation-delay: .55s !important; }
+  .aisha-feature.is-visible .aisha-orbit-back { animation-duration: .75s !important; }
+  .aisha-feature.is-visible .aisha-green-back { animation-duration: .45s !important; animation-delay: .7s !important; }
+  .aisha-feature.is-visible .aisha-orbit-front { animation-duration: 1.7s !important; animation-delay: .95s !important; }
+  .aisha-feature.is-visible .aisha-green-front { animation-duration: 1.65s !important; animation-delay: .95s !important; }
+}
+
+/* (٣٠ نوفمبر) «المزيد من المبدعين»: أصغر بنسبة ٤٠٪، ومحاذٍ للحافة اليسرى لآخر صورة (touches.js يضبط --xd-left) */
+.home-achievers .x-discover { zoom: .6; left: calc(var(--xd-left, 8px) / .6) !important; bottom: -4px !important; }
+
+/* (٣٠ نوفمبر) الرياضة: عائشة يمينًا وفاطمة النبهانية يسارًا — ستة رياضيين في الصف */
+.home-sports .sports-grid { grid-template-columns: repeat(6, minmax(0, 158px)) !important; justify-content: center !important; gap: 18px !important; }
+.home-sports .sports-grid:has(> a.sports-person[href$="/mohammed-almashaikhi"]) { grid-template-columns: repeat(6, minmax(0, 158px)) !important; }
+.home-sports .xd-sp .xd-sp-photo { position: relative; overflow: hidden; isolation: isolate; }
+.home-sports .xd-sp figure { position: absolute; inset: 14px 14px 0; margin: 0; border-radius: 16px 16px 0 0; overflow: hidden; z-index: 2; box-shadow: 0 0 0 2px rgba(244, 223, 174, .55), 0 -10px 24px -14px rgba(0, 0, 0, .6); }
+.home-sports .xd-sp figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.home-sports .xd-fatma figure img { object-position: 34% 30%; }
+.home-sports .xd-sp .xd-fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.home-sports .xd-sp .xd-fx b { position: absolute; display: block; }
+/* عائشة — البولنج: مسار بخطوط ذهبية تتجه نحو العمق، وكرة مضيئة تتدحرج ذهابًا وإيابًا */
+.home-sports .xd-aisha .lane { inset: 0; background: repeating-linear-gradient(90deg, transparent 0 18px, rgba(244, 223, 174, .22) 18px 20px);
+  -webkit-mask: linear-gradient(0deg, #000 30%, transparent); mask: linear-gradient(0deg, #000 30%, transparent); transform: perspective(160px) rotateX(48deg); transform-origin: 50% 100%; animation: xdLane 1.6s linear infinite; }
+@keyframes xdLane { to { background-position: 40px 0; } }
+.home-sports .xd-aisha .ball { left: 10px; bottom: 8px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9FE3DC, #0E6E76 60%, #063135);
+  box-shadow: 0 0 14px rgba(126, 226, 201, .7); animation: xdRoll 4.2s ease-in-out infinite alternate; }
+@keyframes xdRoll { from { transform: translateX(0) rotate(0); } to { transform: translateX(110px) rotate(540deg); } }
+.home-sports .xd-aisha .pins { right: 8px; top: 10px; width: 30px; height: 18px; background: radial-gradient(circle, #FFF6DD 0 3px, transparent 3.5px) 0 0 / 10px 9px; opacity: .55; animation: xdPins 4.2s ease-in-out infinite alternate; }
+@keyframes xdPins { 0%, 80% { transform: none; opacity: .55; } 100% { transform: rotate(14deg) translateY(-3px); opacity: .9; } }
+/* فاطمة — التنس: خطوط ملعب وكرة تنس ترتد في قوس */
+.home-sports .xd-fatma .court { inset: 10px; border: 1.5px solid rgba(255, 255, 255, .22); border-radius: 6px;
+  background: linear-gradient(90deg, transparent calc(50% - .75px), rgba(255, 255, 255, .22) calc(50% - .75px) calc(50% + .75px), transparent 0), linear-gradient(0deg, transparent 30%, rgba(255, 255, 255, .18) 30% calc(30% + 1.5px), transparent 0); }
+.home-sports .xd-fatma .tball { left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F4FF9C, #C8E021 60%, #8FA514);
+  box-shadow: 0 0 12px rgba(220, 240, 80, .7); offset-path: path('M 10 150 Q 75 -20 140 150'); animation: xdBounce 2.4s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes xdBounce { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) { .home-sports .xd-sp .xd-fx b { animation: none !important; } }
+/* (٣٠ نوفمبر) «المزيد من المبدعين» أكبر بنسبة ٢٠٪ (من ٠٫٦ إلى ٠٫٧٢)، وما زال محاذيًا لآخر صورة من اليسار */
+.home-achievers .x-discover { zoom: .72; left: calc(var(--xd-left, 8px) / .72) !important; }
+.home-achievers { margin-top: 57px !important; }  /* (٣٠ نوفمبر) الصور المتحركة تحت البنر أنزل ككتلة ١ سم إضافي (٣٨ بكسل): من ١٩ إلى ٥٧ */
+
+/* ٣٠ نوفمبر ٢٠٢٦ — عرض صورتي فاطمة وعائشة فوق حركة الملعب والبولنج داخل حدود بطاقتيهما. */
+@media (min-width: 1100px) {
+  .home-sports .xd-sp figure:has(.sports-cutout) {
+    inset: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .home-sports .xd-sp figure .sports-cutout {
+    object-fit: contain;
+    object-position: center bottom;
+  }
+}
+
+/* ٣٠ نوفمبر ٢٠٢٦ — تقريب الوجهين وتوزيع أسهم المؤسسات بالتناوب على طرفي الصفوف. */
+@media (min-width: 1100px) {
+  .home-sports .xd-sp figure .sports-cutout {
+    object-fit: cover;
+    object-position: center top;
+    object-view-box: inset(0 16% 61% 16%);
+  }
+  .home-partners .partners-row { position: relative; }
+  .home-partners .partners-row:is(.partners-row--government, .partners-row--military) { padding-left: 40px; }
+  .home-partners .partners-row:is(.partners-row--private, .partners-row--sports) { padding-right: 40px; }
+  .home-partners .xd-sector-toggle {
+    position: absolute; left: 5px; top: 50%; margin-top: -14px;
+    display: grid; place-items: center; width: 28px; height: 28px;
+    padding: 0; border: 0; border-radius: 50%; color: var(--sector-color, #126b70);
+    background: color-mix(in srgb, currentColor 16%, white);
+    font: 18px/1 sans-serif; cursor: pointer;
+  }
+  .home-partners :is(.partners-row--private, .partners-row--sports) .xd-sector-toggle { left: auto; right: 5px; }
+  .home-partners .xd-sector-toggle[aria-expanded="true"] { transform: rotate(180deg); }
+  .home-partners .partners-marquee[hidden] { display: none !important; }
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .home-partners .xd-sector-toggle[aria-expanded="false"] { animation: xdSectorBob 1.6s ease-in-out infinite; }
+}
+@keyframes xdSectorBob { 50% { translate: 0 5px; } }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — أسهم المؤسسات تتحرك أفقيًا باتجاه القطاع في حالتي الفتح والطي. */
+@media (min-width: 1100px) {
+  .home-partners .partners-row .xd-sector-toggle {
+    --sector-step: -4px;
+    --sector-angle: -135deg;
+    transform: none;
+    font-size: 0;
+  }
+  .home-partners .xd-sector-toggle::before {
+    content: "";
+    grid-area: 1 / 1;
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(var(--sector-angle));
+  }
+  .home-partners .partners-row:is(.partners-row--private, .partners-row--sports) { padding-right: 0; }
+  .home-partners :is(.partners-row--private, .partners-row--sports) h3 > .xd-sector-toggle {
+    --sector-step: 4px;
+    --sector-angle: 45deg;
+    position: static;
+    margin: 0;
+    flex: 0 0 28px;
+  }
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .home-partners .partners-row .xd-sector-toggle[aria-expanded] { animation: xdSectorSlide 1.6s ease-in-out infinite; }
+}
+@keyframes xdSectorSlide { 0%, 100% { translate: 0 0; } 50% { translate: var(--sector-step) 0; } }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — سهم مستقل عند حافة شريط الشعارات خارج إطار عنوان القطاع. */
+@media (min-width: 1100px) {
+  .home-partners .partners-row:is(.partners-row--government, .partners-row--military) { padding-left: 0; }
+  .home-partners .xd-sector-strip { display: flex; align-items: center; gap: 8px; min-width: 0; direction: rtl; }
+  .home-partners .xd-sector-strip .partners-marquee { flex: 1; min-width: 0; }
+  .home-partners .partners-row .xd-sector-strip .xd-sector-toggle {
+    position: static; margin: 0; flex: 0 0 28px;
+  }
+  .home-partners :is(.partners-row--private, .partners-row--sports) .xd-sector-strip .xd-sector-toggle {
+    order: -1; --sector-step: 4px; --sector-angle: 45deg;
+  }
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .home-partners .xd-sector-strip .xd-sector-toggle { animation: xdSectorSlide 1.6s ease-in-out infinite; }
+}

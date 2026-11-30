@@ -103,6 +103,21 @@ class AchievementPagesTest extends TestCase
         $this->assertLessThan(strpos($html, '<h3>اكتشاف في الوراثة البشرية</h3>'), strpos($html, '<h3>جائزة كتارا للرواية</h3>'));
     }
 
+    public function test_the_first_render_has_the_desktop_page_size_and_phones_switch_to_thirteen_without_a_jump(): void
+    {
+        foreach (range(1, 20) as $i) {
+            $this->achievement(['achieved_at' => '2020-01-'.str_pad((string) $i, 2, '0', STR_PAD_LEFT)]);
+        }
+
+        $html = Livewire::test(AchievementsIndex::class, ['sitePage' => Page::forKey('achievements')])
+            ->assertSet('perPage', 16)
+            ->html();
+
+        $this->assertStringContainsString('data-per-page="16"', $html);
+        $this->assertStringContainsString("\$wire.set('perPage', 13)", $html);
+        $this->assertStringContainsString('[data-results][data-per-page="16"] > :nth-child(n+14) { display: none; }', $html);
+    }
+
     public function test_honour_board_is_not_repeated_in_the_grid(): void
     {
         $this->achievement(['title' => ['ar' => 'إنجاز لوحة الشرف'], 'is_featured' => true]);

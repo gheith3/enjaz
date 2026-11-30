@@ -177,5 +177,33 @@
   })();
 })();
 
+/* ٣٠ نوفمبر ٢٠٢٦ — عرض النسخ الشفافة من شعارات الكليات عند عرض البطاقات أو تصفيتها. */
+(function () {
+  var colleges = new Set('bayan cbfs gcet gulf icem imco majan mazoon mcbs mec muscatcollege ochs ocmt odc otc scd zahra'.split(' '));
+  function update() {
+    document.querySelectorAll('.u-group[data-g="college"] a.u-card').forEach(function (card) {
+      var slug = new URL(card.href).pathname.split('/').filter(Boolean).pop();
+      var box = card.querySelector('.u-logo');
+      if (!colleges.has(slug) || !box) return;
+      var src = '/m/img/organizations/college-' + slug + (slug === 'majan' ? '.svg' : '.png');
+      var img = box.querySelector('img');
+      if (!img) {
+        img = document.createElement('img');
+        img.alt = '';
+        box.replaceChildren(img);
+      }
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    });
+  }
+  update();
+  /* يراقب قائمة المؤسسات وحدها (لا الصفحة كلها)، ويجمع التغييرات المتتالية في تحديث واحد */
+  var group = document.querySelector('.u-group[data-g="college"]'), queued = false;
+  var root = (group && group.parentElement) || document.body;
+  new MutationObserver(function () {
+    if (queued) return; queued = true;
+    requestAnimationFrame(function () { queued = false; update(); });
+  }).observe(root, {childList: true, subtree: true});
+})();
+
 
 }

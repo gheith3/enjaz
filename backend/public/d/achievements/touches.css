@@ -3,3 +3,26 @@
 /* (٢٩ نوفمبر) خانة البحث في القسم: بلا الإطار الذهبي المربّع حولها عند الضغط؛ تبقى حافتها الذهبية الناعمة على شكلها المستدير */
 .ah2-search:focus-within, .ap-search:focus-within { box-shadow: none !important; }
 .ah2-search input:focus, .ap-search input:focus { outline: none !important; box-shadow: 0 0 0 3px rgba(230, 201, 138, .35), 0 14px 30px -14px rgba(0, 0, 0, .6) !important; }
+
+/* (٣٠ نوفمبر) الحركة في صفحتي الإنجازات والمنجزين (touches.js) */
+/* ١) مستطيل الاتحادات: حركة واحدة ناعمة (كان يتحرك مرتين: معاينة فورية ثم مرة ثانية حين يصل رد الخادم) */
+.ach-filters.x-fed-on .fed-panel.open .fed-inner, .ach-filters.x-fed-on .fed-panel.open .fed { animation: none !important; }
+.ach-filters .fed-panel.xd-anim { overflow: hidden !important; }
+/* ٢) تبدّل النتائج بلا وميض: خفوت خفيف أثناء التحميل، والبطاقات الجديدة تظهر بتلاشٍ ناعم بلا قفز، والصور تظهر حين تكتمل */
+[data-results].is-loading { opacity: .72 !important; transition: opacity .25s ease !important; }
+[data-results] { transition: opacity .3s ease; }
+[data-results].x-swap > * { animation: xdCardIn .38s ease both !important; }
+[data-results].x-swap > *:nth-child(n) { animation-delay: calc(min(var(--xd-i, 0), 8) * 28ms) !important; }
+@keyframes xdCardIn { from { opacity: 0; } to { opacity: 1; } }
+[data-results] img.xd-img-wait { opacity: 0; }
+[data-results] img.xd-img-in { transition: opacity .35s ease; }
+/* ٤) عند الرجوع إلى الصفحة: بلا حركات دخول (تظهر الصفحة كما تُركت) */
+html.xd-back [data-results] > *, html.xd-back .ap-hero *, html.xd-back .ah2-hero *, html.xd-back .week *, html.xd-back .ach-filters * {
+  animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
+/* ٥) صفحة المنجزين عند فتحها: البنر أولًا، ثم «منجز الأسبوع»، ثم الأقسام، ثم الصور */
+@keyframes xdSeq { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.xd-back) body:has(.ap-hero) .week { animation: xdSeq .6s cubic-bezier(.2, .8, .2, 1) .35s both; }
+  html:not(.xd-back) body:has(.ap-hero) .ach-filters { animation: xdSeq .6s cubic-bezier(.2, .8, .2, 1) .65s both; }
+  html:not(.xd-back) body:has(.ap-hero) .ach-filters + .section { animation: xdSeq .6s cubic-bezier(.2, .8, .2, 1) .95s both; }
+}

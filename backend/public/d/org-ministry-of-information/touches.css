@@ -379,3 +379,54 @@
 #op-story .x-np .news li p { font-size: 14px !important; line-height: 1.95 !important; text-align: justify; }
 #op-story .x-np .news li:last-child::after { display: none; }
 
+/* (٣٠ نوفمبر) «المؤسسة في سطور» بطابع الإعلام القديم: صحيفة مصفرّة، وتلفاز قديم يعرض الخبر الرئيسي، وميكروفون مذيع قديم بجانب الترويسة */
+#op-story .x-np { position: relative; background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 248, 228, .9), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(120, 90, 40, .035) 0 1px, transparent 1px 3px),
+    radial-gradient(140% 120% at 100% 100%, rgba(150, 110, 50, .22), transparent 55%),
+    radial-gradient(140% 120% at 0% 100%, rgba(150, 110, 50, .18), transparent 55%),
+    #EFE2C2 !important;
+  box-shadow: inset 0 0 0 1px rgba(90, 64, 24, .35), inset 0 0 0 6px #EFE2C2, inset 0 0 0 7px rgba(90, 64, 24, .3), inset 0 0 60px rgba(120, 85, 30, .25), 0 22px 40px -26px rgba(60, 40, 10, .6) !important; }
+/* الترويسة: اسم الصحيفة بخط الرقعة، وميكروفون المذيع */
+#op-story .x-np .mast { position: relative; padding-inline: 90px !important; }
+#op-story .x-np .mast b { font-family: "Aref Ruqaa", serif !important; font-size: 40px !important; color: #2B2013 !important; }
+#op-story .x-np .xd-mic { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 62px; height: 86px; }
+#op-story .x-np .xd-mic .air { position: absolute; right: -6px; top: -4px; padding: 2px 6px; border-radius: 4px; background: #B3261E; color: #fff; font-size: 9px; font-weight: 900; letter-spacing: .5px;
+  box-shadow: 0 0 10px rgba(179, 38, 30, .7); animation: xdAir 1.6s ease-in-out infinite; }
+@keyframes xdAir { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+/* الأرقام: كأختام مطبعة */
+#op-story .x-np .nums > div b { color: #6E1D14 !important; font-family: "Aref Ruqaa", serif !important; font-size: 36px !important; }
+#op-story .x-np .nums > div small { color: #4A3B24 !important; }
+/* الخبر الرئيسي داخل تلفاز قديم: إطار خشبي، شاشة بخطوط المسح وتوهّج، ومقابض */
+#op-story .x-np .lead { position: relative; padding: 0 !important; border: 0 !important; background: none !important; display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 92px !important; grid-template-rows: auto auto !important; column-gap: 0 !important; margin: 16px auto 22px !important; max-width: 860px;
+  border-radius: 26px; padding: 18px !important; background: linear-gradient(160deg, #6B4423, #3E2612 70%) !important;
+  box-shadow: inset 0 2px 0 rgba(255, 220, 170, .25), inset 0 -3px 0 rgba(0, 0, 0, .35), 0 18px 30px -18px rgba(40, 20, 5, .8) !important; }
+#op-story .x-np .lead::before { content: ""; grid-column: 1; grid-row: 1 / span 2; border-radius: 40px / 28px; background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 3px),
+    radial-gradient(90% 80% at 50% 45%, #1F4C4A, #0B1E1E 75%); box-shadow: inset 0 0 40px rgba(0, 0, 0, .8), inset 0 0 0 3px #1A0F06; z-index: 0; }
+#op-story .x-np .lead > .dl, #op-story .x-np .lead > b, #op-story .x-np .lead > p { grid-column: 1 !important; position: relative; z-index: 1; padding-inline: 36px !important; border: 0 !important; text-align: center !important; }
+#op-story .x-np .lead > .dl { grid-row: 1 !important; align-self: end; padding-top: 26px !important; color: #E6C177 !important; font-size: 13px !important; letter-spacing: 1px; }
+#op-story .x-np .lead > b { grid-row: 1 !important; align-self: end; margin-top: 48px; color: #EFFFF6 !important; text-shadow: 0 0 12px rgba(160, 255, 220, .45); font-size: 36px !important; }
+#op-story .x-np .lead > p { grid-row: 2 !important; margin: 0 !important; padding-bottom: 28px !important; color: rgba(225, 245, 235, .85) !important; font-size: 15.5px !important; line-height: 2 !important; }
+#op-story .x-np .lead::after { content: ""; grid-column: 2; grid-row: 1 / span 2; margin: 6px 0 6px 18px; border-radius: 14px; background:
+    radial-gradient(circle at 50% 22%, #C9A55C 0 15px, #6B4B1F 16px 18px, transparent 19px),
+    radial-gradient(circle at 50% 52%, #C9A55C 0 15px, #6B4B1F 16px 18px, transparent 19px),
+    repeating-linear-gradient(0deg, #2A1A0B 0 3px, #4A311A 3px 6px) 50% 88% / 54px 40px no-repeat,
+    linear-gradient(180deg, #5A3A1C, #3A240F); box-shadow: inset 0 0 0 1px rgba(255, 220, 170, .15); }
+#op-story .x-np .lead.xd-tune > b, #op-story .x-np .lead.xd-tune > p { animation: xdTune .9s steps(6) both; }
+@keyframes xdTune { 0% { opacity: 0; filter: blur(3px); transform: scaleY(.04); } 40% { opacity: .9; transform: scaleY(1.05); } 60% { opacity: .5; } 100% { opacity: 1; filter: none; transform: none; } }
+/* المحطات: أخبار في صحيفة قديمة بعناوين الرقعة */
+#op-story .x-np h3.sec span { background: #EFE2C2 !important; color: #2B2013 !important; }
+#op-story .x-np .news li b { font-family: "Aref Ruqaa", serif !important; font-size: 23px !important; color: #2B2013 !important; }
+#op-story .x-np .news li p { color: #3F3220 !important; }
+#op-story .x-np .news li .dl { color: #6E1D14 !important; font-weight: 900; }
+/* تصحيح التلفاز: الشاشة والمقابض تظهر، والتاريخ فوق الاسم ثم النص (ثلاثة صفوف) */
+#op-story .x-np .lead { grid-template-rows: auto auto auto !important; }
+#op-story .x-np .lead::before { content: "" !important; display: block !important; grid-row: 1 / span 3 !important; }
+#op-story .x-np .lead::after { content: "" !important; display: block !important; grid-row: 1 / span 3 !important; }
+#op-story .x-np .lead > .dl { grid-row: 1 !important; align-self: auto !important; padding-top: 30px !important; }
+#op-story .x-np .lead > b { grid-row: 2 !important; align-self: auto !important; margin-top: 6px !important; }
+#op-story .x-np .lead > p { grid-row: 3 !important; padding-top: 6px !important; }
+#op-story .x-np .lead::before, #op-story .x-np .lead::after { align-self: stretch !important; justify-self: stretch !important; height: auto !important; min-height: 100%; }
+

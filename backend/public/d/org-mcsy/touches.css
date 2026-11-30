@@ -228,3 +228,28 @@
 #op-story .x-map .x-hub em { font-size: 12.5px !important; }
 #op-story .x-map .x-feed .fd { font-size: 13px !important; }
 
+/* (٣٠ نوفمبر) «من النشأة إلى اليوم»: صورة بجانب كل تاريخ (من جهة البطاقة البعيدة عن الخط)، وإطار أرشيفي حتى تُضاف الصورة */
+#op-story .x-map li > div.xd-has-ph { display: grid !important; grid-template-columns: 150px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 10px 10px 10px 18px !important; }
+#op-story .x-map li > div.xd-has-ph > :not(.xd-ph) { grid-column: 2; }
+#op-story .x-map li > div.xd-has-ph > .xd-ph { grid-column: 1; grid-row: 1 / span 8; }
+#op-story .x-map li:nth-child(even) > div.xd-has-ph { grid-template-columns: minmax(0, 1fr) 150px; padding: 10px 18px 10px 10px !important; }
+#op-story .x-map li:nth-child(even) > div.xd-has-ph > :not(.xd-ph) { grid-column: 1; }
+#op-story .x-map li:nth-child(even) > div.xd-has-ph > .xd-ph { grid-column: 2; }
+#op-story .xd-ph { position: relative; margin: 0; height: 112px; align-self: stretch; min-height: 100%; border-radius: 12px; overflow: hidden; }
+#op-story .xd-ph img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.2) contrast(1.05); transition: transform 1s ease, filter .6s ease; }
+#op-story li:hover .xd-ph img, #op-story .x-hub:hover .xd-ph img { transform: scale(1.06); filter: none; }
+#op-story .xd-ph > span { position: absolute; right: 8px; bottom: 8px; padding: 1px 8px; border-radius: 6px; background: rgba(0, 0, 0, .45); color: #fff; font-size: 11.5px; font-weight: 900; }
+#op-story .xd-ph.empty { display: grid; place-content: center; justify-items: center; gap: 2px; text-align: center; color: #8A6A2E;
+  background: repeating-linear-gradient(45deg, rgba(198, 161, 90, .08) 0 8px, transparent 8px 16px), linear-gradient(160deg, #F6EEDC, #EBDDBE); box-shadow: inset 0 0 0 1px rgba(198, 161, 90, .45), inset 0 0 0 5px #F6EEDC, inset 0 0 0 6px rgba(198, 161, 90, .3); }
+#op-story .xd-ph.empty i { width: 26px; height: 20px; border-radius: 4px; border: 2px solid currentColor; position: relative; opacity: .7; }
+#op-story .xd-ph.empty i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; border: 2px solid currentColor; }
+#op-story .xd-ph.empty b { font-size: 20px; font-weight: 900; }
+#op-story .xd-ph.empty small { font-size: 10.5px; font-weight: 800; opacity: .8; }
+/* محطة التبادل ٢٠٢٠: الصورة يمين اللوحة */
+#op-story .x-hub.xd-has-ph { display: grid !important; grid-template-columns: 200px minmax(0, 1fr); column-gap: 20px; align-items: center; }
+#op-story .x-hub.xd-has-ph > :not(.xd-ph) { grid-column: 2; }
+#op-story .x-hub.xd-has-ph > .tag { grid-column: 1 / -1; justify-self: center; }
+#op-story .x-hub.xd-has-ph > .xd-ph { grid-column: 1; grid-row: 2 / span 6; height: 130px; }
+#op-story .x-hub .xd-ph.empty { background: rgba(255, 255, 255, .08); color: #F4DFAE; box-shadow: inset 0 0 0 1px rgba(244, 223, 174, .4); }
+#op-story .x-map li > div.xd-has-ph > .y, #op-story .x-hub.xd-has-ph > div { justify-self: start; width: max-content; }
+

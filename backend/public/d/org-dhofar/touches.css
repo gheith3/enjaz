@@ -273,3 +273,13 @@
 #u-about .x-pair.xd-three > .x-about { height: auto !important; overflow: visible !important; }
 #u-about .x-pair.xd-three > .x-about > * { height: auto !important; flex: none !important; }
 
+/* (٣٠ نوفمبر) «عن الجامعة»: خطوط المستطيلات أكبر (كانت بمقاسات الهاتف ٩–١٠٫٥ بكسل) */
+#u-about .x-about > .x-uni, #u-about .x-side > .x-rank { zoom: 1.22; }
+/* (٣٠ نوفمبر) ألبوم الصور «ذاكرة الجامعة»: أربع صور في الصف */
+#u-lib .lib-wall { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+/* (٣٠ نوفمبر) «محطات»: الخطوط أكبر */
+#u-ms .x-zz-road li > i { font-size: 15px !important; padding: 3px 10px !important; width: auto !important; }
+#u-ms .x-zz-road li > div b { font-size: 17px !important; line-height: 1.5 !important; }
+#u-ms .x-zz-road li > div small { font-size: 13.5px !important; line-height: 1.7 !important; }
+#u-ms .x-zz-hero b { font-size: 30px !important; } #u-ms .x-zz-hero small { font-size: 14px !important; }
+

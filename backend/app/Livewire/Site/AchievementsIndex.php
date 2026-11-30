@@ -57,8 +57,8 @@ class AchievementsIndex extends Component
     /** Fields that open the federations panel (design js/federations.js: groups by field). */
     private const FEDERATION_FIELDS = ['sports'];
 
-    /** 13 per page on phones, 16 on desktop (the browser switches it, like the design's data-page-size-desktop). */
-    public int $perPage = 13;
+    /** 16 for the desktop grid (4 × 4) from the first render; phones switch to 13 on load (the view hides the extra three until then). */
+    public int $perPage = 16;
 
     public function updated(string $property): void
     {

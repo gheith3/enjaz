@@ -1,0 +1,85 @@
+/* صفحة المنجز — للكمبيوتر فقط (يُحمَّل بشرط العرض ١١٠٠ فأكثر؛ الهاتف لا يراه) */
+
+/* (٣٠ نوفمبر) البنر: الاسم بالعربية والإنجليزية والتعريف والنجمة أكبر بنسبة ١٥٪ ككتلة واحدة */
+.profile-hero .top > .txt { zoom: 1.15; }
+
+/* (٣٠ نوفمبر) «كل منجزي …» أسفل «منجزون في نفس المجال»: زر في الوسط بإطار ذهبي (كان رابطًا صغيرًا يصعب الضغط عليه) */
+a.rel-all { display: flex !important; width: max-content; align-items: center; gap: 12px !important; margin: 22px auto 4px !important; padding: 10px 10px 10px 26px !important;
+  border-radius: 999px; background: #FFFDF8; border: 1.5px solid #D2B276; box-shadow: 0 0 0 4px rgba(210, 178, 118, .14), 0 12px 24px -16px rgba(120, 86, 30, .7);
+  color: #0B4E54 !important; font-size: 16px !important; font-weight: 800 !important; text-decoration: none !important; transition: background .25s ease, box-shadow .25s ease, border-color .25s ease; }
+a.rel-all span { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #F4DFAE, #C6A15A); color: #063135; font-size: 16px; }
+a.rel-all:hover { background: #FBF3E1; border-color: #C6A15A; box-shadow: 0 0 0 5px rgba(210, 178, 118, .2), 0 14px 28px -16px rgba(120, 86, 30, .85); }
+
+/* (٣٠ نوفمبر) «كل منجزي …»: زر أصغر بإطار ذهبي رفيع تنساب فيه لمعة */
+@keyframes xdGoldFlow { to { background-position: 0 0, 200% 0; } }
+a.rel-all { gap: 8px !important; margin: 18px auto 2px !important; padding: 6px 6px 6px 16px !important; font-size: 14px !important; border: 1.5px solid transparent !important;
+  background: linear-gradient(#FFFDF8, #FFFDF8) padding-box, linear-gradient(90deg, #E9D3A0, #C6A15A, #FFF1C9, #C6A15A, #E9D3A0) border-box !important; background-size: 100% 100%, 200% 100% !important;
+  box-shadow: 0 8px 18px -14px rgba(120, 86, 30, .7) !important; animation: xdGoldFlow 4s linear infinite; }
+a.rel-all span { width: 24px !important; height: 24px !important; font-size: 13px !important; }
+a.rel-all:hover { background: linear-gradient(#FBF3E1, #FBF3E1) padding-box, linear-gradient(90deg, #E9D3A0, #C6A15A, #FFF1C9, #C6A15A, #E9D3A0) border-box !important; background-size: 100% 100%, 200% 100% !important; }
+
+/* ٣٠ نوفمبر ٢٠٢٦ — إطار «كل منجزي المجال» بالتدرج الذهبي والظل واللمعة المعتمدة في زر التواصل. */
+@media (min-width: 1100px) {
+  a.rel-all, a.rel-all:hover {
+    position: relative;
+    overflow: hidden;
+    border-color: transparent !important;
+    background: linear-gradient(135deg, var(--t-gold-l), var(--t-gold) 50%, #C6A15A) !important;
+    box-shadow: 0 8px 20px -10px rgba(198,161,90,.7), inset 0 1px 0 rgba(255,255,255,.6) !important;
+    color: var(--t-ink) !important;
+    animation: none;
+    transition: transform .3s var(--t-ease), box-shadow .3s;
+  }
+  a.rel-all::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    right: 130%;
+    width: 40%;
+    transform: skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+    pointer-events: none;
+  }
+  a.rel-all:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px -10px rgba(198,161,90,.85), inset 0 1px 0 rgba(255,255,255,.6) !important;
+  }
+  a.rel-all:hover::after { right: -60%; transition: right .8s var(--t-ease); }
+}
+
+/* ٣٠ نوفمبر ٢٠٢٦ — مطابقة حواف زر التواصل ومقاسه وخطّه، وإزالة دائرة السهم القديمة. */
+@media (min-width: 1100px) {
+  a.rel-all, a.rel-all:hover {
+    box-sizing: border-box;
+    height: 34px !important;
+    min-height: 0 !important;
+    padding: 0 14px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    gap: 0 !important;
+    background-size: auto !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    zoom: .8;
+  }
+  a.rel-all > span[aria-hidden="true"] { display: none !important; }
+}
+
+/* ٣٠ نوفمبر ٢٠٢٦ — سهم صغير بعد اسم المجال («… الأدب ←») يتحرك حركة بسيطة نحو اليسار ويعود. */
+@keyframes xdRelNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
+@media (min-width: 1100px) {
+  a.rel-all::before {
+    content: "←";
+    order: 2;
+    display: inline-block;
+    margin-inline-start: 7px;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1;
+    animation: xdRelNudge 1.4s ease-in-out infinite;
+  }
+  a.rel-all:hover::before { animation-duration: .7s; }
+}
+@media (prefers-reduced-motion: reduce) { a.rel-all::before { animation: none; } }

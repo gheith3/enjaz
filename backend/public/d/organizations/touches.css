@@ -349,3 +349,52 @@ main section.xo-grp div.in, .xo3 section.xo-grp div.in { grid-template-columns: 
 .xo-orgs .xo-acc .bd .in a .lg { align-self: center !important; }
 .xo-orgs .xo-acc .bd .in a b { font-size: 11.5px !important; line-height: 1.6 !important; font-weight: 700 !important; }
 
+/* ٣٠ نوفمبر ٢٠٢٦ — شعارات الاتحادات بخلفيات شفافة ومحاذاة موحدة، وتصغير الأسماء أسفلها بنسبة ١٠٪. */
+.xo-grp[data-k="sport"] a[href$="/oman-athletics"] { --fed-art: url("/m/img/organizations/fed-oman-athletics.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-fa"] { --fed-art: url("/m/img/organizations/fed-oman-fa.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-hockey"] { --fed-art: url("/m/img/organizations/fed-oman-hockey.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-handball"] { --fed-art: url("/m/img/organizations/fed-oman-handball.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-basketball"] { --fed-art: url("/m/img/organizations/fed-oman-basketball.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-volleyball"] { --fed-art: url("/m/img/organizations/fed-oman-volleyball.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-shooting"] { --fed-art: url("/m/img/organizations/fed-oman-shooting.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-tennis"] { --fed-art: url("/m/img/organizations/fed-oman-tennis.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-swimming"] { --fed-art: url("/m/img/organizations/fed-oman-swimming.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-equestrian"] { --fed-art: url("/m/img/organizations/fed-oman-equestrian.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-school-sports"] { --fed-art: url("/m/img/organizations/fed-oman-school-sports.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-cycling"] { --fed-art: url("/m/img/organizations/fed-oman-cycling.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-table-tennis"] { --fed-art: url("/m/img/organizations/fed-oman-table-tennis.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-golf"] { --fed-art: url("/m/img/organizations/fed-oman-golf.png"); }
+.xo-grp[data-k="sport"] a[href$="/oman-automobile"] { --fed-art: url("/m/img/organizations/fed-oman-automobile.png"); }
+.xo-grp[data-k="sport"] a .lg img {
+  object-fit: contain;
+  object-position: center;
+}
+.xo-orgs .xo-acc .xo-grp[data-k="sport"] .bd .in > a:not(.xo-more) > b {
+  font-size: 10.35px !important;
+}
+
+/* ٣٠ نوفمبر ٢٠٢٦ — محاذاة اسم الاتحاد مع جانبي إطار الشعار والتفاف الاسم كاملًا تحته. */
+.xo-orgs .xo-acc .xo-grp[data-k="sport"] .bd .in > a:not(.xo-more) > :is(.lg, b) {
+  width: 84px !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-self: center;
+}
+.xo-orgs .xo-acc .xo-grp[data-k="sport"] .bd .in > a:not(.xo-more) > b {
+  display: block !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* ٣٠ نوفمبر ٢٠٢٦ — محاذاة أسماء المؤسسات الحكومية والخاصة والعسكرية تحت إطارات الشعارات بعرضها نفسه. */
+.xo-orgs .xo-acc .xo-grp:is([data-k="gov"], [data-k="pvt"], [data-k="mil"]) .bd .in > a:not(.xo-more) > b {
+  display: block !important;
+  width: 84px !important;
+  max-width: 100%;
+  align-self: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+

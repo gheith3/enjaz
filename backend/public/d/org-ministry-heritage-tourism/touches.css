@@ -208,3 +208,352 @@
 #op-story .x-dir-card h4 { font-size: 19px !important; }
 #op-story .x-dir-card p { font-size: 14px !important; }
 
+/* (٣٠ نوفمبر) «عن المؤسسة» — «رحلة من الموروث إلى التنمية» بتصميم جديد: درجات صاعدة كدرجات الحصن، من صون التراث إلى الشراكات،
+   تنتهي بشريط «تنمية اقتصادية واجتماعية» */
+.op-page #op-about .x-mi.x-mh { zoom: 1 !important; max-width: none !important; }
+#op-about .x-mh .x-tr-hd { display: block; text-align: center; font-size: 17px !important; font-weight: 900; color: #F4DFAE !important; margin-bottom: 14px !important; letter-spacing: .3px; }
+#op-about .x-mh .x-trl > svg { display: none !important; }
+#op-about .x-mh .x-trl { height: auto !important; }
+#op-about .x-mh .x-trl ol { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 8px; height: auto !important; margin: 0 !important; padding: 0 !important; }
+#op-about .x-mh .x-trl ol li { position: relative !important; inset: auto !important; transform: none !important; width: auto !important; margin: 0 !important; display: flex !important; flex-direction: column; align-items: center; text-align: center;
+  padding: 14px 8px 12px !important; border-radius: 14px 14px 6px 6px; background: linear-gradient(180deg, #FFFDF8, #F6EEDC); box-shadow: inset 0 0 0 1px #E6D6B0, 0 10px 18px -14px rgba(120, 86, 30, .6); }
+#op-about .x-mh .x-trl ol li:nth-child(1) { min-height: 120px; } #op-about .x-mh .x-trl ol li:nth-child(2) { min-height: 145px; }
+#op-about .x-mh .x-trl ol li:nth-child(3) { min-height: 170px; } #op-about .x-mh .x-trl ol li:nth-child(4) { min-height: 195px; }
+#op-about .x-mh .x-trl ol li:nth-child(5) { min-height: 220px; background: linear-gradient(180deg, #0F6B71, #063A3F); box-shadow: inset 0 0 0 1px rgba(244, 223, 174, .4), 0 12px 22px -14px rgba(6, 49, 53, .8); }
+#op-about .x-mh .x-trl ol li::before { content: counter(list-item, arabic-indic); position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; display: grid; place-items: center;
+  border-radius: 50%; background: linear-gradient(135deg, #F4DFAE, #C6A15A); color: #063135; font-size: 12px; font-weight: 900; box-shadow: 0 0 0 3px #FFFDF8; }
+#op-about .x-mh .x-trl ol li > i { position: static !important; display: grid !important; place-items: center; width: 40px !important; height: 40px !important; margin: auto 0 8px !important; border-radius: 12px; background: rgba(198, 161, 90, .14); color: #8A6A2E; transform: none !important; }
+#op-about .x-mh .x-trl ol li > i svg { width: 22px !important; height: 22px !important; }
+#op-about .x-mh .x-trl ol li > p { position: static !important; margin: 0 !important; transform: none !important; text-align: center !important; }
+#op-about .x-mh .x-trl ol li > p b { display: block; font-size: 13.5px !important; line-height: 1.45 !important; color: #063135; }
+#op-about .x-mh .x-trl ol li > p small { display: block; margin-top: 3px; font-size: 11px !important; line-height: 1.5 !important; color: #6B7D7E; }
+#op-about .x-mh .x-trl ol li:nth-child(5) > i { background: rgba(244, 223, 174, .16); color: #F4DFAE; }
+#op-about .x-mh .x-trl ol li:nth-child(5) > p b { color: #fff; } #op-about .x-mh .x-trl ol li:nth-child(5) > p small { color: rgba(255, 255, 255, .75); }
+#op-about .x-mh .x-trl-end { display: flex !important; align-items: center; justify-content: center; gap: 10px; margin-top: 12px !important; padding: 10px 16px !important; border-radius: 12px;
+  background: linear-gradient(90deg, #C6A15A, #F4DFAE 50%, #C6A15A); color: #063135 !important; font-size: 15px !important; font-weight: 900; }
+#op-about .x-mh .x-trl-end svg { width: 20px; height: 20px; }
+
+/* (٣٠ نوفمبر) «رؤية الوزارة» و«رسالة الوزارة»: بطاقتان متجاورتان كصفحتي مخطوطة (بلا تبويب) */
+#op-story .x-dir .x-dir-tabs { display: none !important; }
+#op-story .x-dir .x-dir-card { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; background: none !important; box-shadow: none !important; padding: 0 !important; overflow: visible !important; }
+#op-story .x-dir .x-dir-card article { display: block !important; position: relative !important; inset: auto !important; opacity: 1 !important; transform: none !important; visibility: visible !important;
+  padding: 26px 26px 22px !important; border-radius: 18px; background: linear-gradient(180deg, #FFFCF4, #F6EEDC) !important; color: #063135 !important;
+  box-shadow: inset 0 0 0 1px #E3D0A6, inset 0 0 0 6px #FFFCF4, inset 0 0 0 7px rgba(198, 161, 90, .35), 0 14px 26px -20px rgba(120, 86, 30, .7) !important; }
+#op-story .x-dir .x-dir-card article::before { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 900; letter-spacing: .4px; color: #8A6A2E; }
+#op-story .x-dir .x-dir-card article:nth-child(1)::before { content: "◈ رؤية الوزارة"; }
+#op-story .x-dir .x-dir-card article:nth-child(2)::before { content: "◈ رسالة الوزارة"; }
+#op-story .x-dir .x-dir-card article h4 { color: #063135 !important; font-size: 19px !important; line-height: 1.5 !important; margin: 0 0 8px !important; }
+#op-story .x-dir .x-dir-card article p { color: #4A5F61 !important; font-size: 14.5px !important; line-height: 1.9 !important; margin: 0 !important; }
+
+/* (٣٠ نوفمبر) «أولويات العمل»: أربع بطاقات مرقّمة في صف واحد (البوصلة صغيرة في رأس القسم) */
+#op-story .x-cmp .x-cmp-in { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; height: auto !important; min-height: 0 !important; padding: 0 !important; counter-reset: xcmp; }
+#op-story .x-cmp .x-cmp-in > i.rose { display: none !important; }
+#op-story .x-cmp .x-cmp-in > span { position: relative !important; inset: auto !important; transform: none !important; width: auto !important; max-width: none !important; margin: 0 !important; counter-increment: xcmp;
+  display: flex !important; flex-direction: column; justify-content: flex-start; gap: 10px; min-height: 120px; padding: 18px 16px 16px !important; border-radius: 16px; text-align: right !important;
+  background: #fff !important; box-shadow: inset 0 0 0 1px #E8DFC9, 0 12px 22px -18px rgba(6, 49, 53, .6) !important; font-size: 15px !important; font-weight: 800 !important; line-height: 1.6 !important; color: #063135 !important; border-top: 4px solid #C6A15A !important; }
+#op-story .x-cmp .x-cmp-in > span::before { content: counter(xcmp, arabic-indic); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #0F6B71, #063A3F); color: #F4DFAE; font-size: 16px; font-weight: 900; }
+#op-story .x-cmp .x-cmp-in > span.g1 { border-top-color: #12939D !important; } #op-story .x-cmp .x-cmp-in > span.g2 { border-top-color: #C0704F !important; } #op-story .x-cmp .x-cmp-in > span.g3 { border-top-color: #4DB38A !important; }
+/* تصحيحات: البطاقتان كل واحدة في عمودها (الأصل يضعهما في خانة واحدة للتبديل)، والترقيم بعدّاد خاص، والنص بلا خلفية بيضاء */
+#op-story .x-dir .x-dir-card article { grid-area: auto !important; }
+#op-about .x-mh .x-trl ol { counter-reset: xmh; }
+#op-about .x-mh .x-trl ol li { counter-increment: xmh; }
+#op-about .x-mh .x-trl ol li::before { content: counter(xmh, arabic-indic) !important; }
+#op-about .x-mh .x-trl ol li > p { background: none !important; box-shadow: none !important; padding: 0 !important; border: 0 !important; }
+
+
+/* ===== (٣٠ نوفمبر) «المؤسسة في سطور» بهوية سياحية من البيئة العُمانية: «دفتر رحلة عبر عُمان» ===== */
+/* الخلفية: سماء صافية تنحدر إلى كثبان رملية */
+.op-page #op-story .op-story-box.x-sto-on { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 100 Q200 50 420 90 T820 80 T1200 70 V160H0Z' fill='%23F1D7A8' opacity='.55'/%3E%3Cpath d='M0 125 Q260 90 520 122 T1000 110 T1200 115 V160H0Z' fill='%23E8C48A' opacity='.5'/%3E%3C/svg%3E") bottom / 100% 220px no-repeat, linear-gradient(180deg, #EAF6F7 0%, #FBF6EC 45%, #FBF1DF 100%) !important; }
+
+/* ١) الأرقام: بطاقات بريدية بمشاهد من عُمان (الجبل الأخضر، قلعة نزوى، داو صور، رمال الشرقية) وحواف كالطوابع */
+#op-story .x-stp { gap: 18px !important; }
+#op-story .x-stp > div { position: relative; border: 0 !important; transform: none !important; padding: 0 0 16px !important; overflow: hidden; border-radius: 6px !important; background: #FFFDF8 !important;
+  box-shadow: 0 16px 28px -20px rgba(80, 50, 15, .55) !important; text-align: center;
+  -webkit-mask: radial-gradient(circle 5px at 50% 0, transparent 98%, #000) 0 0 / 14px 100% repeat-x, linear-gradient(#000, #000) 0 6px / 100% calc(100% - 12px) no-repeat, radial-gradient(circle 5px at 50% 100%, transparent 98%, #000) 0 100% / 14px 100% repeat-x;
+          mask: radial-gradient(circle 5px at 50% 0, transparent 98%, #000) 0 0 / 14px 100% repeat-x, linear-gradient(#000, #000) 0 6px / 100% calc(100% - 12px) no-repeat, radial-gradient(circle 5px at 50% 100%, transparent 98%, #000) 0 100% / 14px 100% repeat-x; }
+#op-story .x-stp > div::before { content: ""; display: block; height: 112px; margin-bottom: 12px; background-size: cover !important; background-position: center bottom !important; }
+#op-story .x-stp > div:nth-child(1)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='150' cy='30' r='11' fill='%23FFE7B0'/%3E%3Cpath d='M0 100 L38 46 L58 62 L96 18 L132 58 L152 46 L200 92 L200 100Z' fill='%237A4B5C' opacity='.9'/%3E%3Cpath d='M84 33 L96 18 L107 31 L100 29 L95 34 L90 30Z' fill='%23F6E4D8'/%3E%3Cpath d='M0 100 L28 72 L66 86 L108 62 L160 84 L200 72 L200 100Z' fill='%234A2C3E'/%3E%3C/svg%3E"), linear-gradient(180deg, #F6B26B, #E07A5F 60%, #9E5F7A); }
+#op-story .x-stp > div:nth-child(2)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='40' cy='26' r='9' fill='%23FFF3D6'/%3E%3Cpath d='M0 100 Q50 84 100 90 T200 86 V100Z' fill='%23C99A5B'/%3E%3Cpath d='M60 100 V58 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 V100Z' fill='%238A5A2B'/%3E%3Cpath d='M104 100 V40 a20 20 0 0 1 40 0 V100Z' fill='%239C6A36'/%3E%3Cpath d='M104 40 h4 v-6 h5 v6 h5 v-6 h5 v6 h5 v-6 h5 v6 h5 v-6 h4 v6' fill='none' stroke='%239C6A36' stroke-width='3'/%3E%3Crect x='120' y='62' width='8' height='14' rx='4' fill='%235A3A1C'/%3E%3Crect x='76' y='72' width='7' height='12' rx='3.5' fill='%235A3A1C'/%3E%3C/svg%3E"), linear-gradient(180deg, #F9E3B4, #F2C27B); }
+#op-story .x-stp > div:nth-child(3)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='160' cy='34' r='12' fill='%23FFF1C9'/%3E%3Cpath d='M0 74 Q25 68 50 74 T100 74 T150 74 T200 74 V100H0Z' fill='%231C8C95'/%3E%3Cpath d='M0 84 Q25 78 50 84 T100 84 T150 84 T200 84 V100H0Z' fill='%230E5F68'/%3E%3Cpath d='M62 72 Q88 80 118 72 L112 66 H68Z' fill='%236B4423'/%3E%3Cpath d='M90 66 V26 L112 62Z' fill='%23FFF8EA'/%3E%3Cpath d='M88 66 V34 L72 60Z' fill='%23F4E6CC'/%3E%3Cline x1='90' y1='24' x2='90' y2='67' stroke='%234A2E15' stroke-width='1.6'/%3E%3C/svg%3E"), linear-gradient(180deg, #BFE9EC, #7FCFD6); }
+#op-story .x-stp > div:nth-child(4)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='46' cy='34' r='13' fill='%23FFF0C2'/%3E%3Cpath d='M0 70 Q60 40 120 66 T200 58 V100H0Z' fill='%23E39A4B'/%3E%3Cpath d='M0 84 Q70 62 140 86 T200 80 V100H0Z' fill='%23B9692A'/%3E%3Cpath d='M150 62 q4 -8 8 0 q2 -6 6 -2 l-2 6 h-10z' fill='%236B3E16'/%3E%3C/svg%3E"), linear-gradient(180deg, #FFD9A0, #F5B25E); }
+#op-story .x-stp > div::after { content: "✈ عُمان"; position: absolute; top: 12px; left: 12px; padding: 2px 8px; border: 1.5px solid rgba(255, 255, 255, .85); border-radius: 4px; color: #fff; font-size: 10px; font-weight: 900; letter-spacing: .5px; transform: rotate(-6deg); }
+#op-story .x-stp > div b { display: block; color: #0B4E54 !important; font-size: 28px !important; }
+#op-story .x-stp > div small { display: block; padding: 0 12px; color: #6B5A3E !important; font-size: 13px !important; }
+
+/* ٢) الرؤية والرسالة: صفحتا جواز سفر بختم دائري */
+#op-story .x-dir .x-dir-card article { background: repeating-linear-gradient(0deg, rgba(14, 95, 104, .05) 0 1px, transparent 1px 22px), linear-gradient(180deg, #F5FBFA, #EAF4F2) !important;
+  box-shadow: inset 0 0 0 1px #BFDCD8, inset 0 0 0 6px #F5FBFA, inset 0 0 0 7px rgba(14, 95, 104, .25), 0 14px 26px -20px rgba(6, 49, 53, .6) !important; padding: 26px 26px 22px 120px !important; }
+#op-story .x-dir .x-dir-card article::after { position: absolute; left: 22px; top: 50%; width: 82px; height: 82px; margin-top: -41px; display: grid; place-items: center; border-radius: 50%;
+  border: 3px double currentColor; font-size: 12px; font-weight: 900; line-height: 1.3; text-align: center; transform: rotate(-12deg); opacity: .8; }
+#op-story .x-dir .x-dir-card article:nth-child(1)::after { content: "رؤية\A✦ ٢٠٤٠ ✦"; white-space: pre; color: #B3502E; }
+#op-story .x-dir .x-dir-card article:nth-child(2)::after { content: "رسالة\A✦ عُمان ✦"; white-space: pre; color: #0E6E76; }
+#op-story .x-dir .x-dir-card article::before { color: #0E6E76 !important; }
+
+/* ٣) أولويات العمل: أربع محطات على درب منقّط بدبابيس خريطة */
+#op-story .x-cmp .x-cmp-in { position: relative; padding: 46px 0 6px !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath d='M10 70 C140 10 230 110 370 60 S600 10 700 70 S880 110 990 50' fill='none' stroke='%23C6A15A' stroke-width='3' stroke-dasharray='2 12' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 120px no-repeat; }
+#op-story .x-cmp .x-cmp-in > span { border-top: 0 !important; padding-top: 34px !important; text-align: center !important; align-items: center !important; background: #FFFDF8 !important; overflow: visible !important; }
+#op-story .x-cmp .x-cmp-in > span::before { position: absolute; top: -22px; left: 50%; transform: translateX(-50%) rotate(-45deg); width: 38px !important; height: 38px !important; border-radius: 50% 50% 50% 0 !important;
+  display: grid; place-items: center; box-shadow: 0 6px 12px -4px rgba(0, 0, 0, .35); }
+#op-story .x-cmp .x-cmp-in > span.g0::before { background: #E07A5F !important; } #op-story .x-cmp .x-cmp-in > span.g1::before { background: #1C8C95 !important; }
+#op-story .x-cmp .x-cmp-in > span.g2::before { background: #C99A5B !important; } #op-story .x-cmp .x-cmp-in > span.g3::before { background: #6E8B3D !important; }
+#op-story .x-cmp .x-cmp-in > span::after { content: counter(xcmp, arabic-indic); position: absolute; top: -13px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: 900; }
+#op-story .x-cmp .x-cmp-in > span::before { content: "" !important; }
+
+/* ٤) من النشأة إلى اليوم: مسار التراث بشرفات القلاع وألوان الرمل، ومسار السياحة بأمواج البحر والفيروزي */
+#op-story .x-two .lane.r { background: #F2DDB4 !important; color: #6B4423 !important; }
+#op-story .x-two .lane.l { background: #CDEDEF !important; color: #0E5F68 !important; }
+#op-story .x-two li.r > div { position: relative; background: linear-gradient(180deg, #FFF8EA, #F7E9CC) !important; border-color: #E2C894 !important; margin-top: 10px; }
+#op-story .x-two li.r > div::before { content: ""; position: absolute; left: 14px; right: 14px; top: -9px; height: 10px; background: linear-gradient(90deg, #E2C894 50%, transparent 50%) 0 0 / 18px 10px repeat-x; }
+#op-story .x-two li.l > div { position: relative; background: linear-gradient(180deg, #F2FBFB, #DDF1F2) !important; border-color: #9BD3D8 !important; overflow: hidden; }
+#op-story .x-two li.l > div::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; opacity: .7;
+  background: radial-gradient(circle at 10px -4px, transparent 10px, #9BD3D8 11px) 0 0 / 20px 12px repeat-x; }
+#op-story .x-two li.r .y { color: #9C6A36 !important; } #op-story .x-two li.l .y { color: #0E6E76 !important; }
+#op-story .x-two li.m > div { background: linear-gradient(110deg, #0E6E76, #1C8C95 55%, #C99A5B) !important; }
+#op-story .x-stp > div::before { width: 100% !important; align-self: stretch !important; justify-self: stretch !important; }
+
+
+/* ================= (٣٠ نوفمبر) الخيار ٢ «رحلة الداو» — يُفعَّل للمقارنة بـ ‎?x-alt=2 (كمبيوتر.js يضيف html.xd-t2) ================= */
+html.xd-t2 .op-page #op-story .op-story-box.x-sto-on { background: linear-gradient(180deg, #FDF9F1, #F7EFE0) !important; }
+/* البانوراما الحية: سماء، شمس تتوهج، جبال وكثبان تنساب بطبقات بسرعات مختلفة، بحر متموج، طيور، وداو يبحر ويتمايل */
+html.xd-t2 #op-story .xd-pano { position: relative; height: 300px; margin: 0 0 -150px; border-radius: 22px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(40% 70% at 78% 30%, rgba(255, 236, 190, .9), transparent 60%), linear-gradient(180deg, #F9C98F 0%, #F4A98A 38%, #C9D9D6 70%, #9FD3D6 100%); }
+html.xd-t2 #op-story .xd-pano > i { position: absolute; left: 0; right: 0; background-repeat: repeat-x; pointer-events: none; }
+html.xd-t2 #op-story .xd-pano .sun { left: auto; right: 18%; top: 34px; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle, #FFF6DA 40%, rgba(255, 230, 170, .0) 72%); animation: xdSun 5s ease-in-out infinite; }
+html.xd-t2 #op-story .xd-pano .m1 { bottom: 92px; height: 120px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 V80 L40 50 L70 66 L120 22 L160 60 L200 44 L250 70 L300 30 L350 64 L400 80 V120Z' fill='%23B98A9E' opacity='.55'/%3E%3C/svg%3E"); background-size: 400px 120px; animation: xdDrift 90s linear infinite; }
+html.xd-t2 #op-story .xd-pano .m2 { bottom: 78px; height: 110px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 V90 L50 64 L90 82 L150 48 L210 80 L260 60 L320 86 L370 66 L400 90 V120Z' fill='%237A5068' opacity='.7'/%3E%3C/svg%3E"); background-size: 400px 110px; animation: xdDrift 60s linear infinite; }
+html.xd-t2 #op-story .xd-pano .du { bottom: 52px; height: 90px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120 V92 Q100 60 200 88 T400 92 V120Z' fill='%23E6A95C'/%3E%3Cpath d='M0 120 V104 Q120 84 240 104 T400 104 V120Z' fill='%23C7843E'/%3E%3C/svg%3E"); background-size: 400px 90px; animation: xdDrift 40s linear infinite; }
+html.xd-t2 #op-story .xd-pano .w1 { bottom: 20px; height: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q25 8 50 20 T100 20 T150 20 T200 20 V40H0Z' fill='%232BA3AC'/%3E%3C/svg%3E"); background-size: 200px 44px; animation: xdWave 7s linear infinite; }
+html.xd-t2 #op-story .xd-pano .w2 { bottom: 0; height: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q25 32 50 22 T100 22 T150 22 T200 22 V40H0Z' fill='%230E6E76'/%3E%3C/svg%3E"); background-size: 200px 36px; animation: xdWave 5s linear infinite reverse; }
+html.xd-t2 #op-story .xd-pano .dhow { left: 0; right: auto; bottom: 30px; width: 86px; height: 76px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 70'%3E%3Cpath d='M6 52 Q40 66 74 52 L66 44 H14Z' fill='%236B4423'/%3E%3Cpath d='M38 44 V4 L64 40Z' fill='%23FFF8EA'/%3E%3Cpath d='M36 44 V12 L16 38Z' fill='%23F4E6CC'/%3E%3Cline x1='38' y1='2' x2='38' y2='46' stroke='%234A2E15' stroke-width='2'/%3E%3Cpath d='M38 4 l10 3 l-10 3z' fill='%23C0392B'/%3E%3C/svg%3E") center / contain no-repeat; animation: xdSail 26s ease-in-out infinite alternate, xdBob 2.6s ease-in-out infinite; }
+html.xd-t2 #op-story .xd-pano .bird { left: 0; right: auto; top: 46px; width: 34px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12'%3E%3Cpath d='M2 8 Q8 2 14 7 Q20 2 26 7' fill='none' stroke='%235A4A5A' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; animation: xdFly 22s linear infinite; }
+html.xd-t2 #op-story .xd-pano .bird.b2 { top: 70px; width: 24px; animation-duration: 30s; animation-delay: -12s; }
+html.xd-t2 #op-story .xd-pano .route { left: 6%; right: 6%; top: 132px; height: 2px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .95) 0 6px, transparent 6px 16px); background-size: 32px 2px; animation: xdRoute 1.6s linear infinite; }
+@keyframes xdDrift { to { background-position-x: -400px; } }
+@keyframes xdWave { to { background-position-x: -200px; } }
+@keyframes xdSail { from { transform: translateX(2vw); } to { transform: translateX(min(1000px, 74vw)); } }
+@keyframes xdBob { 0%, 100% { margin-bottom: 0; rotate: -2deg; } 50% { margin-bottom: 6px; rotate: 2deg; } }
+@keyframes xdFly { from { transform: translateX(-60px); } to { transform: translateX(1200px); } }
+@keyframes xdSun { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.12); opacity: 1; } }
+@keyframes xdRoute { to { background-position-x: 32px; } }
+/* الأرقام: علامات وجهات زجاجية تطفو فوق البانوراما */
+html.xd-t2 #op-story .x-stp { position: relative; z-index: 2; padding: 0 26px !important; gap: 16px !important; }
+html.xd-t2 #op-story .x-stp > div { -webkit-mask: none !important; mask: none !important; border-radius: 18px !important; padding: 18px 12px !important; overflow: visible;
+  background: rgba(255, 255, 255, .72) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 18px 34px -20px rgba(60, 40, 20, .55) !important;
+  animation: xdFloat 6s ease-in-out infinite; animation-delay: calc(var(--k, 0) * -1.4s); }
+html.xd-t2 #op-story .x-stp > div::before { content: "" !important; position: absolute; top: -9px; left: 50%; width: 16px !important; height: 16px !important; margin: 0 0 0 -8px; border-radius: 50%;
+  background: #FFF !important; box-shadow: 0 0 0 4px rgba(255, 255, 255, .45), 0 0 0 9px rgba(255, 255, 255, .2); animation: xdPing 2.4s ease-out infinite; }
+html.xd-t2 #op-story .x-stp > div::after { display: none !important; }
+@keyframes xdFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes xdPing { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .8), 0 0 0 0 rgba(255, 255, 255, .4); } 100% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0), 0 0 0 20px rgba(255, 255, 255, 0); } }
+/* الرؤية والرسالة: شراعان ينفردان عند الوصول ثم يتمايلان */
+html.xd-t2 #op-story .x-dir { margin-top: 30px; }
+html.xd-t2 #op-story .x-dir .x-dir-card article { border-radius: 80px 14px 14px 14px !important; padding: 30px 30px 26px !important; color: #fff !important;
+  background: linear-gradient(160deg, #1C8C95, #0B5359) !important; box-shadow: 0 22px 40px -24px rgba(6, 49, 53, .8) !important; transform-origin: 50% 0; }
+html.xd-t2 #op-story .x-dir .x-dir-card article:nth-child(2) { border-radius: 14px 80px 14px 14px !important; background: linear-gradient(200deg, #E0A35A, #B9692A) !important; }
+html.xd-t2 #op-story .x-dir .x-dir-card article::after { display: none !important; }
+html.xd-t2 #op-story .x-dir .x-dir-card article::before { color: rgba(255, 255, 255, .85) !important; }
+html.xd-t2 #op-story .x-dir .x-dir-card article h4 { color: #fff !important; } html.xd-t2 #op-story .x-dir .x-dir-card article p { color: rgba(255, 255, 255, .88) !important; }
+html.xd-t2 #op-story .x-dir.xd-on .x-dir-card article { animation: xdUnfurl .9s cubic-bezier(.2, .8, .2, 1) both, xdSway 7s ease-in-out 1s infinite; }
+html.xd-t2 #op-story .x-dir.xd-on .x-dir-card article:nth-child(2) { animation-delay: .2s, 1.4s; }
+@keyframes xdUnfurl { from { transform: scaleY(.1) skewX(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes xdSway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-.6deg) translateY(-3px); } }
+/* الأولويات: عوّامات تطفو على موجة متحركة */
+html.xd-t2 #op-story .x-cmp .x-cmp-in { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q25 8 50 20 T100 20 T150 20 T200 20 V40H0Z' fill='%232BA3AC'/%3E%3C/svg%3E") 0 22px / 200px 30px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q25 32 50 22 T100 22 T150 22 T200 22 V40H0Z' fill='%230E6E76'/%3E%3C/svg%3E") 0 34px / 200px 26px repeat-x !important; animation: xdBuoyWave 8s linear infinite; padding-top: 70px !important; }
+@keyframes xdBuoyWave { to { background-position: -200px 22px, 200px 34px; } }
+html.xd-t2 #op-story .x-cmp .x-cmp-in > span::before { border-radius: 50% !important; transform: translateX(-50%) !important; top: -30px !important; width: 44px !important; height: 44px !important;
+  background: radial-gradient(circle at 50% 30%, #fff 0 22%, transparent 23%), linear-gradient(180deg, #E5533D 0 50%, #fff 50% 62%, #E5533D 62%) !important; animation: xdBob2 2.8s ease-in-out infinite; }
+html.xd-t2 #op-story .x-cmp .x-cmp-in > span:nth-child(2)::before { animation-delay: -.7s; } html.xd-t2 #op-story .x-cmp .x-cmp-in > span:nth-child(3)::before { animation-delay: -1.4s; } html.xd-t2 #op-story .x-cmp .x-cmp-in > span:nth-child(4)::before { animation-delay: -2.1s; }
+html.xd-t2 #op-story .x-cmp .x-cmp-in > span::after { top: -18px !important; color: #063135 !important; font-size: 13px !important; text-shadow: 0 0 4px #fff; animation: xdBob2 2.8s ease-in-out infinite; }
+html.xd-t2 #op-story .x-cmp .x-cmp-in > span:nth-child(2)::after { animation-delay: -.7s; } html.xd-t2 #op-story .x-cmp .x-cmp-in > span:nth-child(3)::after { animation-delay: -1.4s; } html.xd-t2 #op-story .x-cmp .x-cmp-in > span:nth-child(4)::after { animation-delay: -2.1s; }
+@keyframes xdBob2 { 0%, 100% { margin-top: 0; } 50% { margin-top: -6px; } }
+/* من النشأة إلى اليوم: واديان يجري فيهما الماء حتى يلتقيا، والبطاقات تدخل تباعًا */
+html.xd-t2 #op-story .x-two-svg path { stroke-dasharray: 10 8 !important; animation: xdFlow 1.2s linear infinite !important; }
+@keyframes xdFlow { to { stroke-dashoffset: -18; } }
+html.xd-t2 #op-story .x-two.xd-on li { animation: xdIn .7s cubic-bezier(.2, .8, .2, 1) both; }
+html.xd-t2 #op-story .x-two.xd-on li:nth-child(2) { animation-delay: .15s; } html.xd-t2 #op-story .x-two.xd-on li:nth-child(3) { animation-delay: .3s; } html.xd-t2 #op-story .x-two.xd-on li:nth-child(4) { animation-delay: .45s; }
+@keyframes xdIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { html.xd-t2 #op-story * { animation: none !important; } }
+/* تصحيحات الخيار ٢: البطاقات ظاهرة (حركة الطفو حلّت محل حركة الظهور الأصلية)، وجريان الماء بوحدات طول المسار (pathLength=1) */
+html.xd-t2 #op-story .x-stp > div { opacity: 1 !important; }
+html.xd-t2 #op-story .x-two-svg path { stroke-dasharray: .018 .012 !important; stroke-dashoffset: 0; animation: xdFlow2 1.4s linear infinite !important; }
+@keyframes xdFlow2 { to { stroke-dashoffset: -.03; } }
+
+
+/* ================= (٣٠ نوفمبر) الخيار ٣ «لُبان» — هوية مستمدّة من شجرة اللبان ومطرح وجبال عُمان وبحارها وقلاعها والخنجر، بلا رسومات.
+   يُفعَّل للمقارنة بـ ‎?x-alt=3 (كمبيوتر.js يضيف html.xd-t3) ================= */
+html.xd-t3 { --lb-amber: #D9A441; --lb-amber-l: #F3DDA6; --lb-sea: #0E6E76; --lb-night: #062A31; --lb-silver: #C9CED3; --lb-mud: #C9A27A; }
+/* الأرضية: ليل مطرح الفيروزي، توهّج كهرماني، خطوط كنتور الجبال، وانعكاس الماء */
+html.xd-t3 .op-page #op-story .op-story-box.x-sto-on { position: relative; overflow: hidden; isolation: isolate; color: #EAF1F2;
+  background:
+    repeating-linear-gradient(0deg, rgba(243, 221, 166, .05) 0 1px, transparent 1px 7px) bottom / 100% 90px no-repeat,
+    repeating-radial-gradient(ellipse at 12% 18%, transparent 0 22px, rgba(201, 206, 211, .05) 22px 23px),
+    repeating-radial-gradient(ellipse at 88% 70%, transparent 0 26px, rgba(201, 206, 211, .04) 26px 27px),
+    radial-gradient(55% 45% at 78% 8%, rgba(217, 164, 65, .28), transparent 70%),
+    linear-gradient(170deg, #0A3F47 0%, #062A31 55%, #041D22 100%) !important;
+  box-shadow: inset 0 0 0 1px rgba(243, 221, 166, .18) !important; }
+html.xd-t3 #op-story .op-story-box.x-sto-on > * { position: relative; z-index: 1; }
+/* دخان اللبان يتصاعد ببطء ويتلاشى */
+html.xd-t3 #op-story .xd-smoke { position: absolute !important; inset: 0; z-index: 0 !important; pointer-events: none; overflow: hidden; }
+html.xd-t3 #op-story .xd-smoke i { position: absolute; bottom: -120px; width: 220px; height: 260px; border-radius: 50%; filter: blur(34px);
+  background: radial-gradient(closest-side, rgba(243, 221, 166, .22), rgba(243, 221, 166, 0)); animation: xdSmoke var(--d) ease-in-out var(--dl) infinite; }
+@keyframes xdSmoke { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 20% { opacity: .9; } 100% { transform: translate(var(--dx), -900px) scale(1.6); opacity: 0; } }
+/* عناوين القسم بالكهرماني */
+html.xd-t3 #op-story .x-hh, html.xd-t3 #op-story .x-sto h3 { color: var(--lb-amber-l) !important; }
+html.xd-t3 #op-story .x-hh::before, html.xd-t3 #op-story .x-hh::after { background: linear-gradient(90deg, transparent, var(--lb-amber)) !important; }
+
+/* ١) الأرقام: أبراج بشرفات القلاع، الرقم بتدرّج اللبان، وتحته انحناءة الخنجر الفضية؛ ترتفع تباعًا */
+html.xd-t3 #op-story .x-stp { gap: 16px !important; }
+html.xd-t3 #op-story .x-stp > div { border: 0 !important; transform: none; border-radius: 4px 4px 16px 16px !important; padding: 34px 14px 20px !important; text-align: center; overflow: visible;
+  background: linear-gradient(180deg, rgba(243, 221, 166, .14), rgba(255, 255, 255, .03)) !important; box-shadow: inset 0 0 0 1px rgba(243, 221, 166, .22) !important;
+  -webkit-mask: linear-gradient(#000, #000) 0 12px / 100% 100% no-repeat, linear-gradient(90deg, #000 50%, transparent 50%) 0 0 / 24px 12px repeat-x;
+          mask: linear-gradient(#000, #000) 0 12px / 100% 100% no-repeat, linear-gradient(90deg, #000 50%, transparent 50%) 0 0 / 24px 12px repeat-x; opacity: 1 !important; }
+html.xd-t3 #op-story .x-stp > div::before, html.xd-t3 #op-story .x-stp > div::after { display: none !important; }
+html.xd-t3 #op-story .x-stp > div b { display: block; font-size: 34px !important; font-weight: 900; color: var(--lb-amber) !important;
+  background: linear-gradient(180deg, #FFF3D2, #E8BE6A 55%, #B9852F); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+html.xd-t3 #op-story .x-stp > div small { display: block; position: relative; margin-top: 18px; padding-top: 14px; color: var(--lb-silver) !important; font-size: 13px !important; line-height: 1.6; }
+html.xd-t3 #op-story .x-stp > div small::before { content: ""; position: absolute; top: 0; left: 50%; width: 46px; height: 8px; margin-left: -23px; border-bottom: 2px solid var(--lb-silver); border-radius: 0 0 60% 20%; opacity: .8; }
+html.xd-t3 #op-story .x-stp.xd-on > div { animation: xdRise3 .9s cubic-bezier(.2, .8, .2, 1) both; }
+html.xd-t3 #op-story .x-stp.xd-on > div:nth-child(2) { animation-delay: .12s; } html.xd-t3 #op-story .x-stp.xd-on > div:nth-child(3) { animation-delay: .24s; } html.xd-t3 #op-story .x-stp.xd-on > div:nth-child(4) { animation-delay: .36s; }
+@keyframes xdRise3 { from { opacity: 0; transform: translateY(40px); clip-path: inset(100% 0 0 0); } to { opacity: 1; transform: none; clip-path: inset(0); } }
+
+/* ٢) الرؤية والرسالة: نصفان يفصل بينهما خط بانحناءة الخنجر يُرسم عند الوصول */
+html.xd-t3 #op-story .x-dir .x-dir-card { position: relative; gap: 70px !important; }
+html.xd-t3 #op-story .x-dir .x-dir-card::before { content: ""; position: absolute; left: 50%; top: 4px; bottom: 4px; width: 26px; margin-left: -13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23E9EEF2'/%3E%3Cstop offset='.55' stop-color='%23C9CED3'/%3E%3Cstop offset='1' stop-color='%23D9A441'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 4 C20 80 20 120 30 160 C34 176 26 192 12 196' fill='none' stroke='url%28%23g%29' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 0 100% 0); }
+html.xd-t3 #op-story .x-dir.xd-on .x-dir-card::before { animation: xdDraw 1.4s cubic-bezier(.65, 0, .35, 1) .2s forwards; }
+@keyframes xdDraw { to { clip-path: inset(0 0 0 0); } }
+html.xd-t3 #op-story .x-dir .x-dir-card article { background: none !important; box-shadow: none !important; padding: 8px 6px !important; color: #EAF1F2 !important; border-radius: 0 !important; }
+html.xd-t3 #op-story .x-dir .x-dir-card article::after { display: none !important; }
+html.xd-t3 #op-story .x-dir .x-dir-card article::before { color: var(--lb-amber) !important; letter-spacing: 1.5px; font-size: 12px !important; }
+html.xd-t3 #op-story .x-dir .x-dir-card article h4 { color: #fff !important; font-size: 24px !important; line-height: 1.55 !important; }
+html.xd-t3 #op-story .x-dir .x-dir-card article p { color: rgba(234, 241, 242, .78) !important; font-size: 15px !important; }
+html.xd-t3 #op-story .x-dir.xd-on article { animation: xdFadeIn .9s ease both; } html.xd-t3 #op-story .x-dir.xd-on article:nth-child(2) { animation-delay: .5s; }
+@keyframes xdFadeIn { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* ٣) الأولويات: أربعة أعمدة بفواصل ذهبية رفيعة، رقم مفرّغ كبير، وفوق كل أولوية خيط بخور يتصاعد */
+html.xd-t3 #op-story .x-cmp .x-cmp-in { background: none !important; padding: 40px 0 0 !important; gap: 0 !important; }
+html.xd-t3 #op-story .x-cmp .x-cmp-in > span { background: none !important; box-shadow: none !important; border: 0 !important; border-inline-start: 1px solid rgba(243, 221, 166, .25) !important;
+  border-radius: 0 !important; color: #EAF1F2 !important; text-align: right !important; align-items: flex-start !important; padding: 64px 22px 10px !important; min-height: 0 !important; }
+html.xd-t3 #op-story .x-cmp .x-cmp-in > span:first-child { border-inline-start: 0 !important; }
+html.xd-t3 #op-story .x-cmp .x-cmp-in > span::before { content: counter(xcmp, arabic-indic) !important; position: absolute; top: 0; right: 22px; left: auto !important; transform: none !important; width: auto !important; height: auto !important;
+  background: none !important; box-shadow: none !important; border-radius: 0 !important; font-size: 52px !important; line-height: 1 !important; font-weight: 900; color: transparent !important;
+  -webkit-text-stroke: 1.4px var(--lb-amber); animation: none !important; }
+html.xd-t3 #op-story .x-cmp .x-cmp-in > span::after { content: "" !important; position: absolute; top: -34px; right: 34px; left: auto !important; transform: none; width: 2px; height: 34px; border-radius: 2px; text-shadow: none;
+  background: linear-gradient(0deg, rgba(243, 221, 166, .55), transparent); animation: xdWisp 3.2s ease-in-out infinite; }
+html.xd-t3 #op-story .x-cmp .x-cmp-in > span:nth-child(2)::after { animation-delay: -.8s; } html.xd-t3 #op-story .x-cmp .x-cmp-in > span:nth-child(3)::after { animation-delay: -1.6s; } html.xd-t3 #op-story .x-cmp .x-cmp-in > span:nth-child(4)::after { animation-delay: -2.4s; }
+@keyframes xdWisp { 0% { transform: translateY(10px) scaleY(.4); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-16px) scaleY(1.1) skewX(-10deg); opacity: 0; } }
+
+/* ٤) من النشأة إلى اليوم: مسار التراث بلون طين القلاع وشرفاتها، ومسار السياحة بفيروزي البحر؛ الماء يجري في المسارين حتى يلتقيا */
+html.xd-t3 #op-story .x-two .lane.r { background: rgba(201, 162, 122, .2) !important; color: var(--lb-amber-l) !important; }
+html.xd-t3 #op-story .x-two .lane.l { background: rgba(14, 110, 118, .35) !important; color: #BFE9EC !important; }
+html.xd-t3 #op-story .x-two li > div { background: rgba(255, 255, 255, .05) !important; border: 1px solid rgba(243, 221, 166, .2) !important; box-shadow: none !important; color: #EAF1F2 !important; }
+html.xd-t3 #op-story .x-two li.r > div::before { background: linear-gradient(90deg, rgba(201, 162, 122, .5) 50%, transparent 50%) 0 0 / 18px 10px repeat-x !important; }
+html.xd-t3 #op-story .x-two li.l > div::after { background: linear-gradient(90deg, transparent, rgba(127, 207, 214, .6), transparent) !important; height: 2px !important; opacity: 1; }
+html.xd-t3 #op-story .x-two li b { color: #fff !important; } html.xd-t3 #op-story .x-two li p { color: rgba(234, 241, 242, .75) !important; }
+html.xd-t3 #op-story .x-two li em { background: rgba(217, 164, 65, .18) !important; color: var(--lb-amber-l) !important; }
+html.xd-t3 #op-story .x-two li.r .y { color: var(--lb-amber) !important; } html.xd-t3 #op-story .x-two li.l .y { color: #7FCFD6 !important; }
+html.xd-t3 #op-story .x-two li.m > div { background: linear-gradient(110deg, rgba(14, 110, 118, .55), rgba(217, 164, 65, .35)) !important; border-color: rgba(243, 221, 166, .45) !important; }
+html.xd-t3 #op-story .x-two-svg path { stroke-dasharray: .018 .012 !important; animation: xdFlow2 1.4s linear infinite !important; }
+html.xd-t3 #op-story .x-two.xd-on li { animation: xdFadeIn .8s ease both; }
+html.xd-t3 #op-story .x-two.xd-on li:nth-child(2) { animation-delay: .15s; } html.xd-t3 #op-story .x-two.xd-on li:nth-child(3) { animation-delay: .3s; } html.xd-t3 #op-story .x-two.xd-on li:nth-child(4) { animation-delay: .45s; }
+@keyframes xdFlow2 { to { stroke-dashoffset: -.03; } }
+@media (prefers-reduced-motion: reduce) { html.xd-t3 #op-story * { animation: none !important; clip-path: none !important; } }
+
+/* ================= (٣٠ نوفمبر) «المؤسسة في سطور» — «عُمان بعدسة حقيقية» (كمبيوتر.js يبنيه) ================= */
+#op-story .x-sto.xd-built > :not(.xd-om) { display: none !important; }
+.op-page #op-story .op-story-box.x-sto-on:has(.xd-built) { background: #FBF6EC !important; padding: 0 !important; overflow: hidden; }
+.xd-om { --gold: #D4A24C; --gold-l: #F3DDA6; --sea: #0B4F57; --night: #062C33; color: #0E2A2E; }
+.xd-om section { position: relative; padding: 40px 44px; }
+.xd-om img { display: block; }
+.xd-om .shade { position: absolute; inset: 0; pointer-events: none; }
+.xd-om .om-place { position: absolute; z-index: 3; top: 16px; left: 16px; padding: 4px 10px 4px 12px; border-radius: 999px; background: rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .3px; }
+.xd-om .om-place::before { content: "⌖ "; color: var(--gold-l); }
+.xd-om .om-h { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-size: 22px; font-weight: 900; color: var(--sea); }
+.xd-om .om-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(212, 162, 76, .7), transparent); }
+.xd-om .om-h span::before { content: "◆"; margin-inline-end: 10px; color: var(--gold); font-size: 13px; }
+@keyframes omUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes omKen { from { transform: scale(1.14) translate(1.5%, 1%); } to { transform: scale(1) translate(0, 0); } }
+@keyframes omWipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+
+/* ١) الافتتاحية: صورة كورنيش مطرح بعرض القسم تتحرك ببطء (كين بيرنز)، عنوان مباشر، والأرقام زجاجية على الصورة */
+.xd-om .om-hero { min-height: 480px; display: flex; flex-direction: column; justify-content: flex-end; padding: 60px 50px 30px; color: #fff; overflow: hidden; }
+.xd-om .om-hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; animation: omKen 16s ease-out both; }
+.xd-om .om-hero .shade { background: linear-gradient(270deg, rgba(4, 30, 35, .85) 0%, rgba(4, 30, 35, .55) 45%, rgba(4, 30, 35, .1) 75%), linear-gradient(0deg, rgba(4, 30, 35, .75), transparent 45%); }
+.xd-om .om-copy { position: relative; z-index: 2; max-width: 600px; margin-bottom: 30px; }
+.xd-om .om-kick { display: inline-block; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(243, 221, 166, .55); color: var(--gold-l); font-size: 12.5px; font-weight: 800; }
+.xd-om .om-hero h3 { display: block !important; margin: 14px 0 10px; font-size: 46px; line-height: 1.3; font-weight: 900; color: #fff; text-shadow: 0 4px 20px rgba(0, 0, 0, .35); }
+.xd-om .om-hero h3::before, .xd-om .om-hero h3::after { display: none !important; content: none !important; }
+.xd-om .om-hero h3 em { font-style: normal; color: var(--gold-l); }
+.xd-om .om-hero p { margin: 0; font-size: 16px; line-height: 1.9; color: rgba(255, 255, 255, .85); }
+.xd-om .om-stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.xd-om .om-stats li { padding: 14px 16px; border-radius: 16px; background: rgba(255, 255, 255, .12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.xd-om .om-stats b { display: block; font-size: 28px; font-weight: 900; color: var(--gold-l); line-height: 1.15; }
+.xd-om .om-stats span { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, .82); }
+.xd-om .om-hero.on .om-copy > * { animation: omUp .8s cubic-bezier(.2, .8, .2, 1) both; }
+.xd-om .om-hero.on .om-copy > :nth-child(2) { animation-delay: .12s; } .xd-om .om-hero.on .om-copy > :nth-child(3) { animation-delay: .24s; }
+.xd-om .om-hero.on .om-stats li { animation: omUp .7s cubic-bezier(.2, .8, .2, 1) calc(.35s + var(--i) * .1s) both; }
+
+/* ٢) الرؤية والرسالة: لوحتان مصوّرتان (جبل شمس وقلعة نزوى) والنص على الصورة، تنكشفان بمسح وتقترب الصورة عند المرور */
+.xd-om .om-vm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.xd-om .om-vm article { position: relative; min-height: 300px; border-radius: 22px; overflow: hidden; color: #fff; box-shadow: 0 22px 40px -26px rgba(6, 49, 53, .8); }
+.xd-om .om-vm article img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.xd-om .om-vm article:hover img { transform: scale(1.06); }
+.xd-om .om-vm article .shade { background: linear-gradient(0deg, rgba(4, 30, 35, .9) 0%, rgba(4, 30, 35, .45) 55%, rgba(4, 30, 35, .05) 100%); }
+.xd-om .om-vm .tx { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 26px 28px; }
+.xd-om .om-vm small { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--gold); color: #2B1D06; font-size: 12px; font-weight: 900; }
+.xd-om .om-vm h4 { margin: 12px 0 6px; font-size: 24px; line-height: 1.45; font-weight: 900; color: #fff; }
+.xd-om .om-vm p { margin: 0; font-size: 14.5px; line-height: 1.85; color: rgba(255, 255, 255, .85); }
+.xd-om .om-vm.on article { animation: omWipe 1s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * .2s) both; }
+
+/* ٣) الأولويات: أربع بطاقات مصوّرة طويلة (اللبان، الخنجر، الداو، وادي شاب)، الرقم والنص على الصورة، تظهر تباعًا */
+.xd-om .om-pr ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.xd-om .om-pr li { position: relative; height: 330px; border-radius: 20px; overflow: hidden; color: #fff; box-shadow: 0 20px 36px -24px rgba(6, 49, 53, .8); }
+.xd-om .om-pr li img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.xd-om .om-pr li:hover img { transform: scale(1.08); }
+.xd-om .om-pr li .shade { background: linear-gradient(0deg, rgba(4, 30, 35, .92) 0%, rgba(4, 30, 35, .35) 55%, transparent 80%); }
+.xd-om .om-pr .tx { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 20px 18px; }
+.xd-om .om-pr .n { display: block; font-size: 40px; font-weight: 900; line-height: 1; color: var(--gold-l); }
+.xd-om .om-pr b { display: block; margin-top: 8px; font-size: 16px; line-height: 1.55; font-weight: 800; }
+.xd-om .om-pr.on li { animation: omUp .8s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * .14s) both; }
+
+/* ٤) من النشأة إلى اليوم: صفوف متناوبة — صورة كل محطة من عُمان (بهلاء، جبرين، رمال الشرقية، الأوبرا) والسنة بخط ذهبي كبير؛
+   خط زمني في الوسط، والمحطة الأخيرة (حين اجتمع التراث والسياحة) لوحة عريضة */
+.xd-om .om-tl { background: #FBF6EC; }
+.xd-om .om-rows { position: relative; display: grid; gap: 34px; }
+.xd-om .om-rows::before { content: ""; position: absolute; left: 50%; top: 10px; bottom: 120px; width: 2px; margin-left: -1px; background: linear-gradient(180deg, transparent, #D4A24C 8%, #D4A24C 92%, transparent); }
+.xd-om .om-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: center; }
+.xd-om .om-row::before { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #FBF6EC; border: 3px solid #D4A24C; z-index: 2; }
+.xd-om .om-row figure { position: relative; margin: 0; height: 260px; border-radius: 22px; overflow: hidden; box-shadow: 0 22px 40px -26px rgba(6, 49, 53, .8); }
+.xd-om .om-row figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.xd-om .om-row:hover figure img { transform: scale(1.06); }
+.xd-om .om-row:nth-child(even) figure { order: 2; }
+.xd-om .om-row .tx { position: relative; }
+.xd-om .om-row .yr { display: block; font-size: 64px; line-height: 1; font-weight: 900; color: transparent; -webkit-text-stroke: 2px #C9A27A; letter-spacing: 2px; }
+.xd-om .om-row.sea .yr { -webkit-text-stroke-color: #1C8C95; }
+.xd-om .om-row .tag { display: inline-block; margin: 10px 0 6px; padding: 2px 12px; border-radius: 999px; background: #F2DDB4; color: #6B4423; font-size: 12px; font-weight: 900; }
+.xd-om .om-row.sea .tag { background: #CDEDEF; color: #0E5F68; }
+.xd-om .om-row b { display: block; font-size: 24px; line-height: 1.45; font-weight: 900; color: #0E2A2E; }
+.xd-om .om-row em { display: inline-block; margin: 8px 0 6px; padding: 1px 10px; border-radius: 6px; background: #F6EAD2; color: #8A6A2E; font-size: 12.5px; font-style: normal; font-weight: 800; }
+.xd-om .om-row p { margin: 4px 0 0; font-size: 15px; line-height: 1.9; color: #4A5F61; }
+/* المحطة الأخيرة: لوحة عريضة على الصورة */
+.xd-om .om-row.m { grid-template-columns: 1fr; gap: 0; }
+.xd-om .om-row.m::before { top: -17px; }
+.xd-om .om-row.m figure { order: 0 !important; height: 360px; }
+.xd-om .om-row.m figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(4, 30, 35, .9) 0%, rgba(4, 30, 35, .55) 50%, rgba(4, 30, 35, .1) 85%); }
+.xd-om .om-row.m .tx { position: absolute; right: 44px; top: 50%; transform: translateY(-50%); max-width: 520px; color: #fff; z-index: 2; }
+.xd-om .om-row.m .yr { -webkit-text-stroke: 0; color: #F3DDA6; font-size: 72px; }
+.xd-om .om-row.m .tag { background: #D4A24C; color: #2B1D06; }
+.xd-om .om-row.m b { color: #fff; font-size: 30px; } .xd-om .om-row.m p { color: rgba(255, 255, 255, .85); }
+.xd-om .om-row.m em { background: rgba(243, 221, 166, .2); color: #F3DDA6; }
+/* الحركة: الصورة تنكشف بمسح وتقترب، والنص يصعد */
+.xd-om .om-tl .om-row figure, .xd-om .om-tl .om-row .tx { opacity: 0; }
+.xd-om .om-tl.on .om-row figure { animation: omWipe 1s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * .25s) both; opacity: 1; }
+.xd-om .om-tl.on .om-row figure img { animation: omKen 6s ease-out calc(var(--i) * .25s) both; }
+.xd-om .om-tl.on .om-row .tx { animation: omUp .8s cubic-bezier(.2, .8, .2, 1) calc(.3s + var(--i) * .25s) both; opacity: 1; }
+.xd-om .om-tl.on .om-row.m .tx { animation-name: omUpC; }
+@keyframes omUpC { from { opacity: 0; transform: translateY(calc(-50% + 18px)); } to { opacity: 1; transform: translateY(-50%); } }
+.xd-om .om-credits { margin: 0; padding: 12px 44px 18px; font-size: 10.5px; line-height: 1.7; color: #8A8A7A; }
+@media (prefers-reduced-motion: reduce) { .xd-om *, .xd-om *::before, .xd-om *::after { animation: none !important; transition: none !important; } }
+
