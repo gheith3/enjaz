@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {{-- Design: phones always render the 390px layout, scaled to the screen (unchanged from design/*.html). --}}
 <script id="vp-lock">(function(){var m=document.querySelector('meta[name=viewport]');if(!m)return;function f(){var s=Math.min(screen.width,screen.height),p=!matchMedia('(orientation: landscape)').matches;m.setAttribute('content',s<=500&&p?'width=390, viewport-fit=cover':'width=device-width, initial-scale=1, viewport-fit=cover')}f();addEventListener('orientationchange',function(){setTimeout(f,80)})})()</script>
+@if (request()->path() === '/')
+<x-site.desktop-intro />
+@endif
 <meta name="theme-color" content="{{ $general->theme_color }}">
 <title>{{ $documentTitle }}</title>
 @if ($metaDescription)

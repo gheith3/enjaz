@@ -205,5 +205,19 @@
   })();
 })();
 
+/* ٣٠ نوفمبر ٢٠٢٦ — شعارات الاتحادات الشفافة: يضع الصورة المحددة في --fed-art مصدرًا للشعار (يعمل في كل المتصفحات ومنها Firefox). */
+(function () {
+  var tries = 0;
+  (function wait() {
+    var links = document.querySelectorAll('.xo-grp[data-k="sport"] a');
+    if (!links.length) { if (tries++ < 80) setTimeout(wait, 120); return; }
+    links.forEach(function (a) {
+      var img = a.querySelector('.lg img'), v = getComputedStyle(a).getPropertyValue('--fed-art').trim();
+      var m = v.match(/^url\(\s*["']?(.*?)["']?\s*\)$/);
+      if (img && m && img.getAttribute('src') !== m[1]) { img.removeAttribute('srcset'); img.setAttribute('src', m[1]); }
+    });
+  })();
+})();
+
 
 }

@@ -209,3 +209,13 @@
 html.dark .u-group > h2.u-gh, [data-theme="dark"] .u-group > h2.u-gh { background: linear-gradient(270deg, color-mix(in srgb, var(--group-color) 30%, #0d1f22), #0f2427 70%) !important; }
 html.dark .u-group > h2.u-gh > span, [data-theme="dark"] .u-group > h2.u-gh > span { color: color-mix(in srgb, var(--group-color) 35%, #fff) !important; }
 
+/* ٣٠ نوفمبر ٢٠٢٦ — توسيط شعارات الكليات الشفافة داخل المساحة البنية الحالية. */
+.u-group[data-g="college"] .u-grid .u-card .u-logo img {
+  display: block;
+  margin: auto;
+  max-width: 90% !important;
+  max-height: 84% !important;
+  object-fit: contain;
+  object-position: center;
+}
+

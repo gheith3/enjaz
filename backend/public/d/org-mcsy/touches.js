@@ -180,4 +180,31 @@
 
 
 
+/* ===== تنسيق الكمبيوتر (فوق المنقول) ===== */
+/* (٣٠ نوفمبر) «من النشأة إلى اليوم»: صورة بجانب كل تاريخ من الفترة نفسها. ضع رابط صورة كل سنة في IMGS
+   (المفتاح السنة بالأرقام الإنجليزية)، وما ليس له صورة بعد يظهر مكانه إطار أرشيفي باسم السنة */
+(function () {
+  var B = '/m/img/organizations/';
+  var IMGS = { /* '1976': B + 'mcsy-1976.jpg', '1979': …, '1982': …, '1991': …, '1993': …, '2004': …, '2020': … */ };
+  var en = function (s) { return String(s).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).trim(); };
+  /* لا تظهر الإطارات حتى تصل الصور (معاينتها الفارغة: ?x-ph=1) */
+  if (!Object.keys(IMGS).length && !/[?&]x-ph=1/.test(location.search)) return;
+  var tries = 0;
+  (function wait() {
+    var map = document.querySelector('#op-story .x-map'), items = map && map.querySelectorAll('ol > li > div'), hub = map && map.querySelector('.x-hub');
+    if (!items || !items.length || !hub) { if (tries++ < 160) setTimeout(wait, 150); return; }
+    if (map.querySelector('.xd-ph')) return;
+    var fig = function (yAr) {
+      var y = en(yAr), src = IMGS[y];
+      return src ? '<figure class="xd-ph"><img src="' + src + '" alt="" loading="lazy" decoding="async"><span>' + yAr + '</span></figure>'
+                 : '<figure class="xd-ph empty" title="صورة من ' + yAr + ' — تُضاف"><i></i><b>' + yAr + '</b><small>صورة من الفترة</small></figure>';
+    };
+    [].forEach.call(items, function (d) { var y = d.querySelector('.y'); if (y) { d.insertAdjacentHTML('afterbegin', fig(y.textContent)); d.classList.add('xd-has-ph'); } });
+    var hy = hub.querySelector('.y'); if (hy) { hub.insertAdjacentHTML('afterbegin', fig(hy.textContent)); hub.classList.add('xd-has-ph'); }
+    // الخط الذهبي للخريطة يُرسم من مواضع المحطات: نعيد رسمه بعد تغيّر الارتفاعات
+    setTimeout(function () { dispatchEvent(new Event('resize')); }, 60); setTimeout(function () { dispatchEvent(new Event('resize')); }, 700);
+  })();
+})();
+
+
 }

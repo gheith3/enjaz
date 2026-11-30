@@ -197,5 +197,53 @@
   })();
 })();
 
+/* ================= (٣٠ نوفمبر) «المؤسسة في سطور» — خيار «نبض» بصور حقيقية (‎?x-alt=2): يُبنى من بيانات القسم نفسه.
+   الصور مؤقتة (ويكيميديا كومنز: ملكية عامة / CC0 / CC BY / CC BY-SA) وتُستبدل بصور الوزارة: غيّر IMG أدناه ================= */
+(function () {
+  if (!/[?&]x-alt=2\b/.test(location.search)) return;
+  var B = '/m/img/organizations/';
+  var IMG = { hero: B + 'health-hero.jpg', vision: B + 'health-vision.jpg', mission: B + 'health-u-squh.jpg', pri: [B + 'health-lab.jpg', B + 'health-surgery.jpg', B + 'health-icu.jpg', ''], tl: [B + 'health-u-salalah.jpg', B + 'health-u-plaque.jpg', B + 'health-u-ribbon.jpg', B + 'health-u-haitham.jpg'] };
+  var TLCAP = ['مستشفى قابوس · صلالة', '', '', ''];
+  var CREDITS = 'صور مؤقتة من ويكيميديا كومنز: طبيبة تفحص طفلة وطبيبة بالسمّاعة — Shixart1985 (CC BY 2.0) · مختبر — Frankincense Diala (CC0) · جراحة — Tyler Frew MD (CC BY-SA 4.0) · ممرضة العناية المركزة — Bill Branson, NIH (ملكية عامة)';
+  var ECG = 'M0 60 H260 L280 60 L292 34 L306 96 L322 12 L338 84 L350 60 H640 L652 40 L666 92 L682 18 L698 80 L710 60 H1000 L1012 36 L1026 94 L1042 14 L1058 82 L1070 60 H1400';
+  var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var txt = function (el) { return el ? el.textContent.trim() : ''; };
+  var tries = 0;
+  (function wait() {
+    var pu = document.querySelector('#op-story .x-pu');
+    if (!pu || !pu.querySelector('.tl li')) { if (tries++ < 160) setTimeout(wait, 150); return; }
+    if (pu.parentNode.querySelector('.xd-hp')) return;
+    var mons = [].map.call(pu.querySelectorAll('.mons > div'), function (d) { return { v: txt(d.querySelector('b')), l: txt(d.querySelector('small')) }; });
+    var arts = pu.querySelectorAll('.dir article');
+    var vm = [0, 1].map(function (i) { return { k: txt(arts[i] && arts[i].querySelector('small')), h: txt(arts[i] && arts[i].querySelector('h4')), p: txt(arts[i] && arts[i].querySelector('p')) }; });
+    var goals = [].map.call(pu.querySelectorAll('.gl li'), txt);
+    var tl = [].map.call(pu.querySelectorAll('.tl ol > li'), function (li) { return { now: li.classList.contains('now'), y: txt(li.querySelector('.y')), t: txt(li.querySelector('b')), d: txt(li.querySelector('em')), p: txt(li.querySelector('p')) }; });
+    var slogan = (document.querySelector('#op-about .x-ecg .mon b') || {}).innerHTML || 'صحة رائدة<br>مستدامة للجميع';
+    var AR = '١٢٣٤٥٦٧٨٩';
+    var h = '<div class="xd-hp">' +
+      '<section class="hp-hero"><img class="bg" src="' + IMG.hero + '" alt="" loading="lazy" decoding="async"><i class="shade"></i>' +
+        '<svg class="hp-ecg" viewBox="0 0 1400 110" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="' + ECG + '"/><path class="run" pathLength="1" d="' + ECG + '"/></svg>' +
+        '<div class="hp-copy"><small class="hp-kick"><i class="beat"></i>وزارة الصحة · سلطنة عُمان</small><h3>' + slogan + '</h3><p>' + esc(vm[1].p) + '</p></div>' +
+        '<ul class="hp-vitals">' + mons.map(function (m, i) { return '<li style="--i:' + i + '"><svg viewBox="0 0 120 24" preserveAspectRatio="none"><path pathLength="1" d="M0 12 H40 L46 12 L50 4 L55 20 L60 2 L65 16 L69 12 H120"/></svg><b>' + esc(m.v) + '</b><span>' + esc(m.l) + '</span></li>'; }).join('') + '</ul></section>' +
+      '<section class="hp-vm">' + [[vm[0], IMG.vision, ''], [vm[1], IMG.mission, 'افتتاح مستشفى جامعة السلطان قابوس']].map(function (d, i) {
+        return '<article style="--i:' + i + '"><img src="' + d[1] + '" alt="" loading="lazy" decoding="async"><i class="shade"></i>' + (d[2] ? '<span class="hp-place">' + d[2] + '</span>' : '') + '<div class="tx"><small>' + esc(d[0].k) + '</small><h4>' + esc(d[0].h) + '</h4><p>' + esc(d[0].p) + '</p></div></article>'; }).join('') + '</section>' +
+      '<section class="hp-pr"><h4 class="hp-h"><span>أولويات العمل</span></h4><ol>' + goals.map(function (g, i) {
+        var im = IMG.pri[i % 4];
+        return '<li class="' + (im ? '' : 'pulse') + '" style="--i:' + i + '">' + (im ? '<img src="' + im + '" alt="" loading="lazy" decoding="async"><i class="shade"></i>' : '<svg class="mini" viewBox="0 0 200 60" preserveAspectRatio="none"><path pathLength="1" d="M0 30 H70 L80 30 L88 10 L98 52 L108 4 L118 44 L126 30 H200"/></svg>') +
+          '<div class="tx"><span class="n">' + AR[i] + '</span><b>' + esc(g) + '</b></div></li>'; }).join('') + '</ol></section>' +
+      '<section class="hp-tl"><h4 class="hp-h"><span>من النشأة إلى اليوم</span></h4><div class="hp-track" style="--n:' + tl.length + '">' +
+        '<svg class="hp-line" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 40 H90 L100 40 L108 18 L118 66 L128 8 L138 56 L146 40 H340 L350 40 L358 18 L368 66 L378 8 L388 56 L396 40 H590 L600 40 L608 18 L618 66 L628 8 L638 56 L646 40 H840 L850 40 L858 18 L868 66 L878 8 L888 56 L896 40 H1000"/></svg>' +
+        tl.map(function (s, i) {
+          return '<article class="hp-st' + (s.now ? ' now' : '') + (i === 0 ? ' first' : '') + '" style="--i:' + i + '"><figure><img src="' + IMG.tl[i % IMG.tl.length] + '" alt="" loading="lazy" decoding="async">' + (TLCAP[i] ? '<span class="hp-place">' + TLCAP[i] + '</span>' : '') + '</figure>' +
+            '<div class="tx"><span class="y">' + esc(s.y) + '</span><b>' + esc(s.t) + '</b>' + (s.d ? '<em>' + esc(s.d) + '</em>' : '') + '<p>' + esc(s.p) + '</p></div></article>'; }).join('') +
+        '</div></section><p class="hp-credits">' + esc(CREDITS) + '</p></div>';
+    pu.insertAdjacentHTML('beforebegin', h);
+    pu.classList.add('xd-hidden');
+    pu.parentNode.querySelectorAll('.xd-hp section').forEach(function (sec) {
+      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { sec.classList.add('on'); o.disconnect(); } }, { threshold: .2 }).observe(sec);
+    });
+  })();
+})();
+
 
 }

@@ -388,3 +388,19 @@
 #u-ms .xd-ru-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .8s ease, transform 4.5s ease-out; }
 #u-ms .xd-ru-ph img.on { opacity: 1; transform: scale(1); }
 
+/* (٣٠ نوفمبر) «الأكبر للتعليم العالي في عُمان»: الخطوط أكبر، وأسهم الدمج متصلة (الرسم ممطوط أفقيًا فكانت أجزاؤه العمودية رفيعة تبدو مقطوعة) */
+#u-about .x-about > .x-ut { zoom: 1.14; }
+#u-about .x-ut-flow { overflow: visible; }
+#u-about .x-ut-flow path { vector-effect: non-scaling-stroke; stroke-width: 2px !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; stroke-linecap: round; }
+/* (٣٠ نوفمبر) «١١ فرعًا»: الفروع في عمودين تملأ المستطيل الأخضر (كانت عمودًا واحدًا يمينًا والمساحة يسارًا فارغة) */
+#u-about .x-brl ol { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); grid-auto-flow: column; gap: 8px 12px !important; padding: 4px 4px 0 !important; }
+#u-about .x-brl ol::before, #u-about .x-brl ol::after { display: none !important; }
+#u-about .x-brl ol li { margin: 0 !important; padding: 8px 12px !important; border-radius: 12px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(244, 223, 174, .18); }
+#u-about .x-brl ol li::before, #u-about .x-brl ol li::after, #u-about .x-brl ol li > i { display: none !important; }
+#u-about .x-brl ol { margin-top: 10px !important; }
+#u-about .x-brl ol li > span { padding: 0 !important; margin: 0 !important; }
+#u-about .x-brl ol li > span { font-size: 16px !important; }
+#u-about .x-brl ol li > span small { font-size: 11px !important; }
+/* (٣٠ نوفمبر) «كلياتها»: موجات الدائرة لا تنقطع من الأعلى */
+#u-about .xd-cm .x-cm { overflow: visible !important; padding-top: 26px !important; }
+

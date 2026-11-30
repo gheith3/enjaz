@@ -1,5 +1,5 @@
 {{-- Design: achievements.html. Same markup and classes; content and filters from the database. --}}
-<div x-data x-init="if (matchMedia('(min-width: 1100px)').matches && $wire.perPage !== 16) $wire.set('perPage', 16)">
+<div x-data x-init="if (!matchMedia('(min-width: 1100px)').matches && $wire.perPage !== 13) $wire.set('perPage', 13)">
   <section class="page-hero ah2-hero ah2-intro" wire:ignore.self>
     <div class="ah2-media" aria-hidden="true" wire:ignore>
       @php $tiles = $this->heroTiles; @endphp
@@ -119,7 +119,9 @@
       <x-site.federation-spot :federation="$fed" :count-label="$countLabel" :field="$this->fields->firstWhere('slug', $field)?->name" unit="achievements" />
     @endif
 
-    <div class="grid-2 cards-ov" data-results wire:loading.class="is-loading">
+    {{-- Phones show 13 per page: until their switch arrives, the extra cards of the first (16) render stay hidden, so nothing moves. --}}
+    <style>@media (max-width: 1099.98px) { [data-results][data-per-page="16"] > :nth-child(n+14) { display: none; } }</style>
+    <div class="grid-2 cards-ov" data-results data-per-page="{{ $perPage }}" wire:loading.class="is-loading">
       @foreach ($results as $achievement)
         <x-site.cards.achievement :achievement="$achievement" :wide="$loop->index === 6" wire:key="ach-{{ $achievement->id }}" />
       @endforeach

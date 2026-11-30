@@ -18,7 +18,8 @@
     try { return ['navigate', 'reload', 'back_forward'][performance.navigation.type] || 'navigate'; } catch (x) { return 'navigate'; }
   })();
   var seenIntro = false; try { seenIntro = sessionStorage.getItem('t-intro-home') === '1'; } catch (x) {}
-  var playIntro = !RM && (navType === 'reload' || (navType === 'navigate' && !seenIntro));
+  // الكمبيوتر: الافتتاحية الجديدة تُقرَّر في رأس الصفحة قبل أول رسم (components/site/desktop-intro.blade.php)
+  var playIntro = !RM && !document.documentElement.classList.contains('xd-intro') && !matchMedia('(min-width: 1100px)').matches && (navType === 'reload' || (navType === 'navigate' && !seenIntro));
   try { sessionStorage.setItem('t-intro-home', '1'); } catch (x) {}
   // صفحة عائدة من ذاكرة المتصفح (bfcache): لا افتتاحية
   addEventListener('pageshow', function (e) { if (e.persisted) { var o = $('.t-intro'); if (o && o.parentNode) o.parentNode.removeChild(o); } });
@@ -107,7 +108,7 @@
         cnt.textContent = ar(ti + 1) + ' / ' + ar(T.length);
         copy.classList.remove('out');
       }, 280);
-      clearTimeout(timer); if (!RM && !user) timer = setTimeout(function () { show(ti + 1); }, 5200);
+      clearTimeout(timer); if (!RM && !user) timer = setTimeout(function () { show(ti + 1); }, matchMedia('(min-width: 1100px)').matches ? 4200 : 5200);  // الكمبيوتر أسرع بثانية (٣٠ نوفمبر)
     }
     $('.prev', sec).addEventListener('click', function () { user = true; show(ti - 1); });
     $('.next', sec).addEventListener('click', function () { user = true; show(ti + 1); });

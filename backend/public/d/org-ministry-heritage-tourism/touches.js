@@ -179,4 +179,100 @@
   });
 })();
 
+/* ===== تنسيق الكمبيوتر (فوق المنقول) ===== */
+
+
+/* (٣٠ نوفمبر) «المؤسسة في سطور» — الخيار ٢ «رحلة الداو» للمقارنة: ‎?x-alt=2 */
+(function () {
+  if (!/[?&]x-alt=2\b/.test(location.search)) return;
+  document.documentElement.classList.add('xd-t2');
+  var tries = 0;
+  (function wait() {
+    var sto = document.querySelector('#op-story .x-sto'), stp = sto && sto.querySelector('.x-stp');
+    if (!stp) { if (tries++ < 120) setTimeout(wait, 150); return; }
+    if (!sto.querySelector('.xd-pano')) {
+      var p = document.createElement('div'); p.className = 'xd-pano'; p.setAttribute('aria-hidden', 'true');
+      p.innerHTML = '<i class="sun"></i><i class="bird"></i><i class="bird b2"></i><i class="m1"></i><i class="m2"></i><i class="du"></i><i class="route"></i><i class="w1"></i><i class="dhow"></i><i class="w2"></i>';
+      stp.parentNode.insertBefore(p, stp);
+      [].forEach.call(stp.children, function (d, k) { d.style.setProperty('--k', k); });
+    }
+    ['.x-dir', '.x-two'].forEach(function (s) {
+      var el = sto.querySelector(s); if (!el) return;
+      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { el.classList.add('xd-on'); o.disconnect(); } }, { threshold: .25 }).observe(el);
+    });
+  })();
+})();
+
+
+/* (٣٠ نوفمبر) «المؤسسة في سطور» — الخيار ٣ «لُبان» للمقارنة: ‎?x-alt=3 */
+(function () {
+  if (!/[?&]x-alt=3\b/.test(location.search)) return;
+  document.documentElement.classList.add('xd-t3');
+  var tries = 0;
+  (function wait() {
+    var box = document.querySelector('#op-story .op-story-box'), sto = box && box.querySelector('.x-sto');
+    if (!sto || !sto.querySelector('.x-stp')) { if (tries++ < 120) setTimeout(wait, 150); return; }
+    if (!box.querySelector('.xd-smoke')) {
+      var s = document.createElement('div'); s.className = 'xd-smoke'; s.setAttribute('aria-hidden', 'true');
+      var h = '';
+      for (var i = 0; i < 9; i++) h += '<i style="left:' + (4 + i * 11) + '%;--d:' + (14 + (i % 4) * 3) + 's;--dl:' + (-i * 2.3).toFixed(1) + 's;--dx:' + ((i % 2 ? 1 : -1) * (30 + i * 6)) + 'px"></i>';
+      s.innerHTML = h; box.insertBefore(s, box.firstChild);
+    }
+    ['.x-stp', '.x-dir', '.x-two'].forEach(function (q) {
+      var el = sto.querySelector(q); if (!el) return;
+      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { el.classList.add('xd-on'); o.disconnect(); } }, { threshold: .25 }).observe(el);
+    });
+  })();
+})();
+
+/* ================= (٣٠ نوفمبر) «المؤسسة في سطور» — «عُمان بعدسة حقيقية» (الافتراضي): يُبنى من بيانات القسم نفسه بصور حقيقية من عُمان
+   (مطرح، جبل شمس، قلعة نزوى، اللبان، الخنجر، الداو، وادي شاب). الصور مؤقتة من ويكيميديا كومنز (CC BY / CC BY-SA) وتُستبدل بصور الوزارة:
+   غيّر IMG أدناه. (‎?x-alt=2 أو 3 للخيارين السابقين) ================= */
+(function () {
+  if (/[?&]x-alt=[23]\b/.test(location.search)) return;
+  var B = '/m/img/organizations/';
+  var IMG = { hero: B + 'tour-muttrah.jpg', vision: B + 'tour-shams.jpg', mission: B + 'tour-nizwa.jpg', pri: [B + 'tour-luban.jpg', B + 'tour-khanjar.jpg', B + 'tour-dhow.jpg', B + 'tour-wadishab.jpg'] };
+  var CREDITS = 'صور مؤقتة من ويكيميديا كومنز: كورنيش مطرح — Francisco Anzola (CC BY 2.0) · جبل شمس — Davide Mauro (CC BY-SA 4.0) · قلعة نزوى وصناعة الداو في صور — Dr. Thomas Liptak (CC BY-SA 4.0) · شجرة اللبان — Krzysztof Ziarnek (CC BY-SA 4.0) · الخناجر — Richard Bartz (CC BY-SA 3.0) · وادي شاب — Uhooep (CC BY-SA 4.0) · قلعة بهلاء — Francisco Anzola (CC BY 2.0) · قلعة جبرين — Muck (CC BY-SA 4.0) · رمال الشرقية — Diego Delso (CC BY-SA 4.0) · دار الأوبرا السلطانية — Taha Al-Hayali (CC BY-SA 4.0)';
+  var TL = [[B + 'tour-bahla.jpg', 'قلعة بهلاء'], [B + 'tour-jabrin.jpg', 'قلعة جبرين'], [B + 'tour-wahiba.jpg', 'رمال الشرقية'], [B + 'tour-opera.jpg', 'دار الأوبرا السلطانية · مسقط']];
+  var PLACE = ['شجرة اللبان · ظفار', 'الخنجر العُماني', 'صناعة الداو · صور', 'وادي شاب'];
+  var DHOW = '<svg viewBox="0 0 90 70" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 50q39 16 78 0l-7-8H13z" fill="currentColor" fill-opacity=".25"/><path d="M45 42V4l26 34z" fill="currentColor" fill-opacity=".15"/><path d="M43 42V12L19 38z" fill="currentColor" fill-opacity=".1"/></svg>';
+  var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var txt = function (el) { return el ? el.textContent.trim() : ''; };
+  var tries = 0;
+  (function wait() {
+    var sto = document.querySelector('#op-story .x-sto'), stp = sto && sto.querySelector('.x-stp'), two = sto && sto.querySelector('.x-two li');
+    if (!stp || !two || !sto.querySelector('.x-cmp-in span')) { if (tries++ < 160) setTimeout(wait, 150); return; }
+    if (sto.querySelector('.xd-om')) return;
+    var stats = [].map.call(stp.children, function (d) { return { v: txt(d.querySelector('b')), l: txt(d.querySelector('small')) }; });
+    var arts = sto.querySelectorAll('.x-dir-card article');
+    var vm = [0, 1].map(function (i) { return { h: txt(arts[i] && arts[i].querySelector('h4')), p: txt(arts[i] && arts[i].querySelector('p')) }; });
+    var pri = [].map.call(sto.querySelectorAll('.x-cmp-in > span'), txt);
+    var st = [].map.call(sto.querySelectorAll('.x-two ol > li'), function (li) {
+      return { k: li.classList.contains('l') ? 'sea' : li.classList.contains('m') ? 'm' : 'land', y: txt(li.querySelector('.y')), t: txt(li.querySelector('b')), d: txt(li.querySelector('em')), p: txt(li.querySelector('p')) };
+    });
+    var AR = '١٢٣٤٥٦٧٨٩';
+    var h = '<div class="xd-om">' +
+      '<section class="om-hero"><img class="bg" src="' + IMG.hero + '" alt="" loading="lazy" decoding="async"><i class="shade"></i>' +
+        '<div class="om-copy"><small class="om-kick">التراث والسياحة · سلطنة عُمان</small><h3>من صون <em>الموروث</em><br>إلى صناعة <em>الوجهة</em></h3><p>' + esc(vm[1].p) + '</p></div>' +
+        '<ul class="om-stats">' + stats.map(function (s, i) { return '<li style="--i:' + i + '"><b>' + esc(s.v) + '</b><span>' + esc(s.l) + '</span></li>'; }).join('') + '</ul>' +
+        '<span class="om-place">كورنيش مطرح · مسقط</span></section>' +
+      '<section class="om-vm">' + [['رؤية الوزارة', vm[0], IMG.vision, 'جبل شمس'], ['رسالة الوزارة', vm[1], IMG.mission, 'قلعة نزوى']].map(function (d, i) {
+        return '<article style="--i:' + i + '"><img src="' + d[2] + '" alt="" loading="lazy" decoding="async"><i class="shade"></i><span class="om-place">' + d[3] + '</span>' +
+          '<div class="tx"><small>' + d[0] + '</small><h4>' + esc(d[1].h) + '</h4><p>' + esc(d[1].p) + '</p></div></article>'; }).join('') + '</section>' +
+      '<section class="om-pr"><h4 class="om-h"><span>أولويات العمل</span></h4><ol>' + pri.map(function (p, i) {
+        return '<li style="--i:' + i + '"><img src="' + IMG.pri[i % 4] + '" alt="" loading="lazy" decoding="async"><i class="shade"></i><span class="om-place">' + PLACE[i % 4] + '</span><div class="tx"><span class="n">' + AR[i] + '</span><b>' + esc(p) + '</b></div></li>'; }).join('') + '</ol></section>' +
+      '<section class="om-tl"><h4 class="om-h"><span>من النشأة إلى اليوم</span></h4><div class="om-rows">' + st.map(function (s, i) {
+          var ph = TL[i % TL.length], tag = s.k === 'sea' ? 'السياحة' : s.k === 'm' ? 'التراث والسياحة' : 'التراث';
+          return '<article class="om-row ' + s.k + '" style="--i:' + i + '"><figure><img src="' + ph[0] + '" alt="" loading="lazy" decoding="async"><span class="om-place">' + ph[1] + '</span></figure>' +
+            '<div class="tx"><span class="yr">' + esc(s.y) + '</span><small class="tag">' + tag + '</small><b>' + esc(s.t) + '</b>' + (s.d ? '<em>' + esc(s.d) + '</em>' : '') + '<p>' + esc(s.p) + '</p></div></article>'; }).join('') +
+        '</div></section><p class="om-credits">' + esc(CREDITS) + '</p></div>';
+    sto.insertAdjacentHTML('afterbegin', h);
+    sto.classList.add('xd-built');
+    sto.querySelectorAll('.xd-om section').forEach(function (sec) {
+      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { sec.classList.add('on'); o.disconnect(); } }, { threshold: .2 }).observe(sec);
+    });
+  })();
+})();
+
+
 }

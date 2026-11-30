@@ -225,4 +225,26 @@
   fit(); setTimeout(fit, 600); if (document.fonts) document.fonts.ready.then(fit);
 })();
 
+/* ===== تنسيق الكمبيوتر (فوق المنقول) ===== */
+
+/* (٣٠ نوفمبر) «المؤسسة في سطور»: ميكروفون مذيع قديم بجانب ترويسة الصحيفة، والتلفاز يلتقط الخبر الرئيسي بحركة ضبط القناة عند ظهوره */
+(function () {
+  var tries = 0;
+  (function wait() {
+    var np = document.querySelector('#op-story .x-np'), mast = np && np.querySelector('.mast'), lead = np && np.querySelector('.lead');
+    if (!mast || !lead) { if (tries++ < 120) setTimeout(wait, 150); return; }
+    if (!mast.querySelector('.xd-mic')) {
+      var m = document.createElement('span'); m.className = 'xd-mic'; m.setAttribute('aria-hidden', 'true');
+      m.innerHTML = '<svg viewBox="0 0 62 86" width="62" height="86"><defs><linearGradient id="xdmg" x1="0" x2="1"><stop offset="0" stop-color="#8C8C8C"/><stop offset=".45" stop-color="#F2F2F2"/><stop offset="1" stop-color="#6E6E6E"/></linearGradient></defs>' +
+        '<rect x="17" y="4" width="28" height="40" rx="13" fill="url(#xdmg)" stroke="#3A3A3A" stroke-width="1.5"/>' +
+        '<g stroke="#4A4A4A" stroke-width="1.2">' + [12, 17, 22, 27, 32, 37].map(function (y) { return '<line x1="20" x2="42" y1="' + y + '" y2="' + y + '"/>'; }).join('') + '</g>' +
+        '<path d="M12 30 Q12 54 31 54 Q50 54 50 30" fill="none" stroke="#3A3A3A" stroke-width="2.5"/><rect x="29" y="54" width="4" height="18" fill="#3A3A3A"/>' +
+        '<rect x="14" y="72" width="34" height="8" rx="3" fill="#2B2B2B"/></svg><span class="air">على الهواء</span>';
+      mast.appendChild(m);
+    }
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { lead.classList.add('xd-tune'); o.disconnect(); } }, { threshold: .4 }).observe(lead);
+  })();
+})();
+
+
 }

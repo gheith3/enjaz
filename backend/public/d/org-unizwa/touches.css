@@ -265,3 +265,8 @@
 .x-pl { max-width: 520px; margin-left: auto !important; margin-right: auto !important; }
 .x-pl-stack { height: 380px !important; }
 
+/* (٣٠ نوفمبر) «عن الجامعة»: خطوط المستطيلات أكبر (كانت بمقاسات الهاتف ٩–١٠٫٥ بكسل) */
+#u-about .x-about > .x-uni, #u-about .x-side > .x-rank { zoom: 1.22; }
+/* (٣٠ نوفمبر) ألبوم الصور «ذاكرة الجامعة»: أربع صور في الصف */
+#u-lib .lib-wall { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+

@@ -306,3 +306,102 @@
 #op-story .x-pu .tl.go .xd-ecg path { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) { #op-story .x-pu .xd-ecg path { transition: none; stroke-dashoffset: 0; } }
 
+/* ================= (٣٠ نوفمبر) «المؤسسة في سطور» — خيار «نبض» (‎?x-alt=2؛ كمبيوتر.js يبنيه) ================= */
+#op-story .x-pu.xd-hidden { display: none !important; }
+.op-page #op-story .op-story-box.x-sto-on:has(.xd-hp) { background: #F4FAF9 !important; padding: 0 !important; overflow: hidden; }
+.xd-hp { --mint: #7EE2C9; --teal: #1E8B73; --deep: #052E30; --ink: #0E2A2E; color: var(--ink); }
+.xd-hp section { position: relative; padding: 40px 44px; }
+.xd-hp img { display: block; }
+.xd-hp .shade { position: absolute; inset: 0; pointer-events: none; }
+.xd-hp .hp-h { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-size: 22px; font-weight: 900; color: var(--teal); }
+.xd-hp .hp-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(30, 139, 115, .6), transparent); }
+.xd-hp .hp-h span::before { content: "♥"; margin-inline-end: 10px; color: #E5533D; font-size: 14px; animation: hpBeat 1.2s ease-in-out infinite; display: inline-block; }
+@keyframes hpBeat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1.05); } 45% { transform: scale(1.2); } }
+@keyframes hpUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes hpKen { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes hpWipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes hpRun { 0% { stroke-dashoffset: 1; opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+/* ١) الافتتاحية: صورة حقيقية بعرض القسم، يعبرها خط نبض متوهّج، والأرقام كقراءات جهاز مراقبة */
+.xd-hp .hp-hero { min-height: 480px; display: flex; flex-direction: column; justify-content: flex-end; padding: 60px 50px 30px; color: #fff; overflow: hidden; }
+.xd-hp .hp-hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; animation: hpKen 16s ease-out both; }
+.xd-hp .hp-hero .shade { background: linear-gradient(270deg, rgba(5, 46, 48, .92) 0%, rgba(5, 46, 48, .65) 45%, rgba(5, 46, 48, .15) 80%), linear-gradient(0deg, rgba(5, 46, 48, .8), transparent 50%); }
+.xd-hp .hp-ecg { position: absolute; left: 0; right: 0; top: 46%; width: 100%; height: 110px; z-index: 1; overflow: visible; }
+.xd-hp .hp-ecg path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.xd-hp .hp-ecg .base { stroke: rgba(126, 226, 201, .14); stroke-width: 2; }
+.xd-hp .hp-ecg .run { stroke: var(--mint); stroke-width: 3; stroke-dasharray: .16 1; filter: drop-shadow(0 0 6px rgba(126, 226, 201, .9)); animation: hpSweep 3.2s linear infinite; }
+@keyframes hpSweep { from { stroke-dashoffset: 1.16; } to { stroke-dashoffset: 0; } }
+.xd-hp .hp-copy { position: relative; z-index: 2; max-width: 600px; margin-bottom: 30px; }
+.xd-hp .hp-kick { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(126, 226, 201, .5); color: var(--mint); font-size: 12.5px; font-weight: 800; }
+.xd-hp .hp-kick .beat { width: 8px; height: 8px; border-radius: 50%; background: #E5533D; box-shadow: 0 0 0 0 rgba(229, 83, 61, .7); animation: hpPing 1.2s ease-out infinite; }
+@keyframes hpPing { to { box-shadow: 0 0 0 10px rgba(229, 83, 61, 0); } }
+.xd-hp .hp-hero h3 { display: block !important; margin: 14px 0 10px; font-size: 46px; line-height: 1.3; font-weight: 900; color: #fff; text-shadow: 0 4px 20px rgba(0, 0, 0, .35); }
+.xd-hp .hp-hero h3::before, .xd-hp .hp-hero h3::after { display: none !important; content: none !important; }
+.xd-hp .hp-hero p { margin: 0; font-size: 16px; line-height: 1.9; color: rgba(255, 255, 255, .86); }
+.xd-hp .hp-vitals { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.xd-hp .hp-vitals li { padding: 12px 16px 14px; border-radius: 16px; background: rgba(4, 30, 32, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(126, 226, 201, .3); }
+.xd-hp .hp-vitals svg { width: 100%; height: 18px; }
+.xd-hp .hp-vitals svg path { fill: none; stroke: var(--mint); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; animation: hpRun 2.6s linear calc(var(--i) * .3s) infinite; }
+.xd-hp .hp-vitals b { display: block; margin-top: 4px; font-size: 28px; font-weight: 900; line-height: 1.1; color: var(--mint); text-shadow: 0 0 12px rgba(126, 226, 201, .45); }
+.xd-hp .hp-vitals span { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, .8); }
+.xd-hp .hp-hero.on .hp-copy > * { animation: hpUp .8s cubic-bezier(.2, .8, .2, 1) both; }
+.xd-hp .hp-hero.on .hp-copy > :nth-child(2) { animation-delay: .12s; } .xd-hp .hp-hero.on .hp-copy > :nth-child(3) { animation-delay: .24s; }
+.xd-hp .hp-hero.on .hp-vitals li { animation: hpUp .7s cubic-bezier(.2, .8, .2, 1) calc(.35s + var(--i) * .1s) both; }
+
+/* ٢) الرؤية والرسالة: لوحتان مصوّرتان بلمسة نعناعية */
+.xd-hp .hp-vm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.xd-hp .hp-vm article { position: relative; min-height: 300px; border-radius: 22px; overflow: hidden; color: #fff; box-shadow: 0 22px 40px -26px rgba(5, 46, 48, .8); }
+.xd-hp .hp-vm article img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.xd-hp .hp-vm article:hover img { transform: scale(1.06); }
+.xd-hp .hp-vm .shade { background: linear-gradient(0deg, rgba(5, 46, 48, .92) 0%, rgba(5, 46, 48, .45) 55%, rgba(5, 46, 48, .05) 100%); }
+.xd-hp .hp-vm .tx { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 26px 28px; }
+.xd-hp .hp-vm small { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--mint); color: var(--deep); font-size: 12px; font-weight: 900; }
+.xd-hp .hp-vm h4 { margin: 12px 0 6px; font-size: 24px; line-height: 1.45; font-weight: 900; color: #fff; }
+.xd-hp .hp-vm p { margin: 0; font-size: 14.5px; line-height: 1.85; color: rgba(255, 255, 255, .86); }
+.xd-hp .hp-vm.on article { animation: hpWipe 1s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * .2s) both; }
+
+/* ٣) الأولويات: ثلاث بطاقات مصوّرة وبطاقة رابعة بخط نبض حيّ */
+.xd-hp .hp-pr ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.xd-hp .hp-pr li { position: relative; height: 320px; border-radius: 20px; overflow: hidden; color: #fff; box-shadow: 0 20px 36px -24px rgba(5, 46, 48, .8); }
+.xd-hp .hp-pr li img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.xd-hp .hp-pr li:hover img { transform: scale(1.08); }
+.xd-hp .hp-pr li .shade { background: linear-gradient(0deg, rgba(5, 46, 48, .93) 0%, rgba(5, 46, 48, .35) 55%, transparent 80%); }
+.xd-hp .hp-pr li.pulse { background: radial-gradient(80% 60% at 50% 30%, #12575A, var(--deep)); }
+.xd-hp .hp-pr li.pulse .mini { position: absolute; left: 0; right: 0; top: 70px; width: 100%; height: 80px; }
+.xd-hp .hp-pr li.pulse .mini path { fill: none; stroke: var(--mint); stroke-width: 2.5; stroke-dasharray: 1; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px rgba(126, 226, 201, .8)); animation: hpRun 2.4s linear infinite; }
+.xd-hp .hp-pr .tx { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 20px 18px; }
+.xd-hp .hp-pr .n { display: block; font-size: 40px; font-weight: 900; line-height: 1; color: var(--mint); }
+.xd-hp .hp-pr b { display: block; margin-top: 8px; font-size: 15.5px; line-height: 1.6; font-weight: 800; }
+.xd-hp .hp-pr.on li { animation: hpUp .8s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * .14s) both; }
+
+/* ٤) من النشأة إلى اليوم: خط نبض يُرسم عبر المحطات، الأولى بصورة من البدايات والأخيرة «اليوم» داكنة */
+.xd-hp .hp-tl { background: linear-gradient(180deg, #F4FAF9, #E6F3F1); }
+.xd-hp .hp-track { position: relative; display: grid; grid-template-columns: 1.25fr repeat(calc(var(--n) - 1), minmax(0, 1fr)); gap: 16px; align-items: stretch; padding-top: 96px; }
+.xd-hp .hp-line { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 80px; }
+.xd-hp .hp-line path { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
+.xd-hp .hp-tl.on .hp-line path { transition: stroke-dashoffset 2.6s linear; stroke-dashoffset: 0; }
+.xd-hp .hp-st { position: relative; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px #D6EBE7, 0 16px 30px -22px rgba(5, 46, 48, .6); }
+.xd-hp .hp-st::before { content: ""; position: absolute; top: -48px; left: 50%; width: 2px; height: 48px; background: linear-gradient(#1E8B73, transparent); }
+.xd-hp .hp-st img { width: 100%; height: 150px; object-fit: cover; filter: sepia(.25) contrast(1.05); }
+.xd-hp .hp-st .tx { padding: 16px 18px 18px; }
+.xd-hp .hp-st .y { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--teal); color: #fff; font-size: 14px; font-weight: 900; }
+.xd-hp .hp-st b { display: block; margin: 10px 0 4px; font-size: 17px; line-height: 1.5; font-weight: 900; }
+.xd-hp .hp-st em { display: inline-block; margin-bottom: 6px; font-size: 12px; font-style: normal; font-weight: 800; color: var(--teal); }
+.xd-hp .hp-st p { margin: 0; font-size: 13.5px; line-height: 1.85; color: #4A5F61; }
+.xd-hp .hp-st.now { background: linear-gradient(160deg, var(--teal), var(--deep)); color: #fff; box-shadow: 0 0 0 3px var(--mint), 0 20px 36px -20px rgba(5, 46, 48, .9); }
+.xd-hp .hp-st.now .y { background: var(--mint); color: var(--deep); } .xd-hp .hp-st.now b { color: #fff; } .xd-hp .hp-st.now em { color: var(--mint); } .xd-hp .hp-st.now p { color: rgba(255, 255, 255, .85); }
+.xd-hp .hp-tl.on .hp-st { animation: hpUp .8s cubic-bezier(.2, .8, .2, 1) calc(.4s + var(--i) * .45s) both; }
+.xd-hp .hp-credits { margin: 0; padding: 12px 44px 18px; font-size: 10.5px; line-height: 1.7; color: #7F8F8F; }
+@media (prefers-reduced-motion: reduce) { .xd-hp *, .xd-hp *::before, .xd-hp *::after { animation: none !important; transition: none !important; } .xd-hp .hp-line path, .xd-hp .hp-vitals svg path { stroke-dashoffset: 0 !important; } }
+.xd-hp .hp-hero .bg { object-position: 30% 80% !important; }
+
+/* (٣٠ نوفمبر) «نبض»: صور المحطات من عُمان (افتتاح مستشفى قابوس بصلالة، جلالة السلطان قابوس، جلالة السلطان هيثم) لكل المحطات */
+.xd-hp .hp-track { grid-template-columns: repeat(var(--n), minmax(0, 1fr)) !important; }
+.xd-hp .hp-st figure { position: relative; margin: 0; height: 170px; overflow: hidden; }
+.xd-hp .hp-st figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: none; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.xd-hp .hp-st:hover figure img { transform: scale(1.06); }
+.xd-hp .hp-st.first figure img { filter: none; }
+.xd-hp .hp-st.now figure { box-shadow: inset 0 -3px 0 var(--mint); }
+.xd-hp .hp-place { position: absolute; z-index: 3; top: 12px; left: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(0, 0, 0, .4); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 11px; font-weight: 800; }
+.xd-hp .hp-st .hp-place { left: auto; right: 12px; }
+

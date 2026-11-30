@@ -258,5 +258,38 @@
   })();
 })();
 
+/* (٣٠ نوفمبر) «محطات»: التنقل بين المحطات أسرع بثانية (٣٫٥ ثانية بدل ٤٫٥؛ المؤقّت الوحيد بهذه المدة في الصفحة) */
+(function () {
+  var si = window.setInterval;
+  window.setInterval = function (fn, ms) { if (ms === 4500) ms = 3500; return si.apply(window, [fn, ms].concat([].slice.call(arguments, 2))); };
+})();
+
+/* (٣٠ نوفمبر) «محطات»: صورة لكل تاريخ يسار المستطيل، تتبدل مع المحطة. الصور مؤقتة (أول صورة في «ذاكرة الجامعة»): ضع رابط صورة كل محطة في IMGS
+   بالترتيب (٢٠٠١، ٢٠٠٧، ٢٠٠٨، ٢٠٢٤، ٢٠٢٥، ٢٠٢٦، ٢٠٢٦) */
+(function () {
+  var IMGS = [];
+  var tries = 0;
+  (function wait() {
+    var box = document.querySelector('#u-ms .x-sf'), board = box && box.querySelector('.x-sf-board'), yb = box && box.querySelectorAll('.x-sf-years button');
+    if (!board || !yb.length) { if (tries++ < 120) setTimeout(wait, 150); return; }
+    if (board.querySelector('.xd-sf-ph')) return;
+    var heroImg = document.querySelector('#u-lib img') || document.querySelector('.u-hero img');
+    var TMP = heroImg ? (heroImg.currentSrc || heroImg.src) : '';
+    var ph = document.createElement('figure'); ph.className = 'xd-sf-ph'; ph.setAttribute('aria-hidden', 'true');
+    ph.innerHTML = '<img alt="" class="on"><img alt="">'; board.appendChild(ph);
+    var im = ph.querySelectorAll('img'), shown = -1, front = 0;
+    function sync() {
+      var i = [].findIndex.call(yb, function (b) { return b.classList.contains('on'); }); if (i < 0) i = 0;
+      if (i === shown) return; shown = i;
+      var src = IMGS[i] || TMP, next = im[1 - front];
+      if (!src || im[front].getAttribute('src') === src) { if (!im[front].getAttribute('src') && src) im[front].src = src; return; }
+      next.src = src; next.classList.add('on'); im[front].classList.remove('on'); front = 1 - front;
+    }
+    im[0].src = IMGS[0] || TMP; shown = 0;
+    new MutationObserver(sync).observe(box.querySelector('.x-sf-years'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+    sync();
+  })();
+})();
+
 
 }
