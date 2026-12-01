@@ -37,6 +37,10 @@
     var secs = document.querySelectorAll('.od-sector');
     if (!secs.length) { if (tries++ < 60) setTimeout(wait, 150); return; }
     if (document.querySelector('.xo-orgs')) return;
+    // (١ ديسمبر) في الموقع المنشور روابط البطاقات كاملة (https://injazat.om/…) فلا تطابق جدول الشعارات (MLOGO) ولا قائمة الإخفاء ← نسبية
+    [].forEach.call(document.querySelectorAll('a.oc[href^="http"]'), function (a) {
+      try { var u = new URL(a.href); if (u.origin === location.origin) a.setAttribute('href', u.pathname + u.search + u.hash); } catch (e) {}
+    });
     var S = [].map.call(secs, function (s) {
       var k = (s.className.match(/s-(gov|mil|pvt|edu|sport)/) || [])[1] || 'gov';
       var items = [].map.call(s.querySelectorAll('a.oc:not(.oc-all)'), function (a) { var im = a.querySelector('img'), ol = a.querySelector('.oc-logo'); return { href: a.getAttribute('href'), logo: im ? im.getAttribute('src') : '', art: !im && ol ? ol.innerHTML : '', name: (a.querySelector('.oc-t b') || {}).textContent || '', type: (a.querySelector('.oc-t small') || {}).textContent || '' }; });

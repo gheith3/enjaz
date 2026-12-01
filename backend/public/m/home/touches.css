@@ -470,3 +470,34 @@
 @media (max-width: 760px) {
   .home-sports { background: radial-gradient(80% 50% at 85% 0, rgba(241, 214, 152, .18), transparent 70%), linear-gradient(165deg, #16838C 0%, #0B5A61 100%) !important; }
 }
+
+/* ١ ديسمبر ٢٠٢٦ — رحلة عبر الزمن (الهاتف) */
+@media (max-width: 760px) {
+  /* الدائرة النشطة بإطار ذهبي: إطار الموقع كان ظلًّا خارجيًا يقصّه قناع منع الوميض (٣٠ نوفمبر)، فصار الإطار داخل الدائرة فوق الصورة */
+  .t-time .tt-rail.x-snake > button .th { position: relative; }
+  .t-time .tt-rail.x-snake > button .th::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 50%; pointer-events: none;
+    box-shadow: inset 0 0 0 2px #F4DFAE, inset 0 0 0 3.5px rgba(198, 161, 90, .9), inset 0 0 10px rgba(230, 193, 119, .45); opacity: 0; transition: opacity .35s ease; }
+  .t-time .tt-rail.x-snake > button.on .th::after { opacity: 1; }
+  /* الاسم بلا الوهج الذهبي خلفه (كان يبدو كخلفية أو إطار ذهبي) */
+  .t-time .tt-name { filter: none !important; text-shadow: none !important; }
+  /* الجملة بين علامتي التنصيص كاملة: كان صندوقها ٣١ بكسل والنص ٤٨ فتُقص أعالي الحروف */
+  .t-time .tt-title { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; line-height: 1.7 !important; }
+}
+
+/* ١ ديسمبر ٢٠٢٦ — الكلمات تحت الصور (حلم · عزيمة · إنجاز): كانت تظهر نصف ثانية وتختفي بفراغ قبل التالية، والدورة ٢٫٧ث فتومض.
+   الآن تتابع انسيابي: كل كلمة تصعد بنعومة والسابقة تتلاشى صاعدة في اللحظة نفسها (بلا فراغ)، ثم السهم، والدورة ٤٫٨ث */
+@keyframes xCueWord { 0% { opacity: 0; transform: translateY(7px); filter: blur(2px); } 8% { opacity: 1; transform: none; filter: none; }
+  25% { opacity: 1; transform: none; filter: none; } 33% { opacity: 0; transform: translateY(-7px); filter: blur(2px); } 100% { opacity: 0; transform: translateY(-7px); } }
+@media (max-width: 699px) and (prefers-reduced-motion: no-preference) {
+  .home .home-hero-cue .sc-w span, .home .home-hero-cue .sc-w span:nth-child(1), .home .home-hero-cue .sc-w span:nth-child(2), .home .home-hero-cue .sc-a {
+    animation: xCueWord 4.8s cubic-bezier(.4, 0, .2, 1) .8s infinite both !important; will-change: opacity, transform; }
+  .home .home-hero-cue .sc-w span:nth-child(2) { animation-delay: 2s !important; }
+  .home .home-hero-cue .sc-w span:nth-child(3) { animation-delay: 3.2s !important; }
+  .home .home-hero-cue .sc-a { animation-delay: 4.4s !important; }
+}
+
+/* ١ ديسمبر ٢٠٢٦ — رحلة عبر الزمن (الهاتف): كل السنوات تحت دوائرها. قاعدة الموقع القديمة ترفع سنة كل دائرة زوجية فوقها (‎margin-top: -44px)
+   فكانت تختفي خلف الصور في خط الدوائر الجديد (مثل ١٩٩٠ المالكي، ٢٠١٠ مصطفى، ٢٠١٩ البوكر) */
+@media (max-width: 760px) {
+  .t-time .tt-rail.x-snake > button small, .t-time .tt-rail.x-snake > button:nth-of-type(even) small { margin-top: 0 !important; }
+}

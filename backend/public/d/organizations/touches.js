@@ -1,6 +1,6 @@
 /* desktop only */ if (window.matchMedia && matchMedia('(min-width: 1100px)').matches) {
 /* المؤسسات — للكمبيوتر فقط. ملف مولَّد: عدّل «من الهاتف.txt» و«كمبيوتر.js» ثم شغّل «نقل من الهاتف.py». */
-/* ← من الهاتف: المؤسسات/touches.js 23–164 */
+/* ← من الهاتف: المؤسسات/touches.js 23–168 */
 /* ===== صفحة المؤسسات: ثلاثة خيارات للاختيار (٢٧ نوفمبر): ‎?x-oopt=1 «الدليل»، ‎?x-oopt=2 «جدار الشعارات»، ‎?x-oopt=3 «القطاعات».
    رأس الصفحة (صور جلالة السلطان ورسالته) باقٍ كما هو، وما تحته يُبنى من بيانات الصفحة نفسها (القطاعات، المؤسسات، شعاراتها،
    المؤسسة المميّزة)، بلا تحميل جديد. البحث في الخيارات يعمل في الصفحة نفسها. ===== */
@@ -17,6 +17,10 @@
     var secs = document.querySelectorAll('.od-sector');
     if (!secs.length) { if (tries++ < 60) setTimeout(wait, 150); return; }
     if (document.querySelector('.xo-orgs')) return;
+    // (١ ديسمبر) في الموقع المنشور روابط البطاقات كاملة (https://injazat.om/…) فلا تطابق جدول الشعارات (MLOGO) ولا قائمة الإخفاء ← نسبية
+    [].forEach.call(document.querySelectorAll('a.oc[href^="http"]'), function (a) {
+      try { var u = new URL(a.href); if (u.origin === location.origin) a.setAttribute('href', u.pathname + u.search + u.hash); } catch (e) {}
+    });
     var S = [].map.call(secs, function (s) {
       var k = (s.className.match(/s-(gov|mil|pvt|edu|sport)/) || [])[1] || 'gov';
       var items = [].map.call(s.querySelectorAll('a.oc:not(.oc-all)'), function (a) { var im = a.querySelector('img'), ol = a.querySelector('.oc-logo'); return { href: a.getAttribute('href'), logo: im ? im.getAttribute('src') : '', art: !im && ol ? ol.innerHTML : '', name: (a.querySelector('.oc-t b') || {}).textContent || '', type: (a.querySelector('.oc-t small') || {}).textContent || '' }; });
@@ -217,6 +221,33 @@
       if (img && m && img.getAttribute('src') !== m[1]) { img.removeAttribute('srcset'); img.setAttribute('src', m[1]); }
     });
   })();
+})();
+
+/* (١ ديسمبر) أسماء الاتحادات (والجمعيات) في سطرين دائمًا لا ثلاثة: «الاتحاد العُماني» في الأول وبقية الاسم في الثاني،
+   ويصغر خط السطر الثاني قليلًا إن كان أعرض من البطاقة (مثل «للدراجات الهوائية») */
+(function () {
+  var RX = /^((?:الاتحاد|الجمعية)\s+\S+)\s+(.+)$/;
+  function fit() {
+    document.querySelectorAll('.xo-grp .bd .in > a > b').forEach(function (b) {
+      if (!b.querySelector('.xd-l2')) {
+        var m = b.textContent.trim().match(RX);
+        if (!m) return;
+        b.textContent = '';
+        var l1 = document.createElement('span'), l2 = document.createElement('span');
+        l1.className = 'xd-l1'; l2.className = 'xd-l2'; l1.textContent = m[1]; l2.textContent = m[2];
+        b.appendChild(l1); b.appendChild(l2); b.classList.add('xd-2l');
+      }
+      [].forEach.call(b.children, function (l) {
+        l.style.removeProperty('font-size');
+        var w = b.clientWidth, s = parseFloat(getComputedStyle(l).fontSize);
+        if (!w) return;
+        while (l.scrollWidth > w + 1 && s > 8) { s -= .25; l.style.fontSize = s + 'px'; }
+      });
+    });
+  }
+  fit();
+  var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(fit, 50); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); });
 })();
 
 
