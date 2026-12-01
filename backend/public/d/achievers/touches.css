@@ -5,3 +5,8 @@
   background: linear-gradient(180deg, #F8E3AA, #E6C177 60%, #C9A35C) !important; color: #3A2A0B !important;
   font-size: 15px !important; font-weight: 800 !important; line-height: 1.6 !important; white-space: nowrap; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .55); }
 .person-card h3 { font-size: 21.5px !important; line-height: 1.6 !important; white-space: nowrap !important; overflow: visible !important; -webkit-line-clamp: unset !important; }
+
+/* (١ ديسمبر) الرجوع من صفحة منجز (‎html.xd-back): لوحتا «منجز الأسبوع» ظاهرتان في مكانهما فورًا بلا انتظار ثانية ولا صعود */
+html.xd-back .week-duo:not(.x-in) .week-card { opacity: 1 !important; transform: none !important; }
+html.xd-back .week-card.motion:not(.is-live) :is(.week-kick, .week-cut, .week-name > span, .week-m, .week-b q, .week-cta, .map-fill) { opacity: 1 !important; transform: none !important; }
+html.xd-back .week-card.motion:not(.is-live) .map-line { stroke-dashoffset: 0 !important; }

@@ -17,8 +17,11 @@
 [data-results] img.xd-img-wait { opacity: 0; }
 [data-results] img.xd-img-in { transition: opacity .35s ease; }
 /* ٤) عند الرجوع إلى الصفحة: بلا حركات دخول (تظهر الصفحة كما تُركت) */
-html.xd-back [data-results] > *, html.xd-back .ap-hero *, html.xd-back .ah2-hero *, html.xd-back .week *, html.xd-back .ach-filters * {
-  animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
+/*    (١ ديسمبر) كانت المدة ١ms لكل الحركات فتهتز الحركات الدائمة (انجراف صور البنر، اللمعة، الخريطة، الشرر) بسرعة غريبة.
+      الآن: تأخير سالب كبير — حركات الدخول تكون قد انتهت فتظهر في مكانها النهائي فورًا، والدائمة تستمر بسرعتها العادية. */
+html.xd-back :is([data-results] > *, .ap-hero, .ap-hero *, .ah2-hero, .ah2-hero *, .week, .week *, .week *::before, .week *::after, .ach-filters, .ach-filters *) {
+  animation-delay: -60s !important; }
+html.xd-calm :is([data-results] > *, .ap-hero *, .ah2-hero *, .week *, .ach-filters *) { transition-duration: 1ms !important; transition-delay: 0s !important; }
 /* ٥) صفحة المنجزين عند فتحها: البنر أولًا، ثم «منجز الأسبوع»، ثم الأقسام، ثم الصور */
 @keyframes xdSeq { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {

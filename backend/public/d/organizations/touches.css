@@ -398,3 +398,7 @@ main section.xo-grp div.in, .xo3 section.xo-grp div.in { grid-template-columns: 
   text-wrap: balance;
 }
 
+/* (١ ديسمبر) أسماء الاتحادات في سطرين دائمًا (كمبيوتر.js يقسمها) */
+.xo-grp .bd .in > a > b.xd-2l { display: block; overflow: visible; -webkit-line-clamp: unset !important; }
+.xo-grp .bd .in > a > b.xd-2l > span { display: block; white-space: nowrap; }
+

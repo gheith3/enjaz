@@ -2,8 +2,10 @@
 /* الإنجازات والمنجزون — للكمبيوتر فقط (الملف كله داخل شرط العرض ١١٠٠ فأكثر). (٣٠ نوفمبر) حركة أنعم بلا وميض. */
 (function () {
   var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
-  if (nav === 'back_forward') document.documentElement.classList.add('xd-back');
-  addEventListener('pageshow', function (e) { if (e.persisted) document.documentElement.classList.add('xd-back'); });
+  var root = document.documentElement;
+  function back() { root.classList.add('xd-back', 'xd-calm'); clearTimeout(back.t); back.t = setTimeout(function () { root.classList.remove('xd-calm'); }, 2500); }
+  if (nav === 'back_forward') back();
+  addEventListener('pageshow', function (e) { if (e.persisted) back(); });
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* مستطيل الاتحادات: ينفتح بارتفاع يزداد تدريجيًا (فتنزل البطاقات تحته بنعومة) مع ظهور هادئ، وينغلق بالعكس */
