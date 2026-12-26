@@ -50,7 +50,7 @@
     // شعارات القطاع العسكري الرسمية (من المستخدم، ٢٧ نوفمبر) بدل الدرع المرسوم؛ عند النشر تُرفع في لوحة التحكم لكل مؤسسة
     var MLOGO = { '/organizations/royal-navy-of-oman': 'navy', '/organizations/royal-air-force-of-oman': 'airforce', '/organizations/royal-army-of-oman': 'army', '/organizations/royal-oman-police': 'police',
       // (٢٨ نوفمبر) الوزارات: شعار الدولة وحده من شعار كل وزارة، بالمقاس واللون نفسيهما (الاسم مكتوب تحت البطاقة)
-      '/organizations/mcsy': 'min-mcsy', '/organizations/ministry-heritage-tourism': 'min-heritage', '/organizations/ministry-of-information': 'min-info', '/organizations/ministry-of-health': 'min-health' };
+      '/organizations/mcsy': 'min-mcsy', '/organizations/ministry-heritage-tourism': 'min-heritage', '/organizations/ministry-of-information': 'min-info', '/organizations/ministry-of-health': 'min-health', '/organizations/oman-investment-authority': 'min-oia' };
     S.forEach(function (s) { s.items.forEach(function (o) { var m = MLOGO[(o.href || '').replace(/\/+$/, '')]; if (m) { o.logo = '/m/img/organizations/' + m + '.png'; o.art = ''; } }); });
     S.forEach(function (sector) {
       if (sector.k !== 'gov') return;
@@ -60,7 +60,7 @@
       });
     });
     // (٢٧ نوفمبر) لا تظهر وزارة الدفاع ولا الحرس السلطاني في القائمة
-    var HIDE = ['/organizations/ministry-of-defence', '/organizations/royal-guard-of-oman'];
+    var HIDE = ['/organizations/ministry-of-defence', '/organizations/royal-guard-of-oman']; if (matchMedia('(max-width: 1099.98px)').matches) HIDE.push('/organizations/oman-investment-authority');   // (٢٧ ديسمبر) جهاز الاستثمار العُماني للكمبيوتر فقط
     S.forEach(function (s) { s.items = s.items.filter(function (o) { return HIDE.indexOf((o.href || '').replace(/\/+$/, '')) < 0; }); s.total = s.items.length + Math.max(0, s.total - s.items.length - 0); });
     S.forEach(function (s) { if (s.k !== 'edu') s.total = s.items.length; });
     // المعتمد: الجامعات والكليات لها صفحتها، فلا تظهر هنا

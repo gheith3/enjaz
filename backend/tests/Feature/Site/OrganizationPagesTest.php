@@ -127,6 +127,24 @@ class OrganizationPagesTest extends TestCase
             ->assertSee('خبر منشور')->assertSee('تكريم الوزارة للشباب')->assertSee('ذهبية المنتسب');
     }
 
+    public function test_news_of_kind_achievement_count_as_achievements_with_their_own_date_precision_and_order(): void
+    {
+        $authority = Organization::factory()->create(['organization_type_id' => $this->gov->id, 'name' => ['ar' => 'جهاز الاختبار']]);
+        $year = ['organization_id' => $authority->id, 'kind' => 'achievement', 'tag' => ['ar' => 'إنجاز'], 'happened_at' => '2025-12-31', 'date_precision' => 'year'];
+        News::factory()->create([...$year, 'title' => ['ar' => 'الثاني في السنة'], 'sort_order' => 2]);
+        News::factory()->create([...$year, 'title' => ['ar' => 'الأول في السنة'], 'sort_order' => 1]);
+        $news = News::factory()->create(['organization_id' => $authority->id, 'title' => ['ar' => 'خبر بيومه'], 'happened_at' => '2026-02-03']);
+
+        foreach ([$authority->url(), route('organizations.achievements', $authority)] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSeeInOrder(['خبر بيومه', 'الأول في السنة', 'الثاني في السنة'])
+                ->assertSee('<span class="op-pill k-achievement">إنجاز</span>', false)->assertSee('<span class="op-pill k-news">خبر</span>', false)
+                ->assertSee('٣ فبراير ٢٠٢٦')->assertSee('٢٠٢٥')->assertDontSee('ديسمبر');
+        }
+        // «المزيد» at the end of a news page keeps the same order.
+        $this->get($news->url())->assertOk()->assertSeeInOrder(['خبر بيومه', 'الأول في السنة', 'الثاني في السنة']);
+    }
+
     public function test_institution_story_shows_vision_priorities_decrees_and_the_word_photo_fit(): void
     {
         $ministry = Organization::factory()->create(['organization_type_id' => $this->gov->id, 'name' => ['ar' => 'وزارة التراث والسياحة'], 'founded' => 2020,

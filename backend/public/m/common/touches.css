@@ -46,3 +46,6 @@
   .menu nav a, .menu nav a *, #menu nav a { font-weight: 800 !important; }
   .site-header .brand .crumb { font-weight: 800 !important; }
 }
+
+/* ٢٧ ديسمبر ٢٠٢٦ — صفحة جهاز الاستثمار العُماني منشورة للكمبيوتر فقط: لا تظهر بطاقته في قوائم المؤسسات على الهاتف */
+@media (max-width: 1099.98px) { a.oc[href$="/organizations/oman-investment-authority"] { display: none !important; } }

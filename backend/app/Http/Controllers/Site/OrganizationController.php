@@ -45,7 +45,7 @@ class OrganizationController extends Controller
     public function achievements(Organization $organization): View
     {
         $this->authorizeView($organization);
-        $news = $organization->news()->published()->with('media')->orderByDesc('happened_at')->get();
+        $news = $organization->news()->published()->with('media')->orderByDesc('happened_at')->orderBy('sort_order')->get();
         $achievements = $organization->allAchievements();
 
         return view('site.organizations.'.$organization->template().'-achievements', [
@@ -86,7 +86,7 @@ class OrganizationController extends Controller
      */
     private function dataInstitution(Organization $organization): array
     {
-        $news = $organization->news()->published()->with('media')->orderByDesc('happened_at')->get();
+        $news = $organization->news()->published()->with('media')->orderByDesc('happened_at')->orderBy('sort_order')->get();
 
         return [
             'feed' => OrganizationFeed::of($organization->allAchievements(), $news),
