@@ -27,7 +27,7 @@ class News extends Model implements HasMedia
     public const KINDS = ['news' => 'خبر', 'achievement' => 'إنجاز'];
 
     protected $fillable = [
-        'slug', 'organization_id', 'news_category_id', 'kind', 'tag', 'title', 'dek', 'summary', 'body', 'facts', 'cover_caption', 'show_in_himam', 'show_on_home', 'happened_at',
+        'slug', 'organization_id', 'news_category_id', 'kind', 'tag', 'title', 'dek', 'summary', 'body', 'facts', 'cover_caption', 'show_in_himam', 'show_on_home', 'happened_at', 'date_precision',
         'is_published', 'published_at', 'sort_order',
     ];
 
@@ -71,9 +71,10 @@ class News extends Model implements HasMedia
         return $this->media()->where('collection_name', 'gallery');
     }
 
-    public function dateLabel(string $precision = 'day'): string
+    /** The date as precise as this item shows it (date_precision); a page may ask for another precision. */
+    public function dateLabel(?string $precision = null): string
     {
-        return ArabicDate::format($this->happened_at, $precision);
+        return ArabicDate::format($this->happened_at, $precision ?? ($this->date_precision ?: 'day'));
     }
 
     /** @return list<array{label: string, value: string}> */

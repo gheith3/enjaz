@@ -5,6 +5,7 @@ namespace App\Filament\Resources\News\Schemas;
 use App\Filament\Support\MediaSlot;
 use App\Filament\Support\Publishing;
 use App\Filament\Support\Translatable;
+use App\Models\Achievement;
 use App\Models\News;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Repeater;
@@ -38,6 +39,7 @@ class NewsForm
                     Select::make('kind')->label('النوع')->options(News::KINDS)->required()->default('news'),
                     Translatable::text('tag', 'الوسم (مثل: شراكة، زيارة)', required: false),
                     DatePicker::make('happened_at')->label('التاريخ')->native(false),
+                    Select::make('date_precision')->label('يُعرض التاريخ بـ')->options(Achievement::PRECISIONS)->required()->default('day'),
                     Translatable::textarea('dek', 'السطر التعريفي تحت العنوان', rows: 2),
                     Translatable::textarea('summary', 'الملخص (في القوائم)', rows: 2),
                     Toggle::make('show_in_himam')->label('يظهر في «همم بلا حدود» (صفحة ملهمون من عُمان)'),

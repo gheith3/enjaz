@@ -21,8 +21,11 @@ SLUGS = {
     'جامعة السلطان قابوس': 'org-squ', 'جامعة التقنية والعلوم التطبيقية': 'org-utas', 'جامعة صحار': 'org-sohar',
     'جامعة نزوى': 'org-unizwa', 'جامعة ظفار': 'org-dhofar', 'وزارة الإعلام': 'org-ministry-of-information',
     'وزارة الصحة': 'org-ministry-of-health', 'صفحة إنجازات المؤسسة': 'organization-achievements',
+    'جهاز الاستثمار العُماني': 'org-oman-investment-authority',
     'وزارة الثقافة والرياضة والشباب': 'org-mcsy', 'وزارة التراث والسياحة': 'org-ministry-heritage-tourism',
 }
+# Published for the desktop only: their phone folder is a draft that stays out of public/m.
+DESKTOP_ONLY = {'org-oman-investment-authority'}
 IMAGES = {'المؤسسات/صور': 'img/organizations', 'الجامعات/صور': 'img/universities'}
 
 MEDIA = '(max-width: 1099.98px)'
@@ -40,6 +43,8 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     for name, slug in SLUGS.items():
+        if slug in DESKTOP_ONLY:
+            continue
         for ext in ('css', 'js'):
             src = os.path.join(SRC, name, 'touches.' + ext)
             if not os.path.isfile(src):

@@ -39,7 +39,7 @@ class NewsController extends Controller
             'listPage' => Page::forKey('organizations'),
             'more' => News::query()->published()->with('media')->whereKeyNot($news->getKey())
                 ->when($news->organization_id, fn ($q) => $q->where('organization_id', $news->organization_id))
-                ->orderByDesc('happened_at')->limit(4)->get(),
+                ->orderByDesc('happened_at')->orderBy('sort_order')->limit(4)->get(),
         ]);
     }
 }

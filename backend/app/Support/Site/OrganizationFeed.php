@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 /**
  * «إنجازات المؤسسة» on an institution's page and its achievements page: the achievements linked to the
  * organization (to it or to its people, from Organization::allAchievements()) and its published news, as one
- * list, newest first.
+ * list, newest first. News of kind «إنجاز» count as achievements; a news item's tag replaces «خبر».
  */
 class OrganizationFeed
 {
@@ -41,7 +41,7 @@ class OrganizationFeed
         });
 
         $items = $news->map(fn (News $item) => [
-            'kind' => 'news',
+            'kind' => $item->kind === 'achievement' ? 'achievement' : 'news',
             'url' => $item->url(),
             'title' => (string) $item->title,
             'image' => $item->imageUrl('cover', 'card'),
@@ -49,7 +49,7 @@ class OrganizationFeed
             'date' => $item->happened_at?->toDateString(),
             'label' => $item->dateLabel(),
             'who' => null,
-            'tag' => null,
+            'tag' => $item->tag ?: null,
         ]);
 
         return $rows->concat($items)->sortByDesc(fn (array $item) => $item['date'] ?? '')->values();

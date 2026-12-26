@@ -32,6 +32,7 @@ class MobileTouches
         ['#^/organizations/dhofar$#', ['word', 'university-pages', 'org-dhofar']],
         ['#^/organizations/ministry-of-information$#', ['word', 'organization-pages', 'org-ministry-of-information']],
         ['#^/organizations/ministry-of-health$#', ['word', 'organization-pages', 'org-ministry-of-health']],
+        ['#^/organizations/oman-investment-authority$#', ['word', 'organization-pages', 'org-oman-investment-authority']],
         ['#^/organizations/(mcsy|ministry-heritage-tourism)/achievements$#', ['organization-achievements']],
         ['#^/organizations/mcsy$#', ['word', 'organization-pages', 'org-mcsy']],
         ['#^/organizations/ministry-heritage-tourism$#', ['word', 'organization-pages', 'org-ministry-heritage-tourism']],
